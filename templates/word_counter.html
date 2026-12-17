@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">s
+    <meta name="description" content="Free online word counter and character count tool. Instantly calculate words, characters with and without spaces, sentences, paragraphs, and reading time.">
+    <title>Free Online Word Counter & Character Count Tool - SmartWebTools</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav class="navbar">
+        <a href="/" class="logo">⚡ SmartWebTools</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <div class="dropdown">
+                <button class="dropbtn">All Tools ▼</button>
+                <div class="dropdown-content">
+                    <a href="/password-generator">🛡️ Password Generator</a>
+                    <a href="/word-counter">📝 Word & Character Counter</a>
+                    <a href="/image-compressor">🖼️ Image Compressor</a>
+                    <a href="/pdf-converter">📄 PDF Converter</a>
+                    <a href="/background-remover">🖼️ Background Remover</a>
+                    <a href="/passport-photo-marker">📸 Passport Photo Maker</a>
+                </div>
+            </div>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+        </div>
+    </nav>
+
+    <main class="wrapper">
+        <section class="hero">
+            <h1>Free Online Word Counter & Character Count Tool</h1>
+            <p>Type or paste your text below to instantly calculate words, characters, sentences, and reading time—100% private and free.</p>
+        </section>
+
+        <div class="card full-card">
+            <div class="stats-bar">
+                <div class="stat-box"><span class="stat-num" id="wordCount">0</span><span class="stat-label">Words</span></div>
+                <div class="stat-box"><span class="stat-num" id="charCount">0</span><span class="stat-label">Characters</span></div>
+                <div class="stat-box"><span class="stat-num" id="charNoSpaceCount">0</span><span class="stat-label">No Spaces</span></div>
+                <div class="stat-box"><span class="stat-num" id="sentenceCount">0</span><span class="stat-label">Sentences</span></div>
+                <div class="stat-box"><span class="stat-num" id="readTime">0 min</span><span class="stat-label">Read Time</span></div>
+            </div>
+
+            <textarea id="textInput" rows="10" placeholder="Start typing or paste your essay, article, or social media post here..." oninput="analyzeText()"></textarea>
+
+            <div class="action-row">
+                <button type="button" class="primary-btn" id="copyTextBtn" onclick="copyText()">Copy Text</button>
+                <button type="button" class="secondary-btn" onclick="clearText()">Clear All</button>
+            </div>
+        </div>
+
+        <article class="guide-section seo-article">
+            <h2>Free Online Word Counter & Character Count Tool</h2>
+            <p>Whether you are writing a university essay, crafting a blog post, or preparing a social media update, keeping track of your text length is essential. Our <strong>free online word counter</strong> helps you instantly calculate the exact number of words, characters, sentences, and paragraphs in your text.</p>
+
+            <h3>How to Use This Word Count Tool</h3>
+            <ul>
+                <li><strong>Type or Paste:</strong> Start typing directly into the text box above, or copy and paste your document from Microsoft Word, Google Docs, or a PDF.</li>
+                <li><strong>Instant Results:</strong> Your word count and character count (both with and without spaces) will update automatically in real time.</li>
+                <li><strong>Check Reading Time:</strong> See how long it takes an average person to read or speak your text aloud.</li>
+            </ul>
+
+            <h3>Why Word and Character Counts Matter</h3>
+            <ul>
+                <li><strong>Students and Academics:</strong> Essays and research papers often require a strict minimum or maximum word count.</li>
+                <li><strong>Bloggers and SEO Writers:</strong> Tracking your word count and keyword density helps optimize articles for better rankings.</li>
+                <li><strong>Social Media Managers:</strong> Platforms like X (Twitter), Instagram, and LinkedIn have strict character limits.</li>
+            </ul>
+
+            <h3>Frequently Asked Questions (FAQs)</h3>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>Is my text safe when using this online word counter?</h4>
+                    <p>Yes, 100%. All text processing happens directly inside your web browser. We do not store or send your text to any server.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Does this tool count characters with and without spaces?</h4>
+                    <p>Yes. Our tool displays both total characters and characters without spaces.</p>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="/">Home</a> • <a href="/password-generator">Password Tool</a> • <a href="/word-counter">Word Counter</a> • <a href="/about">About Us</a> • <a href="/contact">Contact Us</a> • <a href="/privacy-policy">Privacy Policy</a> • <a href="/terms">Terms of Service</a>
+        </div>
+        <p>© 2026 SmartWebTools • Your text is never saved or sent to any server</p>
+    </footer>
+    <script src="/static/script.js"></script>
+    <section class="seo-article" style="max-width: 1000px; margin: 30px auto; padding: 25px; background: #1e293b; border-radius: 14px; color: #cbd5e1; line-height: 1.7;">
+    <h2 style="color: #38bdf8;">Free Online Word Counter & Character Count Tool</h2>
+    <p>Instantly count words, characters (with and without spaces), sentences, and paragraphs in real time. Perfect for students, bloggers, SEO writers, and social media posts.</p>
+    <h3 style="color: #38bdf8;">Frequently Asked Questions</h3>
+    <p><strong>Does this tool work for essay and social media limits?</strong><br>Yes, it helps you stay within strict word limits for essays as well as character limits for X (Twitter), Instagram, and meta descriptions.</p>
+</section>
+</body>
+</html>

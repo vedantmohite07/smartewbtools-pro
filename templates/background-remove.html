@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Background Remover & Pro Photo Editor (HD Quality) | SmartWebTools</title>
+    <meta name="description" content="Free AI Background Remover and Pro Photo Editor without losing quality. Includes One-Click AI BG Remove, Background Blur, Skin Tone, White/Black Point, Shadows, Saturation, Warmth, Tint & Vignette.">
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0f172a; color: #f8fafc; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+        
+        /* Full-Width Matching Navbar */
+        .navbar {
+            width: 100%;
+            background: #1e293b;
+            border-bottom: 1px solid #334155;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        }
+        .navbar .logo { font-size: 24px; font-weight: 800; color: #38bdf8; text-decoration: none; }
+        .navbar .nav-links { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+        .navbar .nav-links a, .navbar .dropbtn {
+            color: #f8fafc; text-decoration: none; font-size: 16px; font-weight: 600;
+            background: none; border: none; cursor: pointer; padding: 6px 4px; transition: color 0.2s;
+        }
+        .navbar .nav-links a:hover, .navbar .dropbtn:hover { color: #38bdf8; }
+
+        .main-wrap { width: 100%; max-width: 1200px; padding: 24px 16px; flex: 1; }
+        .header { text-align: center; margin-bottom: 18px; }
+        .header h1 { color: #38bdf8; margin-bottom: 6px; font-size: 28px; }
+        .header p { color: #94a3b8; font-size: 15px; margin: 0; }
+        
+        .container { background: #1e293b; padding: 22px; border-radius: 16px; width: 100%; box-shadow: 0 10px 25px rgba(0,0,0,0.4); margin-bottom: 30px; }
+        
+        .upload-box { border: 2px dashed #38bdf8; border-radius: 12px; padding: 20px; text-align: center; background: #0f172a; transition: 0.3s; }
+        .upload-box:hover { background: #172554; }
+        .upload-btn { background: #38bdf8; color: #0f172a; border: none; padding: 11px 22px; font-size: 15px; font-weight: bold; border-radius: 8px; cursor: pointer; margin-top: 8px; }
+        .upload-btn:hover { background: #0284c7; color: #fff; }
+        
+        .status { text-align: center; margin: 12px 0; font-weight: bold; color: #4ade80; min-height: 24px; }
+        
+        .workspace { display: none; grid-template-columns: 1fr 360px; gap: 20px; margin-top: 15px; }
+        @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
+        
+        .canvas-outer {
+            background-image: linear-gradient(45deg, #334155 25%, transparent 25%), 
+                              linear-gradient(-45deg, #334155 25%, transparent 25%), 
+                              linear-gradient(45deg, transparent 75%, #334155 75%), 
+                              linear-gradient(-45deg, transparent 75%, #334155 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            background-color: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 620px;
+            position: relative;
+            user-select: none;
+        }
+        canvas { position: absolute; top: 0; left: 0; transform-origin: 0 0; cursor: crosshair; }
+        .hint-bar {
+            position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.9); color: #cbd5e1; font-size: 12px;
+            padding: 5px 12px; border-radius: 20px; pointer-events: none; white-space: nowrap; border: 1px solid #334155;
+        }
+        
+        .controls { background: #0f172a; padding: 16px; border-radius: 12px; display: flex; flex-direction: column; gap: 12px; max-height: 620px; overflow-y: auto; }
+        .control-group { border-bottom: 1px solid #1e293b; padding-bottom: 10px; }
+        .control-group label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 5px; font-weight: 600; }
+        
+        .ai-hero-btn {
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            color: #0f172a; width: 100%; padding: 13px; font-size: 16px; font-weight: 800;
+            border: none; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+            transition: transform 0.15s;
+        }
+        .ai-hero-btn:hover { transform: scale(1.02); }
+        .ai-hero-btn:disabled { opacity: 0.6; cursor: wait; }
+
+        .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+        button.tool-b { padding: 8px 10px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 12px; transition: 0.2s; }
+        .btn-primary { background: #22c55e; color: #0f172a; width: 100%; font-size: 15px; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .btn-primary:hover { background: #16a34a; color: #fff; }
+        .btn-tool { background: #334155; color: #fff; flex: 1; }
+        .btn-tool.active { background: #38bdf8; color: #0f172a; }
+        .btn-tool:disabled { opacity: 0.4; cursor: not-allowed; }
+        
+        .color-btn { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #64748b; padding: 0; cursor: pointer; }
+        .slider-row { margin-bottom: 7px; }
+        .slider-head { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; margin-bottom: 2px; }
+        input[type="range"] { width: 100%; accent-color: #38bdf8; height: 5px; cursor: pointer; }
+        input[type="color"] { width: 34px; height: 28px; border: none; background: none; cursor: pointer; }
+
+        .seo-article { background: #1e293b; padding: 30px; border-radius: 16px; width: 100%; line-height: 1.7; color: #cbd5e1; border: 1px solid #334155; }
+        .seo-article h2 { color: #38bdf8; margin-top: 24px; margin-bottom: 10px; font-size: 22px; }
+        .seo-article h2:first-child { margin-top: 0; }
+        .seo-article ul, .seo-article ol { padding-left: 20px; }
+        .seo-article li { margin-bottom: 8px; }
+        .highlight { color: #38bdf8; font-weight: 600; }
+
+        .footer { width: 100%; background: #1e293b; border-top: 1px solid #334155; padding: 22px; text-align: center; color: #94a3b8; font-size: 14px; margin-top: 30px; }
+        .footer-links { margin-bottom: 8px; display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; }
+        .footer-links a { color: #38bdf8; text-decoration: none; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">⚡ SmartWebTools</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <div class="dropdown">
+                <button class="dropbtn">All Tools ▼</button>
+                <div class="dropdown-content">
+                    <a href="/background-remover">🖼️ AI Background Remover</a>
+                    <a href="/password-generator">🔐 Password Generator</a>
+                    <a href="/word-counter">📝 Word & Character Counter</a>
+                    <a href="/image-compressor">🗜️ Image Compressor</a>
+                    <a href="/pdf-converter">📄 PDF Converter</a>
+                    <a href="/passport-photo-marker">📸 Passport Photo Marker</a>
+                </div>
+            </div>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="/terms">Terms of Service</a>
+        </div>
+    </nav>
+
+    <div class="main-wrap">
+        <div class="header">
+            <h1>SmartWebTools — AI Background Remover & Pro Photo Studio</h1>
+            <p>Upload your photo first, then click AI Remove BG or fine-tune Background Blur, Skin Tone, White/Black Point, Shadows, Saturation & Vignette in 100% HD.</p>
+        </div>
+
+        <div class="container">
+            <label for="imageInput" class="upload-box" style="display: block; cursor: pointer;">
+    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+    <div style="font-size: 15px; color: #cbd5e1;">Supports JPG, PNG, WebP • 100% Original HD Resolution</div>
+    <div class="upload-btn" style="display: inline-block;">📁 Select Photo From Computer</div>
+</label>
+
+            <div class="status" id="statusText">Click the button above to load your photo!</div>
+
+            <div class="workspace" id="workspace">
+                <div class="canvas-outer" id="canvasOuter" oncontextmenu="return false;">
+                    <canvas id="mainCanvas"></canvas>
+                    <div class="hint-bar">💡 Ctrl+Scroll = Zoom • Hand/Right-Click = Move • Ctrl+Z = Undo • Ctrl+Y = Redo</div>
+                </div>
+
+                <div class="controls">
+                    <!-- 1. TOP OPTION: One-Click AI Background Remove -->
+                    <div class="control-group">
+                        <button type="button" class="ai-hero-btn" id="aiRemoveBtn" onclick="triggerAIRemoveBG()">✨ AI Remove Background</button>
+                    </div>
+
+                    <!-- 2. Undo / Redo History -->
+                    <div class="control-group">
+                        <label>⏪ History (Step Back / Forward)</label>
+                        <div class="btn-row">
+                            <button type="button" class="tool-b btn-tool" id="undoBtn" onclick="undo()" disabled>↩️ Undo</button>
+                            <button type="button" class="tool-b btn-tool" id="redoBtn" onclick="redo()" disabled>↪️ Redo</button>
+                        </div>
+                    </div>
+
+                    <!-- 3. Zoom Controls -->
+                    <div class="control-group">
+                        <label>🔍 Zoom View: <span id="zoomVal">100</span>% (Ctrl + Wheel)</label>
+                        <div class="btn-row">
+                            <button type="button" class="tool-b btn-tool" onclick="zoomAtCenter(0.8)">➖ Out</button>
+                            <button type="button" class="tool-b btn-tool" onclick="resetView()">Fit</button>
+                            <button type="button" class="tool-b btn-tool" onclick="zoomAtCenter(1.25)">➕ In</button>
+                        </div>
+                    </div>
+
+                    <!-- 4. Manual Cut / Move / Crop -->
+                    <div class="control-group">
+                        <label>🛠️ Manual Tools</label>
+                        <div class="btn-row">
+                            <button type="button" class="tool-b btn-tool" id="panBtn" onclick="setMode('pan')">✋ Move</button>
+                            <button type="button" class="tool-b btn-tool active" id="eraseBtn" onclick="setMode('erase')">🖌️ Erase</button>
+                            <button type="button" class="tool-b btn-tool" id="restoreBtn" onclick="setMode('restore')">🩹 Restore</button>
+                            <button type="button" class="tool-b btn-tool" id="cropBtn" onclick="setMode('crop')">✂️ Crop</button>
+                        </div>
+                        <div id="brushControls">
+                            <div class="slider-head" style="margin-top:8px;"><span>Brush Size</span><span id="brushVal">25px</span></div>
+                            <input type="range" id="brushSize" min="3" max="150" value="25" oninput="document.getElementById('brushVal').innerText=this.value+'px'">
+                        </div>
+                        <div id="cropControls" style="display:none; margin-top:8px;">
+                            <button type="button" class="tool-b" style="background:#22c55e; color:#0f172a; width:100%;" onclick="applyCrop()">✅ Apply Crop Now</button>
+                        </div>
+                    </div>
+
+                    <!-- 5. Background Color & Background Blur -->
+                    <div class="control-group">
+                        <label>🎨 Background Style & DSLR Blur</label>
+                        <div class="btn-row" style="align-items: center; margin-bottom: 8px;">
+                            <button type="button" class="color-btn" style="background: transparent;" title="Transparent" onclick="setBgMode('transparent')">🚫</button>
+                            <button type="button" class="color-btn" style="background: #ffffff;" title="White (Passport)" onclick="setBgMode('#ffffff')"></button>
+                            <button type="button" class="color-btn" style="background: #0284c7;" title="Blue (Passport)" onclick="setBgMode('#0284c7')"></button>
+                            <button type="button" class="color-btn" style="background: #dc2626;" title="Red" onclick="setBgMode('#dc2626')"></button>
+                            <input type="color" id="customColor" value="#22c55e" onchange="setBgMode(this.value)" title="Pick Custom Color">
+                        </div>
+                        <div class="slider-row">
+                            <div class="slider-head"><span>🌫️ Background Blur (Portrait)</span><span id="bgBlurVal">0px</span></div>
+                            <input type="range" id="bgBlur" min="0" max="30" value="0" oninput="onBgBlurChange()">
+                        </div>
+                    </div>
+
+                    <!-- 6. Pro Color & Light Adjustments -->
+                    <div class="control-group">
+                        <label>🎛️ Pro Color, Tone & Light Studio</label>
+
+                        <div class="slider-row">
+                            <div class="slider-head"><span>Brightness</span><span id="brightVal">100%</span></div>
+                            <input type="range" id="brightness" min="50" max="150" value="100" oninput="renderFinal()">
+                        </div>
+
+                        <div class="slider-row">
+                            <div class="slider-head"><span>Contrast</span><span id="contrastVal">100%</span></div>
+                            <input type="range" id="contrast" min="50" max="150" value="100" oninput="renderFinal()">
+                        </div>
+
+                        <div class="slider-row">
+                            <div class="slider-head"><span>White Point (Highlights)</span><span id="whitePtVal">0</span></div>
+                            <input type="range" id="whitePoint" min="-50" max="50" value="0" oninput="renderFinal()">
+                        </div>
+
+                        <div class="slider-row">
+                            <div class="slider-head"><span>Black Point (Shadows)</span><span id="blackPtVal">0</span></div>
+                            <input type="range" id="blackPoint" min="-50" max="50" value="0" oninput="renderFinal()">
+                        </div>
+
+                        <div class="slider-row">
+                            <div class="slider-head"><span>Saturation</span><span id="satVal">100%</span></div>
+                            <input type="range" id="saturation" min="0" max="200" value="100" oninput="renderFinal()">
+                        </div>
+
+                        <div class="slider-row">
+                            <div class="slider-head"><span>Warmth (Temp)</span><span id="warmVal">0</span></div>
+                            <input type="range" id="warmth" min="-50" max="50" value="0" oninput="renderFinal()">
+                        </div>
+
+                        <div class="slider-row">
+                            <div class="slider-head"><span>Tint (Green / Magenta)</span><span id="tintVal">0</span></div>
+                            <input type="range" id="tint" min="-50" max="50" value="0" oninput="renderFinal()">
+                        </div>
+
+                        <div class="slider-row">
+                            <div class="slider-head"><span>Skin Tone Glow</span><span id="skinVal">0</span></div>
+                            <input type="range" id="skinTone" min="0" max="50" value="0" oninput="renderFinal()">
+                        </div>
+
+                        <div class="slider-row">
+                            <div class="slider-head"><span>Blue Tone (Cool)</span><span id="blueVal">0</span></div>
+                            <input type="range" id="blueTone" min="0" max="50" value="0" oninput="renderFinal()">
+                        </div>
+
+                        <div class="slider-row">
+                            <div class="slider-head"><span>Vignette (Edge Darken)</span><span id="vigVal">0%</span></div>
+                            <input type="range" id="vignette" min="0" max="100" value="0" oninput="renderFinal()">
+                        </div>
+                    </div>
+
+                    <!-- 7. Rotate & Reset -->
+                    <div class="btn-row">
+                        <button type="button" class="tool-b btn-tool" onclick="rotateImage()">🔄 Rotate 90°</button>
+                        <button type="button" class="tool-b btn-tool" onclick="resetAll()">🗑️ Reset All</button>
+                    </div>
+
+                    <button type="button" class="btn-primary" onclick="downloadHD()">⬇️ Download Original HD PNG</button>
+                </div>
+            </div>
+        </div>
+
+        <article class="seo-article">
+            <h2>How to Use SmartWebTools AI Background Remover & Pro Photo Editor?</h2>
+            <p>With <span class="highlight">SmartWebTools Pro Photo Studio</span>, you get complete control over your photo without losing a single pixel of HD quality:</p>
+            <ol>
+                <li><strong>Upload Your Photo:</strong> Click <em>"Select Photo From Computer"</em> to open your full-resolution image in the editor first.</li>
+                <li><strong>One-Click AI Background Remove:</strong> Click the top <strong>✨ AI Remove Background</strong> button whenever you want to erase the background automatically.</li>
+                <li><strong>DSLR Background Blur & Colors:</strong> Keep your original background and slide <strong>🌫️ Background Blur</strong> for a portrait effect, or choose solid White/Blue passport colors.</li>
+                <li><strong>Pro Color & Tone Grading:</strong> Fine-tune <strong>White Point, Black Point (Shadows), Saturation, Warmth, Tint, Skin Tone Glow, Blue Tone, and Vignette</strong> just like a desktop photo editor.</li>
+                <li><strong>Download Original HD PNG:</strong> Save your edited masterpiece in full original resolution with zero watermark.</li>
+            </ol>
+        </article>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact Us</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="/terms">Terms & Conditions</a>
+        </div>
+        <div>© 2026 SmartWebTools. All Rights Reserved.</div>
+    </footer>
+
+    <script>
+        
+        const imageInput = document.getElementById('imageInput');
+        const statusText = document.getElementById('statusText');
+        const workspace = document.getElementById('workspace');
+        const canvasOuter = document.getElementById('canvasOuter');
+        const canvas = document.getElementById('mainCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let origCanvas = document.createElement('canvas');
+        let origCtx = origCanvas.getContext('2d');
+        let maskCanvas = document.createElement('canvas');
+        let maskCtx = maskCanvas.getContext('2d');
+        let initialBackupCanvas = document.createElement('canvas');
+
+        let currentMode = 'erase';
+        let bgMode = 'transparent'; // 'transparent', 'blur', or hex color
+        let isActionActive = false;
+        let imageLoaded = false;
+        let isPanning = false;
+        let brushChanged = false;
+        let hasAIRun = false;
+
+        // Undo / Redo Stack
+        let historyStack = [];
+        let historyIndex = -1;
+
+        function saveHistory() {
+            if (historyIndex < historyStack.length - 1) {
+                historyStack = historyStack.slice(0, historyIndex + 1);
+            }
+            if (historyStack.length >= 20) historyStack.shift();
+
+            const snapMask = document.createElement('canvas');
+            snapMask.width = maskCanvas.width; snapMask.height = maskCanvas.height;
+            snapMask.getContext('2d').drawImage(maskCanvas, 0, 0);
+
+            const snapOrig = document.createElement('canvas');
+            snapOrig.width = origCanvas.width; snapOrig.height = origCanvas.height;
+            snapOrig.getContext('2d').drawImage(origCanvas, 0, 0);
+
+            historyStack.push({ mask: snapMask, orig: snapOrig });
+            historyIndex = historyStack.length - 1;
+            updateHistoryButtons();
+        }
+
+        function updateHistoryButtons() {
+            document.getElementById('undoBtn').disabled = (historyIndex <= 0);
+            document.getElementById('redoBtn').disabled = (historyIndex >= historyStack.length - 1);
+        }
+
+        function restoreHistoryState(idx) {
+            const state = historyStack[idx];
+            if (!state) return;
+            origCanvas.width = state.orig.width; origCanvas.height = state.orig.height;
+            origCtx.drawImage(state.orig, 0, 0);
+            maskCanvas.width = state.mask.width; maskCanvas.height = state.mask.height;
+            maskCtx.drawImage(state.mask, 0, 0);
+            if (canvas.width !== maskCanvas.width || canvas.height !== maskCanvas.height) {
+                canvas.width = maskCanvas.width; canvas.height = maskCanvas.height;
+                resetView();
+            }
+            renderFinal();
+            updateHistoryButtons();
+        }
+
+        function undo() { if (historyIndex > 0) { historyIndex--; restoreHistoryState(historyIndex); } }
+        function redo() { if (historyIndex < historyStack.length - 1) { historyIndex++; restoreHistoryState(historyIndex); } }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
+            else if (e.ctrlKey && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
+        });
+
+        // Pan & Zoom
+        let scale = 1, fitScale = 1, panX = 0, panY = 0, startPanX = 0, startPanY = 0;
+        let cropStart = null, cropRect = null;
+
+        imageInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            historyStack = [];
+            historyIndex = -1;
+            hasAIRun = false;
+            bgMode = 'transparent';
+            resetSlidersOnly();
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    const w = img.naturalWidth;
+                    const h = img.naturalHeight;
+
+                    origCanvas.width = w; origCanvas.height = h;
+                    origCtx.drawImage(img, 0, 0, w, h);
+
+                    maskCanvas.width = w; maskCanvas.height = h;
+                    maskCtx.drawImage(img, 0, 0, w, h);
+
+                    initialBackupCanvas.width = w; initialBackupCanvas.height = h;
+                    initialBackupCanvas.getContext('2d').drawImage(img, 0, 0, w, h);
+
+                    canvas.width = w; canvas.height = h;
+                    workspace.style.display = 'grid';
+                    resetView();
+                    renderFinal();
+                    saveHistory();
+                    statusText.innerText = `✅ Photo Loaded in Full HD (${w}x${h}px)! Click "✨ AI Remove Background" on the right or edit directly.`;
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // STEP 2: On-Demand AI Background Removal when user clicks the top button
+        function loadScript(src) {
+            return new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = src; s.crossOrigin = "anonymous";
+                s.onload = resolve; s.onerror = reject;
+                document.head.appendChild(s);
+            });
+        }
+
+        let selfieSegmentation = null;
+        async function triggerAIRemoveBG() {
+            const btn = document.getElementById('aiRemoveBtn');
+            btn.disabled = true;
+            btn.innerText = "⏳ Removing Background...";
+            statusText.innerText = "⏳ AI is cutting out background in Full HD...";
+
+            try {
+                if (!selfieSegmentation) {
+                    const scriptUrl = "https://" + "cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js";
+                    await loadScript(scriptUrl);
+                    selfieSegmentation = new window.SelfieSegmentation({
+                        locateFile: (file) => "https://" + "cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/" + file
+                    });
+                    selfieSegmentation.setOptions({ modelSelection: 1 });
+                }
+
+                await new Promise((resolve, reject) => {
+                    const timer = setTimeout(() => reject(new Error("AI Timeout")), 8000);
+                    selfieSegmentation.onResults((results) => {
+                        clearTimeout(timer);
+                        const w = origCanvas.width;
+                        const h = origCanvas.height;
+
+                        const tempMask = document.createElement('canvas');
+                        tempMask.width = w; tempMask.height = h;
+                        tempMask.getContext('2d').drawImage(results.segmentationMask, 0, 0, w, h);
+
+                        maskCtx.clearRect(0, 0, w, h);
+                        maskCtx.drawImage(origCanvas, 0, 0, w, h);
+                        maskCtx.globalCompositeOperation = 'destination-in';
+                        maskCtx.drawImage(tempMask, 0, 0, w, h);
+                        maskCtx.globalCompositeOperation = 'source-over';
+
+                        hasAIRun = true;
+                        if (parseInt(document.getElementById('bgBlur').value) > 0) {
+                            bgMode = 'blur';
+                        } else {
+                            bgMode = 'transparent';
+                        }
+                        renderFinal();
+                        saveHistory();
+                        resolve();
+                    });
+                    selfieSegmentation.send({ image: origCanvas });
+                });
+
+                statusText.innerText = "✅ AI Background Removed in Full HD! Now adjust Blur, Colors, or Manual Brush.";
+            } catch (err) {
+                statusText.innerText = "⚠️ AI took too long—you can use the Manual Erase Brush directly!";
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "✨ AI Remove Background";
+            }
+        }
+        // Background Mode & DSLR Blur
+        function setBgMode(mode) {
+            bgMode = mode;
+            document.getElementById('bgBlur').value = 0;
+            document.getElementById('bgBlurVal').innerText = "0px";
+            renderFinal();
+        }
+
+        async function onBgBlurChange() {
+            const blurPx = parseInt(document.getElementById('bgBlur').value);
+            document.getElementById('bgBlurVal').innerText = blurPx + "px";
+            if (blurPx > 0 && !hasAIRun) {
+                // Automatically separate subject if user slides Blur before clicking AI Remove BG
+                await triggerAIRemoveBG();
+            }
+            bgMode = (blurPx > 0) ? 'blur' : 'transparent';
+            renderFinal();
+        }
+
+        // Master Render Engine (Applies Background, Blur, Tone Curves, Warmth, Tint, Skin/Blue Tone & Vignette)
+        function renderFinal() {
+            const w = canvas.width;
+            const h = canvas.height;
+
+            const bright = parseInt(document.getElementById('brightness').value);
+            const contrast = parseInt(document.getElementById('contrast').value);
+            const whitePt = parseInt(document.getElementById('whitePoint').value);
+            const blackPt = parseInt(document.getElementById('blackPoint').value);
+            const sat = parseInt(document.getElementById('saturation').value);
+            const warmth = parseInt(document.getElementById('warmth').value);
+            const tint = parseInt(document.getElementById('tint').value);
+            const skinTone = parseInt(document.getElementById('skinTone').value);
+            const blueTone = parseInt(document.getElementById('blueTone').value);
+            const vignette = parseInt(document.getElementById('vignette').value);
+            const blurPx = parseInt(document.getElementById('bgBlur').value);
+
+            // Update UI Labels
+            document.getElementById('brightVal').innerText = bright + "%";
+            document.getElementById('contrastVal').innerText = contrast + "%";
+            document.getElementById('whitePtVal').innerText = whitePt;
+            document.getElementById('blackPtVal').innerText = blackPt;
+            document.getElementById('satVal').innerText = sat + "%";
+            document.getElementById('warmVal').innerText = warmth;
+            document.getElementById('tintVal').innerText = tint;
+            document.getElementById('skinVal').innerText = skinTone;
+            document.getElementById('blueVal').innerText = blueTone;
+            document.getElementById('vigVal').innerText = vignette + "%";
+
+            ctx.save();
+            ctx.clearRect(0, 0, w, h);
+
+            // 1. Draw Background Layer (Blur Original, Solid Color, or Transparent)
+            if (bgMode === 'blur' && blurPx > 0) {
+                ctx.save();
+                ctx.filter = `blur(${blurPx}px)`;
+                ctx.drawImage(origCanvas, 0, 0, w, h);
+                ctx.restore();
+            } else if (bgMode !== 'transparent' && bgMode !== 'blur') {
+                ctx.fillStyle = bgMode;
+                ctx.fillRect(0, 0, w, h);
+            }
+
+            // 2. Apply CSS Base Filters (Brightness, Contrast, Saturation) to Subject
+            const adjBright = bright + (whitePt * 0.4) - (blackPt * 0.3);
+            const adjContrast = contrast + (whitePt * 0.3) + (blackPt * 0.4);
+            ctx.filter = `brightness(${adjBright}%) contrast(${adjContrast}%) saturate(${sat}%)`;
+            ctx.drawImage(maskCanvas, 0, 0);
+            ctx.filter = 'none';
+
+            // 3. Apply Color Grading Overlays (Warmth, Tint, Skin Tone, Blue Tone) clipped to Subject
+            if (warmth !== 0 || tint !== 0 || skinTone > 0 || blueTone > 0) {
+                const gradeCanvas = document.createElement('canvas');
+                gradeCanvas.width = w; gradeCanvas.height = h;
+                const gCtx = gradeCanvas.getContext('2d');
+
+                gCtx.drawImage(maskCanvas, 0, 0);
+                gCtx.globalCompositeOperation = 'source-atop';
+
+                // Warmth (Orange vs Cool Blue)
+                if (warmth > 0) {
+                    gCtx.fillStyle = `rgba(255, 145, 0, ${warmth / 220})`;
+                    gCtx.fillRect(0, 0, w, h);
+                } else if (warmth < 0) {
+                    gCtx.fillStyle = `rgba(0, 140, 255, ${Math.abs(warmth) / 220})`;
+                    gCtx.fillRect(0, 0, w, h);
+                }
+
+                // Tint (Magenta vs Green)
+                if (tint > 0) {
+                    gCtx.fillStyle = `rgba(255, 0, 180, ${tint / 250})`;
+                    gCtx.fillRect(0, 0, w, h);
+                } else if (tint < 0) {
+                    gCtx.fillStyle = `rgba(0, 220, 100, ${Math.abs(tint) / 250})`;
+                    gCtx.fillRect(0, 0, w, h);
+                }
+
+                // Skin Tone Glow (Warm Peach/Golden Radiance)
+                if (skinTone > 0) {
+                    gCtx.fillStyle = `rgba(255, 185, 140, ${skinTone / 180})`;
+                    gCtx.fillRect(0, 0, w, h);
+                }
+
+                // Blue Tone (Cinematic Cool Teal/Blue)
+                if (blueTone > 0) {
+                    gCtx.fillStyle = `rgba(30, 120, 255, ${blueTone / 180})`;
+                    gCtx.fillRect(0, 0, w, h);
+                }
+
+                ctx.drawImage(gradeCanvas, 0, 0);
+            }
+
+            // 4. Vignette Effect
+            if (vignette > 0) {
+                const rad = Math.max(w, h) * 0.75;
+                const grad = ctx.createRadialGradient(w / 2, h / 2, rad * 0.35, w / 2, h / 2, rad);
+                grad.addColorStop(0, 'rgba(0,0,0,0)');
+                grad.addColorStop(1, `rgba(0,0,0,${vignette / 115})`);
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, w, h);
+            }
+
+            ctx.restore();
+
+            // 5. Crop Box Overlay
+            if (currentMode === 'crop' && cropRect) {
+                ctx.save();
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = Math.max(4, w / 150);
+                ctx.setLineDash([12, 8]);
+                ctx.strokeRect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+                ctx.fillStyle = 'rgba(56, 189, 248, 0.15)';
+                ctx.fillRect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
+                ctx.restore();
+            }
+        }
+
+        // Pan & Zoom Logic
+        function updateTransform() {
+            canvas.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+            document.getElementById('zoomVal').innerText = Math.round((scale / fitScale) * 100);
+        }
+        function resetView() {
+            const ow = canvasOuter.clientWidth || 700;
+            const oh = canvasOuter.clientHeight || 620;
+            fitScale = Math.min((ow - 40) / canvas.width, (oh - 40) / canvas.height);
+            scale = fitScale;
+            panX = (ow - canvas.width * scale) / 2;
+            panY = (oh - canvas.height * scale) / 2;
+            updateTransform();
+        }
+        function zoomAtPoint(factor, clientX, clientY) {
+            const rect = canvasOuter.getBoundingClientRect();
+            const mouseX = clientX - rect.left;
+            const mouseY = clientY - rect.top;
+            const newScale = Math.min(fitScale * 8, Math.max(fitScale * 0.25, scale * factor));
+            const ratio = newScale / scale;
+            panX = mouseX - (mouseX - panX) * ratio;
+            panY = mouseY - (mouseY - panY) * ratio;
+            scale = newScale;
+            updateTransform();
+        }
+        function zoomAtCenter(factor) {
+            const rect = canvasOuter.getBoundingClientRect();
+            zoomAtPoint(factor, rect.left + rect.width / 2, rect.top + rect.height / 2);
+        }
+        canvasOuter.addEventListener('wheel', (e) => {
+            if (e.ctrlKey) {
+                e.preventDefault();
+                zoomAtPoint(e.deltaY < 0 ? 1.15 : 0.85, e.clientX, e.clientY);
+            }
+        }, { passive: false });
+
+        function getCanvasCoords(e) {
+            const rect = canvasOuter.getBoundingClientRect();
+            return { x: (e.clientX - rect.left - panX) / scale, y: (e.clientY - rect.top - panY) / scale };
+        }
+
+        canvasOuter.addEventListener('mousedown', (e) => {
+            if (e.button === 2 || currentMode === 'pan') {
+                isPanning = true; startPanX = e.clientX - panX; startPanY = e.clientY - panY;
+                canvas.style.cursor = 'grabbing'; return;
+            }
+            if (e.button === 0) {
+                isActionActive = true;
+                const pos = getCanvasCoords(e);
+                if (currentMode === 'crop') { cropStart = pos; cropRect = { x: pos.x, y: pos.y, w: 0, h: 0 }; }
+                else { brushChanged = true; drawBrush(pos); }
+            }
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (isPanning) { panX = e.clientX - startPanX; panY = e.clientY - startPanY; updateTransform(); return; }
+            if (!isActionActive) return;
+            const pos = getCanvasCoords(e);
+            if (currentMode === 'crop' && cropStart) {
+                cropRect = { x: Math.min(cropStart.x, pos.x), y: Math.min(cropStart.y, pos.y), w: Math.abs(pos.x - cropStart.x), h: Math.abs(pos.y - cropStart.y) };
+                renderFinal();
+            } else { drawBrush(pos); }
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (brushChanged) { brushChanged = false; saveHistory(); }
+            isPanning = false; isActionActive = false;
+            canvas.style.cursor = (currentMode === 'pan') ? 'grab' : 'crosshair';
+        });
+
+        function drawBrush(pos) {
+            const radius = (document.getElementById('brushSize').value / 2) / scale;
+            maskCtx.save();
+            maskCtx.beginPath();
+            maskCtx.arc(pos.x, pos.y, radius, 0, Math.PI * 2);
+            maskCtx.closePath();
+            if (currentMode === 'erase') { maskCtx.globalCompositeOperation = 'destination-out'; maskCtx.fill(); }
+            else if (currentMode === 'restore') { maskCtx.clip(); maskCtx.drawImage(origCanvas, 0, 0, maskCanvas.width, maskCanvas.height); }
+            maskCtx.restore();
+            renderFinal();
+        }
+
+        function applyCrop() {
+            if (!cropRect || cropRect.w < 10 || cropRect.h < 10) { alert("Drag over the photo to select area first!"); return; }
+            const { x, y, w, h } = cropRect;
+            const cropCvs = (src) => {
+                const t = document.createElement('canvas'); t.width = Math.round(w); t.height = Math.round(h);
+                t.getContext('2d').drawImage(src, x, y, w, h, 0, 0, t.width, t.height); return t;
+            };
+            const newOrig = cropCvs(origCanvas), newMask = cropCvs(maskCanvas);
+            origCanvas.width = newOrig.width; origCanvas.height = newOrig.height; origCtx.drawImage(newOrig, 0, 0);
+            maskCanvas.width = newMask.width; maskCanvas.height = newMask.height; maskCtx.drawImage(newMask, 0, 0);
+            canvas.width = newMask.width; canvas.height = newMask.height;
+            cropRect = null; resetView(); renderFinal(); saveHistory();
+        }
+
+        function setMode(mode) {
+            currentMode = mode; cropRect = null;
+            ['panBtn', 'eraseBtn', 'restoreBtn', 'cropBtn'].forEach(id => document.getElementById(id).classList.remove('active'));
+            document.getElementById(mode + 'Btn').classList.add('active');
+            document.getElementById('brushControls').style.display = (mode === 'erase' || mode === 'restore') ? 'block' : 'none';
+            document.getElementById('cropControls').style.display = (mode === 'crop') ? 'block' : 'none';
+            canvas.style.cursor = (mode === 'pan') ? 'grab' : 'crosshair';
+            renderFinal();
+        }
+
+        function rotateImage() {
+            const rotCvs = (src) => {
+                const t = document.createElement('canvas'); t.width = src.height; t.height = src.width;
+                const tc = t.getContext('2d'); tc.translate(t.width / 2, t.height / 2); tc.rotate(90 * Math.PI / 180);
+                tc.drawImage(src, -src.width / 2, -src.height / 2); return t;
+            };
+            const rOrig = rotCvs(origCanvas), rMask = rotCvs(maskCanvas);
+            origCanvas.width = rOrig.width; origCanvas.height = rOrig.height; origCtx.drawImage(rOrig, 0, 0);
+            maskCanvas.width = rMask.width; maskCanvas.height = rMask.height; maskCtx.drawImage(rMask, 0, 0);
+            canvas.width = rMask.width; canvas.height = rMask.height;
+            resetView(); renderFinal(); saveHistory();
+        }
+
+        function resetSlidersOnly() {
+            document.getElementById('bgBlur').value = 0;
+            document.getElementById('brightness').value = 100;
+            document.getElementById('contrast').value = 100;
+            document.getElementById('whitePoint').value = 0;
+            document.getElementById('blackPoint').value = 0;
+            document.getElementById('saturation').value = 100;
+            document.getElementById('warmth').value = 0;
+            document.getElementById('tint').value = 0;
+            document.getElementById('skinTone').value = 0;
+            document.getElementById('blueTone').value = 0;
+            document.getElementById('vignette').value = 0;
+        }
+
+        function resetAll() {
+            resetSlidersOnly();
+            bgMode = 'transparent';
+            hasAIRun = false;
+            origCanvas.width = initialBackupCanvas.width; origCanvas.height = initialBackupCanvas.height;
+            origCtx.drawImage(initialBackupCanvas, 0, 0);
+            maskCanvas.width = initialBackupCanvas.width; maskCanvas.height = initialBackupCanvas.height;
+            maskCtx.drawImage(initialBackupCanvas, 0, 0);
+            canvas.width = maskCanvas.width; canvas.height = maskCanvas.height;
+            resetView(); renderFinal(); saveHistory();
+        }
+
+        function downloadHD() {
+            cropRect = null; renderFinal();
+            const link = document.createElement('a');
+            link.download = 'SmartWebTools-Pro-HD.png';
+            link.href = canvas.toDataURL('image/png', 1.0);
+            link.click();
+        }
+    </script>
+</a>
+</body>
+</html>

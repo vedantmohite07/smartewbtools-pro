@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- US, UK & India High-Search SEO Keywords -->
+    <title>Free Passport Size Photo Maker & KB Resizer (20KB, 50KB, 2x2 Inch) | SmartWebTools</title>
+    <meta name="description" content="Create official US (2x2 inch), UK (35x45mm), and Indian passport size photos online free. Resize image to exact 20KB or 50KB without losing quality.">
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0f172a; color: #f8fafc; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+        
+        .navbar { width: 100%; background: #1e293b; border-bottom: 1px solid #334155; padding: 18px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .navbar .logo { font-size: 24px; font-weight: 800; color: #38bdf8; text-decoration: none; }
+        .navbar .nav-links { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+        .navbar .nav-links a, .navbar .dropbtn { color: #f8fafc; text-decoration: none; font-size: 16px; font-weight: 600; background: none; border: none; cursor: pointer; }
+        .navbar .nav-links a:hover, .navbar .dropbtn:hover { color: #38bdf8; }
+
+        .main-wrap { width: 100%; max-width: 1100px; padding: 24px 16px; flex: 1; }
+        .header { text-align: center; margin-bottom: 20px; }
+        .header h1 { color: #38bdf8; margin-bottom: 6px; font-size: 28px; }
+        .header p { color: #94a3b8; font-size: 15px; margin: 0; }
+
+        .container { background: #1e293b; padding: 24px; border-radius: 16px; width: 100%; box-shadow: 0 10px 25px rgba(0,0,0,0.4); margin-bottom: 30px; }
+        .upload-box { border: 2px dashed #38bdf8; border-radius: 12px; padding: 22px; text-align: center; background: #0f172a; cursor: pointer; display: block; }
+        .upload-box:hover { background: #172554; }
+        .upload-btn { background: #38bdf8; color: #0f172a; padding: 11px 22px; font-size: 15px; font-weight: bold; border-radius: 8px; display: inline-block; margin-top: 8px; }
+
+        .workspace { display: none; grid-template-columns: 1fr 350px; gap: 22px; margin-top: 20px; }
+        @media (max-width: 850px) { .workspace { grid-template-columns: 1fr; } }
+
+        .preview-box { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        canvas { max-width: 100%; max-height: 450px; border: 2px solid #38bdf8; background: #fff; }
+        .file-info { margin-top: 12px; font-size: 14px; color: #4ade80; font-weight: bold; }
+
+        .controls { background: #0f172a; padding: 18px; border-radius: 12px; display: flex; flex-direction: column; gap: 14px; }
+        .control-group { border-bottom: 1px solid #1e293b; padding-bottom: 12px; }
+        .control-group label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
+        select, input[type="number"] { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 14px; }
+        .btn-row { display: flex; gap: 8px; }
+        .btn-tool { background: #334155; color: #fff; border: none; padding: 9px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; flex: 1; }
+        .btn-tool.active { background: #38bdf8; color: #0f172a; }
+        .btn-primary { background: #22c55e; color: #0f172a; width: 100%; font-size: 15px; padding: 13px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .btn-primary:hover { background: #16a34a; color: #fff; }
+
+        .seo-article { background: #1e293b; padding: 30px; border-radius: 16px; width: 100%; line-height: 1.7; color: #cbd5e1; border: 1px solid #334155; }
+        .seo-article h2 { color: #38bdf8; margin-top: 22px; margin-bottom: 10px; font-size: 21px; }
+        .seo-article h2:first-child { margin-top: 0; }
+        .faq-item { margin-bottom: 14px; background: #0f172a; padding: 14px 18px; border-radius: 10px; border-left: 4px solid #38bdf8; }
+        .faq-item strong { color: #f8fafc; display: block; margin-bottom: 4px; }
+
+        .footer { width: 100%; background: #1e293b; border-top: 1px solid #334155; padding: 22px; text-align: center; color: #94a3b8; font-size: 14px; margin-top: 30px; }
+        .footer-links { margin-bottom: 8px; display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; }
+        .footer-links a { color: #38bdf8; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">⚡ SmartWebTools</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <div class="dropdown">
+                <button class="dropbtn">All Tools ▼</button>
+                <div class="dropdown-content">
+                    <a href="/background-remover">🖼️ AI Background Remover</a>
+                    <a href="/passport-photo-marker">🪪 Passport Photo & KB Marker</a>
+                    <a href="/image-compressor">🗜️ Image Compressor</a>
+                    <a href="/pdf-converter">📄 PDF Converter</a>
+                    <a href="/password-generator">🔐 Password Generator</a>
+                    <a href="/word-counter">📝 Word Counter</a>
+                </div>
+            </div>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="/terms">Terms of Service</a>
+        </div>
+    </nav>
+
+    <div class="main-wrap">
+        <div class="header">
+            <h1>Passport Size Photo Maker & Exact KB Resizer (US / UK / India)</h1>
+            <p>Create official 2x2 inch (US), 35x45mm (UK/EU), or Indian exam photos and compress them to exact 20KB, 50KB, or 100KB online free.</p>
+        </div>
+
+        <div class="container">
+            <label for="photoInput" class="upload-box">
+                <input type="file" id="photoInput" accept="image/*" style="display:none;">
+                <div style="font-size: 15px; color: #cbd5e1;">Supports JPG, PNG, WebP • Instant High-DPI Print & Form Ready</div>
+                <div class="upload-btn">📁 Upload Photo to Resize</div>
+            </label>
+
+            <div class="workspace" id="workspace">
+                <div class="preview-box">
+                    <canvas id="outCanvas"></canvas>
+                    <div class="file-info" id="sizeInfo">Estimated Size: -- KB</div>
+                </div>
+
+                <div class="controls">
+                    <div class="control-group">
+                        <label>🌍 Select Country / Standard Size</label>
+                        <select id="presetSize" onchange="renderPhoto()">
+                            <option value="600x600">🇺🇸 US Passport / Visa (2x2 inch • 600x600 px)</option>
+                            <option value="413x531">🇬🇧 UK / Europe / India Passport (35x45 mm • 413x531 px)</option>
+                            <option value="300x300">🇮🇳 Indian Exam Form Square (300x300 px)</option>
+                            <option value="400x150">✍️ Signature Resize (400x150 px)</option>
+                            <option value="orig">📐 Keep Original Dimensions</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label>📄 Output Sheet Layout</label>
+                        <div class="btn-row">
+                            <button type="button" class="btn-tool active" id="singleBtn" onclick="setLayout('single')">Single Photo</button>
+                            <button type="button" class="btn-tool" id="sheetBtn" onclick="setLayout('sheet')">6-Photo Print Sheet (4x6")</button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label>⚖️ Target File Size (Exact KB)</label>
+                        <div class="btn-row" style="margin-bottom:8px;">
+                            <button type="button" class="btn-tool" onclick="setTargetKB(20)">20 KB</button>
+                            <button type="button" class="btn-tool" onclick="setTargetKB(50)">50 KB</button>
+                            <button type="button" class="btn-tool" onclick="setTargetKB(100)">100 KB</button>
+                        </div>
+                        <input type="number" id="targetKB" value="50" min="5" max="2000" onchange="renderPhoto()">
+                    </div>
+
+                    <div class="control-group">
+                        <label>🖼️ Add Thin Border (For Printing)</label>
+                        <div class="btn-row">
+                            <button type="button" class="btn-tool active" id="noBorderBtn" onclick="setBorder(false)">No Border</button>
+                            <button type="button" class="btn-tool" id="yesBorderBtn" onclick="setBorder(true)">Black Border</button>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-primary" onclick="downloadPhoto()">⬇️ Download Ready JPG Photo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEO Article & FAQ for Google Ranking -->
+        <article class="seo-article">
+            <h2>How to Make a Passport Size Photo & Resize to 20KB or 50KB Online?</h2>
+            <p>Whether you are applying for a <strong>US 2x2 inch passport</strong>, a <strong>UK 35x45mm visa</strong>, or uploading documents for an online exam form requiring an exact <strong>20KB or 50KB JPG</strong>, SmartWebTools makes it effortless in seconds:</p>
+            <ol>
+                <li><strong>Upload Your Picture:</strong> Select any clear front-facing photo from your computer or phone.</li>
+                <li><strong>Pick Your Country Standard:</strong> Choose 2x2 inch (600x600px) for US applications, 35x45mm for UK/India passports, or keep original dimensions.</li>
+                <li><strong>Set Exact KB Limit:</strong> Click <strong>20 KB</strong>, <strong>50 KB</strong>, or enter any custom KB size—our smart compression automatically adjusts quality to stay right under your target limit.</li>
+                <li><strong>Download & Use:</strong> Download your single JPG or a 6-photo 4x6 inch printable sheet immediately.</li>
+            </ol>
+
+            <h2>Frequently Asked Questions (FAQ)</h2>
+            <div class="faq-item">
+                <strong>Q1. What is the official size for a US passport photo in pixels?</strong>
+                A standard US passport or visa photo is 2 x 2 inches (51 x 51 mm), which equals 600 x 600 pixels at 300 DPI.
+            </div>
+            <div class="faq-item">
+                <strong>Q2. How do I resize a photo to under 20KB without making it blurry?</strong>
+                Select your dimension preset first, then click the "20 KB" button. Our tool optimizes the JPEG encoding so the file stays below 20KB while keeping facial details sharp.
+            </div>
+            <div class="faq-item">
+                <strong>Q3. Are my personal photos uploaded to any server?</strong>
+                No. All resizing and sheet generation happen 100% locally inside your web browser for complete privacy.
+            </div>
+        </article>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact Us</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="/terms">Terms & Conditions</a>
+        </div>
+        <div>© 2026 SmartWebTools. All Rights Reserved.</div>
+    </footer>
+
+    <script>
+        const photoInput = document.getElementById('photoInput');
+        const workspace = document.getElementById('workspace');
+        const canvas = document.getElementById('outCanvas');
+        const ctx = canvas.getContext('2d');
+        const sizeInfo = document.getElementById('sizeInfo');
+
+        let loadedImg = null;
+        let layoutMode = 'single';
+        let hasBorder = false;
+        let finalDataUrl = '';
+
+        photoInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    loadedImg = img;
+                    workspace.style.display = 'grid';
+                    renderPhoto();
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function setLayout(mode) {
+            layoutMode = mode;
+            document.getElementById('singleBtn').classList.toggle('active', mode === 'single');
+            document.getElementById('sheetBtn').classList.toggle('active', mode === 'sheet');
+            renderPhoto();
+        }
+
+        function setBorder(val) {
+            hasBorder = val;
+            document.getElementById('noBorderBtn').classList.toggle('active', !val);
+            document.getElementById('yesBorderBtn').classList.toggle('active', val);
+            renderPhoto();
+        }
+
+        function setTargetKB(kb) {
+            document.getElementById('targetKB').value = kb;
+            renderPhoto();
+        }
+
+        function drawCroppedCenter(targetCtx, img, dx, dy, dw, dh) {
+            const imgRatio = img.naturalWidth / img.naturalHeight;
+            const boxRatio = dw / dh;
+            let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+
+            if (imgRatio > boxRatio) {
+                sw = img.naturalHeight * boxRatio;
+                sx = (img.naturalWidth - sw) / 2;
+            } else {
+                sh = img.naturalWidth / boxRatio;
+                sy = (img.naturalHeight - sh) / 2;
+            }
+            targetCtx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+            if (hasBorder) {
+                targetCtx.strokeStyle = '#000000';
+                targetCtx.lineWidth = 3;
+                targetCtx.strokeRect(dx, dy, dw, dh);
+            }
+        }
+
+        function renderPhoto() {
+            if (!loadedImg) return;
+            const preset = document.getElementById('presetSize').value;
+            let w = loadedImg.naturalWidth, h = loadedImg.naturalHeight;
+            if (preset !== 'orig') {
+                const parts = preset.split('x');
+                w = parseInt(parts[0]);
+                h = parseInt(parts[1]);
+            }
+
+            if (layoutMode === 'single') {
+                canvas.width = w;
+                canvas.height = h;
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, w, h);
+                drawCroppedCenter(ctx, loadedImg, 0, 0, w, h);
+            } else {
+                // 4x6 inch sheet (1800x1200 px) with 6 photos (3x2 grid)
+                canvas.width = 1800;
+                canvas.height = 1200;
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, 1800, 1200);
+                const cellW = 540, cellH = 540;
+                const gapX = 45, gapY = 40;
+                for (let row = 0; row < 2; row++) {
+                    for (let col = 0; col < 3; col++) {
+                        const x = gapX + col * (cellW + gapX);
+                        const y = gapY + row * (cellH + gapY);
+                        drawCroppedCenter(ctx, loadedImg, x, y, cellW, cellH);
+                    }
+                }
+            }
+
+            // Binary search JPEG quality to hit exact target KB
+            const targetBytes = parseInt(document.getElementById('targetKB').value || 50) * 1024;
+            let minQ = 0.05, maxQ = 0.98, bestUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+            for (let i = 0; i < 8; i++) {
+                const midQ = (minQ + maxQ) / 2;
+                const url = canvas.toDataURL('image/jpeg', midQ);
+                const byteLen = Math.round((url.length - 23) * 0.75);
+                if (byteLen <= targetBytes) {
+                    bestUrl = url;
+                    minQ = midQ;
+                } else {
+                    maxQ = midQ;
+                }
+            }
+            finalDataUrl = bestUrl;
+            const finalKB = Math.max(1, Math.round(((finalDataUrl.length - 23) * 0.75) / 1024));
+            sizeInfo.innerText = `✅ Ready! Dimensions: ${canvas.width}x${canvas.height}px • Actual Size: ${finalKB} KB`;
+        }
+
+        function downloadPhoto() {
+            if (!finalDataUrl) return;
+            const link = document.createElement('a');
+            link.download = 'SmartWebTools-Passport-Photo.jpg';
+            link.href = finalDataUrl;
+            link.click();
+        }
+    </script>
+</body>
+</html>

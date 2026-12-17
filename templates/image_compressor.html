@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compress image online and reduce image size in KB. Compress JPEG to 50KB without losing quality, convert WebP to JPG, and resize photos for UK passport and Instagram.">
+    <title>Compress Image Online - Reduce Image Size in KB Free | SmartWebTools</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">⚡ SmartWebTools</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <div class="dropdown">
+                <button class="dropbtn">All Tools ▼</button>
+                <div class="dropdown-content">
+                    <a href="/password-generator">🛡️ Password Generator</a>
+                    <a href="/word-counter">📝 Word & Character Counter</a>
+                    <a href="/image-compressor">🖼️ Image Compressor</a>
+                    <a href="/pdf-converter">📄 PDF Converter</a>
+                    <a href="/background-remover">🖼️ Background Remover</a>
+                    <a href="/passport-photo-marker">📸 Passport Photo Marker</a>
+                </div>
+            </div>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+        </div>
+    </nav>
+
+    <main class="wrapper">
+        <section class="hero">
+            <h1>Free Online Image Compressor & Size Reducer (KB)</h1>
+            <p>Compress JPEG, PNG, and WebP images to 50KB or 100KB without losing visual quality—100% private in your browser.</p>
+        </section>
+
+        <div class="card full-card">
+            <div class="input-group">
+                <label style="display:block; margin-bottom:8px; color:#38bdf8; font-weight:bold;">1. Select Image (JPG, PNG, or WebP):</label>
+                <input type="file" id="imgInput" accept="image/*" onchange="previewImage()">
+            </div>
+
+            <div class="tools-grid" style="margin-top:20px;">
+                <div>
+                    <label for="qualityRange" style="color:#cbd5e1;">Compression Quality: <strong id="qualityVal" style="color:#38bdf8;">70%</strong></label>
+                    <input type="range" id="qualityRange" min="10" max="95" value="70" style="width:100%; margin:10px 0;" oninput="document.getElementById('qualityVal').innerText = this.value + '%'">
+                </div>
+
+                <div>
+                    <label for="formatSelect" style="color:#cbd5e1;">Output Format:</label>
+                    <select id="formatSelect" style="width:100%; padding:10px; margin-top:8px; border-radius:8px; background:#0f172a; color:#f8fafc; border:1px solid #475569;">
+                        <option value="image/jpeg">JPEG / JPG (Best for 50KB-100KB)</option>
+                        <option value="image/webp">WebP (Smallest Web Size)</option>
+                        <option value="image/png">PNG (Transparent Graphics)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="margin-top:15px;">
+                <label for="maxWidthInput" style="color:#cbd5e1;">Max Width in Pixels (Optional — helps reduce photo size for passport/forms):</label>
+                <input type="number" id="maxWidthInput" placeholder="e.g., 800 (Leave empty to keep original width)" style="width:100%; padding:10px; margin-top:8px; border-radius:8px; background:#0f172a; color:#f8fafc; border:1px solid #475569;">
+            </div>
+
+            <button type="button" class="primary-btn" style="margin-top:20px;" onclick="compressImage()">Compress Image Now</button>
+
+            <div id="imgResultBox" style="display:none; margin-top:25px; padding:20px; background:#0f172a; border-radius:10px; border:1px solid #38bdf8; text-align:center;">
+                <p id="sizeComparison" style="font-size:1.1rem; color:#4ade80; font-weight:bold; margin-bottom:15px;"></p>
+                <a id="downloadImgBtn" class="primary-btn" style="display:inline-block; text-decoration:none; max-width:300px;" download="compressed-image.jpg">Download Compressed Image</a>
+            </div>
+        </div>
+
+        <article class="guide-section seo-article">
+            <h2>Compress Image Online & Reduce Image Size in KB Without Losing Quality</h2>
+            <p>Large image files slow down websites, fail to upload on government portals, and consume extra storage. Our <strong>compress image online</strong> utility lets you quickly <strong>reduce image size in kb</strong> right inside your browser without uploading your personal photos to any server.</p>
+
+            <h3>Popular Ways to Use Our Free Image Optimizer</h3>
+            <ul>
+                <li><strong>Compress JPEG to 50KB Without Losing Quality:</strong> Need to upload a photo or signature to an online job portal, university form, or visa application? Simply lower the quality slider to 40%–60% to hit your exact 50KB or 100KB file size target while keeping text and faces sharp.</li>
+                <li><strong>Reduce Photo Size for Passport Application UK & US Forms:</strong> Official passport and ID portals require strict file dimensions and lightweight KB sizes. Use our optional Max Width setting (such as 600px or 800px) along with JPEG compression to meet strict government guidelines effortlessly.</li>
+                <li><strong>WebP to JPG Converter & Bulk Web Optimization:</strong> Modern websites use WebP images, which some older programs cannot open. Select JPEG output to act as an instant <strong>webp to jpg converter</strong>, or choose WebP output to speed up your blog pages.</li>
+                <li><strong>Resize and Compress Image for Instagram & Social Media:</strong> Keep your posts loading fast on mobile networks by optimizing high-resolution camera photos before sharing.</li>
+                <li><strong>Reduce PNG File Size Without Losing Transparency:</strong> Optimize logos, icons, and screenshots cleanly while preserving crisp edges.</li>
+            </ul>
+
+            <h3>How to Reduce Photo Size in 3 Simple Steps</h3>
+            <ul>
+                <li><strong>Step 1:</strong> Click "Choose File" and select any JPG, PNG, or WebP picture from your phone or computer.</li>
+                <li><strong>Step 2:</strong> Adjust the compression slider (70% is ideal for standard web use; 35%–50% helps you reach 50KB).</li>
+                <li><strong>Step 3:</strong> Click <strong>Compress Image Now</strong> to see the before-and-after file size in KB and download your optimized photo immediately.</li>
+            </ul>
+
+            <h3>Frequently Asked Questions (FAQs)</h3>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>How do I compress a JPEG to 50KB?</h4>
+                    <p>Upload your JPEG, set the compression quality slider around 40% to 55%, and enter 800 in the Max Width box if your original image is from a high-megapixel camera. Click Compress and check the resulting KB size.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Are my private photos uploaded to your server?</h4>
+                    <p>No. All image compression and resizing happens 100% locally on your own device using HTML5 Canvas technology. Your photos never leave your browser.</p>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="/">Home</a> • <a href="/password-generator">Password Tool</a> • <a href="/word-counter">Word Counter</a> • <a href="/image-compressor">Image Compressor</a> • <a href="/pdf-converter">PDF Converter</a> • <a href="/about">About Us</a> • <a href="/contact">Contact Us</a> • <a href="/privacy-policy">Privacy Policy</a> • <a href="/terms">Terms of Service</a>
+        </div>
+        <p>© 2026 SmartWebTools • 100% Client-Side Private Image Compression</p>
+    </footer>
+
+    <script>
+        let originalSizeKB = 0;
+
+        function previewImage() {
+            const file = document.getElementById("imgInput").files[0];
+            if (file) {
+                originalSizeKB = (file.size / 1024).toFixed(1);
+            }
+        }
+
+        function compressImage() {
+            const fileInput = document.getElementById("imgInput");
+            if (!fileInput.files || !fileInput.files[0]) {
+                alert("Please select an image first!");
+                return;
+            }
+
+            const file = fileInput.files[0];
+            const quality = parseInt(document.getElementById("qualityRange").value) / 100;
+            const format = document.getElementById("formatSelect").value;
+            const maxWidth = parseInt(document.getElementById("maxWidthInput").value);
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement("canvas");
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (maxWidth && width > maxWidth) {
+                        height = Math.round((height * maxWidth) / width);
+                        width = maxWidth;
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    canvas.toBlob(function(blob) {
+                        const newSizeKB = (blob.size / 1024).toFixed(1);
+                        const url = URL.createObjectURL(blob);
+                        const ext = format === "image/png" ? "png" : (format === "image/webp" ? "webp" : "jpg");
+
+                        const downloadBtn = document.getElementById("downloadImgBtn");
+                        downloadBtn.href = url;
+                        downloadBtn.download = "smartwebtools-compressed." + ext;
+
+                        document.getElementById("sizeComparison").innerText =
+                            `Original Size: ${originalSizeKB} KB  →  Compressed Size: ${newSizeKB} KB`;
+                        document.getElementById("imgResultBox").style.display = "block";
+                    }, format, quality);
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    </script>
+    <section class="seo-article" style="max-width: 1000px; margin: 30px auto; padding: 25px; background: #1e293b; border-radius: 14px; color: #cbd5e1; line-height: 1.7;">
+    <h2 style="color: #38bdf8;">Free Online Image Compressor Without Losing Quality (JPG, PNG, WebP)</h2>
+    <p>Reduce image file size by up to 80% while maintaining crisp visual clarity. Our browser-based image optimizer is ideal for speeding up websites, sending email attachments, and meeting strict upload size limits.</p>
+    <h3 style="color: #38bdf8;">Frequently Asked Questions</h3>
+    <p><strong>Does compressing an image reduce its dimensions?</strong><br>No, SmartWebTools compresses the file size in KB/MB while preserving your original width and height.</p>
+    <p><strong>Is it safe to compress private photos here?</strong><br>Yes, 100% of the compression happens directly inside your browser—your files are never stored on any external server.</p>
+</section>
+</body>
+</html>
