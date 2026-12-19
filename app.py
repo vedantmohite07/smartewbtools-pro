@@ -170,5 +170,18 @@ def background_remove():
 def passport_photo_marker():
     return render_template('passport-photo-marker.html')
 
+@app.route('/gst-calculator')
+def gst_calculator():
+    return render_template('gst-calculator.html')
+
+@app.route('/emi-calculator')
+def emi_calculator():
+    return render_template('emi-calculator.html')
+
+@app.route('/tax-calculator')
+def tax_calculator():
+    return render_template('tax-calculator.html')
+
+
 if __name__ == "__main__":
     app.run(host='0.0.0.0', port=5000)

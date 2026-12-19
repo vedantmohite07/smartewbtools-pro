@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Income Tax Calculator 2026-27 (India Old vs New Regime, US, UK, UAE, Canada) | SmartWebTools</title>
+    <meta name="description" content="Free Global Income Tax & Take-Home Salary Calculator 2026-27. Compare India Old vs New Tax Regime, US Federal Income Tax, UK PAYE Tax, UAE 0% Tax, Canada, Australia & Germany salary after tax.">
+    <meta name="keywords" content="income tax calculator, income tax calculator India FY 2026-27, old vs new tax regime calculator, take home salary calculator, US federal tax calculator, UK PAYE tax calculator, Canada income tax calculator, Australia tax calculator, salary after tax calculator">
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0f172a; color: #f8fafc; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+        .navbar { width: 100%; background: #1e293b; border-bottom: 1px solid #334155; padding: 18px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .navbar .logo { font-size: 24px; font-weight: 800; color: #38bdf8; text-decoration: none; }
+        .navbar .nav-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+        .navbar .nav-links a, .navbar .dropbtn { color: #f8fafc; text-decoration: none; font-size: 16px; font-weight: 600; background: none; border: none; cursor: pointer; }
+        .navbar .nav-links a:hover, .navbar .dropbtn:hover { color: #38bdf8; }
+        .main-wrap { width: 100%; max-width: 1120px; padding: 26px 16px; flex: 1; }
+        .header { text-align: center; margin-bottom: 22px; }
+        .header h1 { color: #38bdf8; margin-bottom: 8px; font-size: 30px; }
+        .header p { color: #94a3b8; font-size: 15px; max-width: 780px; margin: 0 auto; }
+
+        .global-bar { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 18px 20px; margin-bottom: 22px; }
+        .selectors-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 700px) { .selectors-row { grid-template-columns: 1fr; } }
+        .bar-item label { display: block; font-size: 13px; color: #38bdf8; font-weight: 700; margin-bottom: 6px; }
+        .select-with-flag { position: relative; display: flex; align-items: center; }
+        .flag-badge { position: absolute; left: 10px; width: 28px; height: 20px; display: flex; align-items: center; justify-content: center; pointer-events: none; border-radius: 3px; overflow: hidden; }
+        .bar-item select { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-size: 15px; font-weight: 600; cursor: pointer; }
+        .bar-item select.has-flag { padding-left: 46px; }
+
+        .calc-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; margin-bottom: 26px; }
+        @media (max-width: 860px) { .calc-grid { grid-template-columns: 1fr; } }
+        .card-box { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
+        .field-group { margin-bottom: 18px; }
+        .field-group label { display: block; font-size: 14px; color: #cbd5e1; font-weight: 600; margin-bottom: 8px; }
+        .amount-input-wrap { position: relative; display: flex; align-items: center; }
+        .currency-tag { position: absolute; left: 14px; font-size: 18px; font-weight: 800; color: #38bdf8; }
+        input[type="number"], .card-box select { width: 100%; padding: 12px 14px 12px 64px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 17px; font-weight: 700; }
+        .card-box select { padding-left: 14px; font-size: 15px; }
+
+        .result-panel { background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 20px; }
+        .active-country-head { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #1e293b; margin-bottom: 10px; font-weight: 800; color: #38bdf8; font-size: 16px; }
+        .takehome-box { background: #172554; border: 1px solid #38bdf8; border-radius: 12px; padding: 15px; text-align: center; margin-bottom: 14px; }
+        .takehome-box span { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 4px; }
+        .takehome-box strong { font-size: 28px; color: #4ade80; }
+
+        .res-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid #1e293b; font-size: 15px; }
+        .res-val { font-size: 17px; font-weight: 800; color: #f8fafc; }
+
+        /* Regime Comparison Box (For India & Filing Status) */
+        .compare-box { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-size: 13.5px; }
+        .advice-pill { background: #064e3b; color: #6ee7b7; border: 1px solid #10b981; padding: 10px 12px; border-radius: 8px; margin-top: 12px; font-size: 13px; font-weight: 600; line-height: 1.5; }
+
+        .visual-bar { height: 12px; width: 100%; background: #334155; border-radius: 99px; overflow: hidden; display: flex; margin: 16px 0 6px; }
+        .bar-net { background: #22c55e; height: 100%; transition: width 0.3s; }
+        .bar-tax { background: #ef4444; height: 100%; transition: width 0.3s; }
+        .bar-legend { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; }
+
+        .action-row { display: flex; gap: 10px; margin-top: 16px; }
+        .btn-copy { background: #38bdf8; color: #0f172a; border: none; padding: 12px; border-radius: 8px; font-weight: 800; cursor: pointer; flex: 1; font-size: 14px; }
+        .btn-reset { background: #334155; color: #fff; border: none; padding: 12px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
+
+        .seo-article { background: #1e293b; padding: 26px; border-radius: 16px; line-height: 1.75; color: #cbd5e1; border: 1px solid #334155; margin-bottom: 22px; }
+        .seo-article h2 { color: #38bdf8; margin-top: 0; margin-bottom: 12px; font-size: 22px; }
+        .tip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+        .tip-card { background: #0f172a; border: 1px solid #334155; border-left: 4px solid #38bdf8; border-radius: 12px; padding: 15px; }
+        .tip-card h3 { color: #38bdf8; margin: 0 0 6px 0; font-size: 16px; }
+        .tip-card p { margin: 0; font-size: 13.5px; color: #cbd5e1; }
+
+        .footer { width: 100%; background: #1e293b; border-top: 1px solid #334155; padding: 22px; text-align: center; color: #94a3b8; font-size: 14px; margin-top: 30px; }
+        .footer-links { margin-bottom: 8px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .footer-links a { color: #38bdf8; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo">⚡ SmartWebTools</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <div class="dropdown">
+                <button class="dropbtn">All Tools ▼</button>
+                <div class="dropdown-content">
+                    <a href="/gst-calculator">🧾 Global GST / VAT Calculator</a>
+                    <a href="/emi-calculator">🏦 Global EMI Calculator</a>
+                    <a href="/tax-calculator">💰 Global Income Tax Calculator</a>
+                    <a href="/background-remover">🖼️ AI Background Remover</a>
+                    <a href="/passport-photo-maker">🪪 Passport Photo Maker</a>
+                    <a href="/image-compressor">🗜️ Image Compressor</a>
+                    <a href="/pdf-converter">📄 PDF Converter</a>
+                </div>
+            </div>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+        </div>
+    </nav>
+    <div class="main-wrap">
+        <div class="header">
+            <h1 id="pageTitle">Global Income Tax & Take-Home Salary Calculator (2026–27)</h1>
+            <p id="pageSub">Select your country and language to estimate annual income tax, deductions, effective tax rate, and net monthly take-home salary according to local tax rules.</p>
+        </div>
+
+        <div class="global-bar">
+            <div class="selectors-row">
+                <div class="bar-item">
+                    <label id="lblCountry">🌍 Select Country / Tax Jurisdiction</label>
+                    <div class="select-with-flag">
+                        <span id="dropdownFlag" class="flag-badge"></span>
+                        <select id="countrySelect" class="has-flag" onchange="onCountryChange()">
+                            <option value="IN">India — Income Tax (FY 2026–27 Old vs New Regime)</option>
+                            <option value="US">United States — Federal Income Tax (2026 Brackets)</option>
+                            <option value="UK">United Kingdom — PAYE Income Tax (2026/27)</option>
+                            <option value="AE">UAE — Personal Income Tax (0% Tax-Free)</option>
+                            <option value="SA">Saudi Arabia — Personal Salary Tax (0% Tax-Free)</option>
+                            <option value="CA">Canada — Federal Income Tax Estimate</option>
+                            <option value="AU">Australia — ATO Income Tax (Stage 3 Rates)</option>
+                            <option value="SG">Singapore — IRAS Resident Income Tax</option>
+                            <option value="DE">Germany — Einkommensteuer Estimate</option>
+                            <option value="JP">Japan — National Income Tax Estimate</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="bar-item">
+                    <label id="lblLang">🗣️ Select Language / भाषा चुनें</label>
+                    <select id="langSelect" onchange="onLanguageChange()">
+                        <option value="en">English (Global)</option>
+                        <option value="hi">हिंदी (Hindi)</option>
+                        <option value="es">Español (Spanish)</option>
+                        <option value="fr">Français (French)</option>
+                        <option value="de">Deutsch (German)</option>
+                        <option value="ar">العربية (Arabic)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="calc-grid">
+            <div class="card-box">
+                <div class="field-group">
+                    <label id="lblIncome">Annual Gross Income / Salary</label>
+                    <div class="amount-input-wrap">
+                        <span class="currency-tag" id="currSymbol">₹</span>
+                        <input type="number" id="incomeInput" value="1500000" min="0" step="1000" oninput="calculateTax()">
+                    </div>
+                </div>
+
+                <div class="field-group" id="statusGroup">
+                    <label id="lblStatus">Tax Regime / Filing Status</label>
+                    <select id="statusSelect" onchange="calculateTax()"></select>
+                </div>
+
+                <div class="field-group" style="margin-bottom:0;">
+                    <label id="lblDed">Eligible Deductions (80C/80D, 401k, Pension, etc.)</label>
+                    <div class="amount-input-wrap">
+                        <span class="currency-tag" id="currSymbolDed">₹</span>
+                        <input type="number" id="deductionInput" value="150000" min="0" step="1000" oninput="calculateTax()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-box">
+                <div class="result-panel">
+                    <div class="active-country-head" id="activeCountryHead"></div>
+
+                    <div class="takehome-box">
+                        <span id="lblMonthlyTake">Estimated Monthly Take-Home Salary</span>
+                        <strong id="resMonthlyTake">₹1,16,042</strong>
+                    </div>
+
+                    <div class="res-row">
+                        <span id="lblGross">Annual Gross Income</span>
+                        <span class="res-val" id="resGross">₹15,00,000</span>
+                    </div>
+                    <div class="res-row">
+                        <span id="lblTaxable">Net Taxable Income</span>
+                        <span class="res-val" id="resTaxable">₹14,25,000</span>
+                    </div>
+                    <div class="res-row">
+                        <span id="lblAnnualTax">Total Annual Tax</span>
+                        <span class="res-val" style="color:#ef4444;" id="resAnnualTax">₹1,07,500</span>
+                    </div>
+                    <div class="res-row" style="border-bottom:none;">
+                        <span id="lblEffRate">Effective Tax Rate</span>
+                        <span class="res-val" style="color:#f59e0b;" id="resEffRate">7.2%</span>
+                    </div>
+
+                    <div class="compare-box" id="regimeCompareBox" style="display:none;"></div>
+                    <div class="advice-pill" id="taxAdviceBox"></div>
+
+                    <div class="visual-bar">
+                        <div class="bar-net" id="barNet" style="width:92.8%;"></div>
+                        <div class="bar-tax" id="barTax" style="width:7.2%;"></div>
+                    </div>
+                    <div class="bar-legend">
+                        <span id="legNet">Take-Home: 92.8%</span>
+                        <span id="legTax">Tax: 7.2%</span>
+                    </div>
+
+                    <div class="action-row">
+                        <button type="button" class="btn-copy" id="btnCopy" onclick="copySummary()">📋 Copy Tax Report</button>
+                        <button type="button" class="btn-reset" onclick="resetCalc()">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <article class="seo-article" id="countryTipsBox"></article>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/gst-calculator">GST / VAT Calculator</a>
+            <a href="/emi-calculator">EMI Calculator</a>
+            <a href="/tax-calculator">Income Tax Calculator</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+        </div>
+        <div>© 2026 SmartWebTools. All Rights Reserved.</div>
+    </footer>
+
+    <script>
+        const FLAGS_SVG = {
+            IN: '<svg viewBox="0 0 28 20"><rect width="28" height="6.6" fill="#FF9933"/><rect y="6.6" width="28" height="6.8" fill="#FFFFFF"/><rect y="13.4" width="28" height="6.6" fill="#138808"/><circle cx="14" cy="10" r="2.5" fill="none" stroke="#000080" stroke-width="1"/></svg>',
+            US: '<svg viewBox="0 0 28 20"><rect width="28" height="20" fill="#B22234"/><path d="M0 3h28M0 7h28M0 11h28M0 15h28M0 19h28" stroke="#FFF" stroke-width="1.5"/><rect width="12" height="11" fill="#3C3B6E"/></svg>',
+            UK: '<svg viewBox="0 0 28 20"><rect width="28" height="20" fill="#012169"/><path d="M0 0L28 20M28 0L0 20" stroke="#FFF" stroke-width="3"/><path d="M14 0v20M0 10h28" stroke="#FFF" stroke-width="5"/><path d="M14 0v20M0 10h28" stroke="#C8102E" stroke-width="3"/></svg>',
+            AE: '<svg viewBox="0 0 28 20"><rect x="7" width="21" height="6.6" fill="#00732F"/><rect x="7" y="6.6" width="21" height="6.8" fill="#FFF"/><rect x="7" y="13.4" width="21" height="6.6" fill="#000"/><rect width="7" height="20" fill="#FF0000"/></svg>',
+            SA: '<svg viewBox="0 0 28 20"><rect width="28" height="20" fill="#006C35"/><line x1="7" y1="14" x2="21" y2="14" stroke="#FFF" stroke-width="1.8"/><text x="14" y="10" fill="#FFF" font-size="6" text-anchor="middle">KSA</text></svg>',
+            CA: '<svg viewBox="0 0 28 20"><rect width="7" height="20" fill="#FF0000"/><rect x="7" width="14" height="20" fill="#FFF"/><rect x="21" width="7" height="20" fill="#FF0000"/><circle cx="14" cy="10" r="3.5" fill="#FF0000"/></svg>',
+            AU: '<svg viewBox="0 0 28 20"><rect width="28" height="20" fill="#00008B"/><rect width="12" height="10" fill="#012169"/><path d="M6 0v10M0 5h12" stroke="#FFF" stroke-width="2"/><path d="M6 0v10M0 5h12" stroke="#C8102E" stroke-width="1.2"/><circle cx="21" cy="6" r="1.2" fill="#FFF"/><circle cx="21" cy="14" r="1.5" fill="#FFF"/></svg>',
+            SG: '<svg viewBox="0 0 28 20"><rect width="28" height="10" fill="#EF3340"/><rect y="10" width="28" height="10" fill="#FFF"/><circle cx="7" cy="5" r="2.8" fill="#FFF"/><circle cx="8.2" cy="5" r="2.5" fill="#EF3340"/></svg>',
+            DE: '<svg viewBox="0 0 28 20"><rect width="28" height="6.6" fill="#000"/><rect y="6.6" width="28" height="6.8" fill="#DD0000"/><rect y="13.4" width="28" height="6.6" fill="#FFCE00"/></svg>',
+            JP: '<svg viewBox="0 0 28 20"><rect width="28" height="20" fill="#FFF"/><circle cx="14" cy="10" r="5" fill="#BC002D"/></svg>'
+        };
+
+        const TAX_COUNTRIES = {
+            IN: {
+                name: "India", symbol: "₹", locale: "en-IN", defInc: 1500000, defDed: 150000,
+                options: [{ val: "NEW", text: "New Tax Regime (Default FY 2026–27 • ₹75k Std Ded)" }, { val: "OLD", text: "Old Tax Regime (With 80C, 80D, HRA Deductions)" }],
+                tipsTitle: "Smart Tax Saving Guidance for India (FY 2026–27):",
+                tips: [
+                    { title: "New Regime Zero-Tax Benefit", desc: "Under the updated New Tax Regime, salaried individuals with net taxable income up to ₹12,00,000 pay zero income tax after Section 87A rebate." },
+                    { title: "Standard Deduction of ₹75,000", desc: "Every salaried employee automatically receives a ₹75,000 standard deduction in the New Regime without needing investment proofs." },
+                    { title: "When to Choose Old Regime?", desc: "Only choose the Old Regime if your combined deductions (80C ₹1.5L + 80D Health Insurance + Home Loan Interest + HRA) exceed ₹4,00,000." }
+                ]
+            },
+            US: {
+                name: "United States", symbol: "$", locale: "en-US", defInc: 85000, defDed: 5000,
+                options: [{ val: "SINGLE", text: "Single Filer ($15,000 Standard Deduction)" }, { val: "MARRIED", text: "Married Filing Jointly ($30,000 Standard Deduction)" }],
+                tipsTitle: "US Federal Income Tax Planning Tips:",
+                tips: [
+                    { title: "401(k) & IRA Contributions", desc: "Contributing to a traditional 401(k) or IRA directly lowers your Adjusted Gross Income (AGI) and reduces your federal tax bracket." },
+                    { title: "Health Savings Account (HSA)", desc: "Triple-tax-advantaged HSA contributions lower your taxable income today and grow tax-free for medical expenses." }
+                ]
+            },
+            UK: {
+                name: "United Kingdom", symbol: "£", locale: "en-GB", defInc: 55000, defDed: 2000,
+                options: [{ val: "STD", text: "Standard PAYE Taxpayer (£12,570 Personal Allowance)" }],
+                tipsTitle: "UK Income Tax & PAYE Guidance (HMRC):",
+                tips: [
+                    { title: "Personal Allowance (£12,570)", desc: "Earnings up to £12,570 are 0% tax-free, followed by 20% Basic Rate up to £50,270 and 40% Higher Rate above £50,270." },
+                    { title: "Workplace Pension Relief", desc: "Increasing your pension salary sacrifice reduces income falling into the 40% higher-rate tax band." }
+                ]
+            },
+            AE: {
+                name: "UAE", symbol: "AED ", locale: "en-AE", defInc: 240000, defDed: 0,
+                options: [{ val: "FREE", text: "UAE Resident / Expat Salary (0% Personal Tax)" }],
+                tipsTitle: "UAE Personal Income Tax Rules:",
+                tips: [
+                    { title: "100% Tax-Free Personal Salary", desc: "The United Arab Emirates levies 0% personal income tax on employee salaries, wages, and personal investment gains." }
+                ]
+            },
+            SA: {
+                name: "Saudi Arabia", symbol: "SAR ", locale: "en-SA", defInc: 240000, defDed: 0,
+                options: [{ val: "FREE", text: "Saudi Employment Salary (0% Income Tax)" }],
+                tipsTitle: "Saudi Arabia Personal Salary Rules:",
+                tips: [
+                    { title: "Zero Income Tax on Salaries", desc: "Expatriate and local employees in Saudi Arabia pay 0% personal income tax on employment salaries." }
+                ]
+            },
+            CA: {
+                name: "Canada", symbol: "C$", locale: "en-CA", defInc: 80000, defDed: 4000,
+                options: [{ val: "FED", text: "Canada Federal Tax Estimate (Basic Personal Amount)" }],
+                tipsTitle: "Canada Income Tax Optimization (CRA):",
+                tips: [
+                    { title: "RRSP & TFSA Accounts", desc: "Contributions to a Registered Retirement Savings Plan (RRSP) are tax-deductible and lower your annual taxable income." }
+                ]
+            },
+            AU: {
+                name: "Australia", symbol: "A$", locale: "en-AU", defInc: 95000, defDed: 3000,
+                options: [{ val: "RES", text: "Australian Resident (A$18,200 Tax-Free Threshold)" }],
+                tipsTitle: "Australian Income Tax Guidance (ATO):",
+                tips: [
+                    { title: "Tax-Free Threshold (A$18,200)", desc: "Australian residents pay 0% tax on the first A$18,200 earned, with lower Stage 3 marginal tax rates across middle brackets." }
+                ]
+            },
+            SG: {
+                name: "Singapore", symbol: "S$", locale: "en-SG", defInc: 90000, defDed: 5000,
+                options: [{ val: "RES", text: "Singapore Tax Resident (IRAS Progressive Rates)" }],
+                tipsTitle: "Singapore Income Tax Guidance (IRAS):",
+                tips: [
+                    { title: "Low Progressive Tax Rates", desc: "The first S$20,000 is tax-free, and rates start at just 2% with generous CPF and SRS tax reliefs." }
+                ]
+            },
+            DE: {
+                name: "Germany / EU", symbol: "€", locale: "de-DE", defInc: 60000, defDed: 2000,
+                options: [{ val: "SINGLE", text: "Tax Class I (Single • €12,096 Grundfreibetrag)" }],
+                tipsTitle: "German Income Tax Guidance (Einkommensteuer):",
+                tips: [
+                    { title: "Basic Tax-Free Allowance (Grundfreibetrag)", desc: "Income up to €12,096 per year is completely tax-free, followed by progressive rates starting at 14%." }
+                ]
+            },
+            JP: {
+                name: "Japan", symbol: "¥", locale: "ja-JP", defInc: 6000000, defDed: 480000,
+                options: [{ val: "RES", text: "Japan Resident National Income Tax Estimate" }],
+                tipsTitle: "Japan Income Tax Guidance:",
+                tips: [
+                    { title: "iDeCo & NISA Deductions", desc: "Contributions to iDeCo individual pension plans are 100% deductible from your taxable income in Japan." }
+                ]
+            }
+        };
+
+        const TRANSLATIONS = {
+            en: { title: "Global Income Tax & Take-Home Salary Calculator (2026–27)", sub: "Select your country and language to estimate annual income tax, deductions, effective tax rate, and net monthly take-home salary.", country: "🌍 Select Country / Tax Jurisdiction", lang: "🗣️ Select Language / भाषा चुनें", inc: "Annual Gross Income / Salary", status: "Tax Regime / Filing Status", ded: "Eligible Deductions (80C, 401k, Pension, etc.)", mTake: "Estimated Monthly Take-Home Salary", gross: "Annual Gross Income", taxable: "Net Taxable Income", aTax: "Total Annual Tax", eff: "Effective Tax Rate", copy: "📋 Copy Tax Report" },
+            hi: { title: "ग्लोबल इनकम टैक्स और टेक-होम सैलरी कैलकुलेटर (2026–27)", sub: "अपना देश और भाषा चुनें और सालाना इनकम टैक्स, Old vs New Regime तुलना व हाथ में आने वाली मासिक सैलरी तुरंत देखें।", country: "🌍 अपना देश चुनें", lang: "🗣️ भाषा चुनें (Language)", inc: "सालाना कुल आय (Annual Gross Income)", status: "टैक्स रिजीम / स्टेटस चुनें", ded: "टैक्स छूट / कटौती (80C, 80D, Pension आदि)", mTake: "मासिक टेक-होम सैलरी (हाथ में आने वाली आय)", gross: "सालाना कुल आय", taxable: "टैक्स योग्य आय (Taxable Income)", aTax: "कुल सालाना टैक्स", eff: "प्रभावी टैक्स दर (Effective Rate)", copy: "📋 टैक्स रिपोर्ट कॉपी करें" },
+            es: { title: "Calculadora Global de Impuesto sobre la Renta (2026–27)", sub: "Seleccione su país e idioma para calcular impuestos anuales y salario neto mensual.", country: "🌍 Seleccionar País", lang: "🗣️ Seleccionar Idioma", inc: "Ingreso Bruto Anual", status: "Régimen Fiscal / Estado", ded: "Deducciones Elegibles", mTake: "Salario Neto Mensual Estimado", gross: "Ingreso Bruto Anual", taxable: "Ingreso Imponible Neto", aTax: "Impuesto Anual Total", eff: "Tasa Efectiva", copy: "📋 Copiar Reporte" },
+            fr: { title: "Calculateur Mondial d'Impôt sur le Revenu (2026–27)", sub: "Choisissez votre pays et votre langue pour estimer votre impôt annuel et votre salaire net mensuel.", country: "🌍 Choisir le Pays", lang: "🗣️ Choisir la Langue", inc: "Revenu Brut Annuel", status: "Régime Fiscal / Statut", ded: "Déductions Éligibles", mTake: "Salaire Net Mensuel Estimé", gross: "Revenu Brut Annuel", taxable: "Revenu Net Imposable", aTax: "Impôt Annuel Total", eff: "Taux Effectif", copy: "📋 Copier le Rapport" },
+            de: { title: "Globaler Einkommensteuer- & Nettogehaltsrechner (2026–27)", sub: "Wählen Sie Ihr Land und Ihre Sprache, um Einkommensteuer und monatliches Nettogehalt sofort zu berechnen.", country: "🌍 Land auswählen", lang: "🗣️ Sprache auswählen", inc: "Bruttojahreseinkommen", status: "Steuerklasse / Status", ded: "Abzugsfähige Ausgaben", mTake: "Geschätztes Monatliches Nettogehalt", gross: "Bruttojahreseinkommen", taxable: "Zu versteuerndes Einkommen", aTax: "Jahressteuer Gesamt", eff: "Effektiver Steuersatz", copy: "📋 Bericht kopieren" },
+            ar: { title: "حاسبة ضريبة الدخل والراتب الصافي العالمية (2026–27)", sub: "اختر بلدك ولغتك لحساب ضريبة الدخل السنوية وصافي الراتب الشهري بدقة.", country: "🌍 اختر الدولة", lang: "🗣️ اختر اللغة", inc: "إجمالي الدخل السنوي", status: "النظام الضريبي / الحالة", ded: "الخصومات المؤهلة", mTake: "صافي الراتب الشهري المتوقع", gross: "إجمالي الدخل السنوي", taxable: "الدخل الخاضع للضريبة", aTax: "إجمالي الضريبة السنوية", eff: "معدل الضريبة الفعلي", copy: "📋 نسخ التقرير" }
+        };
+
+        let currentCountry = "IN";
+
+        function formatMoney(val) {
+            const cfg = TAX_COUNTRIES[currentCountry];
+            return cfg.symbol + Math.round(val).toLocaleString(cfg.locale);
+        }
+
+        function calcProgressive(income, brackets) {
+            let tax = 0, prev = 0;
+            for (const b of brackets) {
+                if (income > prev) {
+                    const taxableSlice = Math.min(income, b.limit) - prev;
+                    tax += taxableSlice * b.rate;
+                    prev = b.limit;
+                } else break;
+            }
+            return tax;
+        }
+
+         function applyIndiaSurchargeAndCess(taxable, baseTax, isNewRegime) {
+            let surcharge = 0;
+            const thresholds = isNewRegime
+                ? [
+                    { limit: 5000000, rate: 0 },
+                    { limit: 10000000, rate: 0.10 },
+                    { limit: 20000000, rate: 0.15 },
+                    { limit: Infinity, rate: 0.25 }
+                  ]
+                : [
+                    { limit: 5000000, rate: 0 },
+                    { limit: 10000000, rate: 0.10 },
+                    { limit: 20000000, rate: 0.15 },
+                    { limit: 50000000, rate: 0.25 },
+                    { limit: Infinity, rate: 0.37 }
+                  ];
+
+            // Determine applicable surcharge rate
+            let sRate = 0;
+            let prevLimit = 0;
+            for (const t of thresholds) {
+                if (taxable > t.limit) {
+                    prevLimit = t.limit;
+                } else {
+                    sRate = t.rate;
+                    break;
+                }
+            }
+
+            surcharge = baseTax * sRate;
+            let taxWithSurcharge = baseTax + surcharge;
+
+            // Marginal Relief check when crossing 50L, 1Cr, 2Cr, or 5Cr
+            if (prevLimit > 0 && sRate > 0) {
+                const baseAtLimit = isNewRegime
+                    ? calcProgressive(prevLimit, [{ limit: 400000, rate: 0 }, { limit: 800000, rate: 0.05 }, { limit: 1200000, rate: 0.10 }, { limit: 1600000, rate: 0.15 }, { limit: 2000000, rate: 0.20 }, { limit: 2400000, rate: 0.25 }, { limit: Infinity, rate: 0.30 }])
+                    : calcProgressive(prevLimit, [{ limit: 250000, rate: 0 }, { limit: 500000, rate: 0.05 }, { limit: 1000000, rate: 0.20 }, { limit: Infinity, rate: 0.30 }]);
+
+                let prevRate = 0;
+                if (prevLimit === 10000000) prevRate = 0.10;
+                else if (prevLimit === 20000000) prevRate = 0.15;
+                else if (prevLimit === 50000000) prevRate = 0.25;
+
+                const taxAtLimit = baseAtLimit * (1 + prevRate);
+                const maxAllowedTax = taxAtLimit + (taxable - prevLimit);
+                if (taxWithSurcharge > maxAllowedTax) {
+                    taxWithSurcharge = maxAllowedTax;
+                }
+            }
+
+            // 4% Health & Education Cess on (Base Tax + Surcharge)
+            return taxWithSurcharge * 1.04;
+        }
+
+        function calcIndiaNew(gross) {
+            const taxable = Math.max(0, gross - 75000);
+            if (taxable <= 1200000) return { taxable, tax: 0 };
+            const baseTax = calcProgressive(taxable, [
+                { limit: 400000, rate: 0 },
+                { limit: 800000, rate: 0.05 },
+                { limit: 1200000, rate: 0.10 },
+                { limit: 1600000, rate: 0.15 },
+                { limit: 2000000, rate: 0.20 },
+                { limit: 2400000, rate: 0.25 },
+                { limit: Infinity, rate: 0.30 }
+            ]);
+            // Marginal relief for 12L rebate boundary
+            const taxWithRebateRelief = Math.min(baseTax, taxable - 1200000);
+            return { taxable, tax: applyIndiaSurchargeAndCess(taxable, taxWithRebateRelief, true) };
+        }
+
+        function calcIndiaOld(gross, ded) {
+            const taxable = Math.max(0, gross - 50000 - ded);
+            if (taxable <= 500000) return { taxable, tax: 0 };
+            const baseTax = calcProgressive(taxable, [
+                { limit: 250000, rate: 0 },
+                { limit: 500000, rate: 0.05 },
+                { limit: 1000000, rate: 0.20 },
+                { limit: Infinity, rate: 0.30 }
+            ]);
+            return { taxable, tax: applyIndiaSurchargeAndCess(taxable, baseTax, false) };
+        }
+
+        function onCountryChange() {
+            currentCountry = document.getElementById("countrySelect").value;
+            const cfg = TAX_COUNTRIES[currentCountry];
+            const svg = FLAGS_SVG[currentCountry] || "";
+
+            document.getElementById("dropdownFlag").innerHTML = svg;
+            document.getElementById("currSymbol").innerText = cfg.symbol.trim();
+            document.getElementById("currSymbolDed").innerText = cfg.symbol.trim();
+            document.getElementById("incomeInput").value = cfg.defInc;
+            document.getElementById("deductionInput").value = cfg.defDed;
+            document.getElementById("activeCountryHead").innerHTML = `<span style="width:28px;height:20px;display:inline-flex;border-radius:3px;overflow:hidden;">${svg}</span> <span>${cfg.name} — Income Tax Summary</span>`;
+
+            const statusSelect = document.getElementById("statusSelect");
+            statusSelect.innerHTML = "";
+            cfg.options.forEach(o => {
+                const opt = document.createElement("option");
+                opt.value = o.val;
+                opt.innerText = o.text;
+                statusSelect.appendChild(opt);
+            });
+
+            // Country Guidance Cards
+            const tipsBox = document.getElementById("countryTipsBox");
+            let html = `<h2>${cfg.tipsTitle}</h2><div class="tip-grid">`;
+            cfg.tips.forEach(t => {
+                html += `<div class="tip-card"><h3>${t.title}</h3><p>${t.desc}</p></div>`;
+            });
+            html += `</div>`;
+            tipsBox.innerHTML = html;
+
+            calculateTax();
+        }
+
+        function onLanguageChange() {
+            const lang = document.getElementById("langSelect").value;
+            const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+            document.getElementById("pageTitle").innerText = t.title;
+            document.getElementById("pageSub").innerText = t.sub;
+            document.getElementById("lblCountry").innerText = t.country;
+            document.getElementById("lblLang").innerText = t.lang;
+            document.getElementById("lblIncome").innerText = t.inc;
+            document.getElementById("lblStatus").innerText = t.status;
+            document.getElementById("lblDed").innerText = t.ded;
+            document.getElementById("lblMonthlyTake").innerText = t.mTake;
+            document.getElementById("lblGross").innerText = t.gross;
+            document.getElementById("lblTaxable").innerText = t.taxable;
+            document.getElementById("lblAnnualTax").innerText = t.aTax;
+            document.getElementById("lblEffRate").innerText = t.eff;
+            document.getElementById("btnCopy").innerText = t.copy;
+            document.body.dir = (lang === "ar") ? "rtl" : "ltr";
+        }
+
+         function calculateTax() {
+            const gross = parseFloat(document.getElementById("incomeInput").value) || 0;
+            const ded = parseFloat(document.getElementById("deductionInput").value) || 0;
+            const status = document.getElementById("statusSelect").value;
+
+            let taxable = 0, tax = 0, advice = "";
+            const compareBox = document.getElementById("regimeCompareBox");
+            compareBox.style.display = "none";
+
+            if (currentCountry === "IN") {
+                const resNew = calcIndiaNew(gross);
+                const resOld = calcIndiaOld(gross, ded);
+                if (status === "NEW") { taxable = resNew.taxable; tax = resNew.tax; }
+                else { taxable = resOld.taxable; tax = resOld.tax; }
+
+                compareBox.style.display = "block";
+                compareBox.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>New Regime Tax (with Surcharge & Cess):</span><strong>${formatMoney(resNew.tax)}</strong></div>
+                                        <div style="display:flex;justify-content:space-between;"><span>Old Regime Tax (with Surcharge & Cess):</span><strong>${formatMoney(resOld.tax)}</strong></div>`;
+
+                const diff = Math.abs(resOld.tax - resNew.tax);
+                if (resNew.tax < resOld.tax) advice = `💡 Smart Advice: New Tax Regime saves you ${formatMoney(diff)} more compared to the Old Regime!`;
+                else if (resOld.tax < resNew.tax) advice = `💡 Smart Advice: Old Tax Regime saves you ${formatMoney(diff)} because of your deductions!`;
+                else advice = `✅ Both regimes result in the same tax amount (${formatMoney(tax)}).`;
+
+            } else if (currentCountry === "US") {
+                const isMarried = (status === "MARRIED");
+                const std = isMarried ? 30000 : 15000;
+                taxable = Math.max(0, gross - std - ded);
+                const fedTax = isMarried
+                    ? calcProgressive(taxable, [{ limit: 23850, rate: 0.10 }, { limit: 96950, rate: 0.12 }, { limit: 206700, rate: 0.22 }, { limit: 394600, rate: 0.24 }, { limit: 501050, rate: 0.32 }, { limit: 751600, rate: 0.35 }, { limit: Infinity, rate: 0.37 }])
+                    : calcProgressive(taxable, [{ limit: 11925, rate: 0.10 }, { limit: 48475, rate: 0.12 }, { limit: 103350, rate: 0.22 }, { limit: 197300, rate: 0.24 }, { limit: 250525, rate: 0.32 }, { limit: 626350, rate: 0.35 }, { limit: Infinity, rate: 0.37 }]);
+                // US FICA (Social Security 6.2% up to $176,100 + Medicare 1.45% + 0.9% surtax > $200k/$250k)
+                const ssTax = Math.min(gross, 176100) * 0.062;
+                const medThresh = isMarried ? 250000 : 200000;
+                const medTax = (gross * 0.0145) + (gross > medThresh ? (gross - medThresh) * 0.009 : 0);
+                tax = fedTax + ssTax + medTax;
+                advice = `💡 Includes $${std.toLocaleString()} Federal Standard Deduction + FICA (Social Security & Medicare taxes).`;
+
+            } else if (currentCountry === "UK") {
+                // UK Personal Allowance £12,570 tapers by £1 for every £2 earned over £100,000
+                const adjGross = Math.max(0, gross - ded);
+                let pa = 12570;
+                if (adjGross > 100000) pa = Math.max(0, 12570 - Math.floor((adjGross - 100000) / 2));
+                taxable = Math.max(0, adjGross - pa);
+                const incomeTax = calcProgressive(taxable, [{ limit: 37700, rate: 0.20 }, { limit: 112570, rate: 0.40 }, { limit: Infinity, rate: 0.45 }]);
+                // UK Employee National Insurance (8% between £12,570–£50,270, 2% above)
+                let ni = 0;
+                if (adjGross > 12570) ni += (Math.min(adjGross, 50270) - 12570) * 0.08;
+                if (adjGross > 50270) ni += (adjGross - 50270) * 0.02;
+                tax = incomeTax + ni;
+                advice = `💡 Includes £${pa.toLocaleString()} Personal Allowance (with £100k+ taper rule) + HMRC National Insurance.`;
+
+            } else if (currentCountry === "AE" || currentCountry === "SA") {
+                taxable = 0; tax = 0;
+                advice = `🎉 Great News! ${TAX_COUNTRIES[currentCountry].name} charges 0% personal income tax on salaries — you keep 100% of your income.`;
+
+            } else if (currentCountry === "CA") {
+                taxable = Math.max(0, gross - 16129 - ded);
+                const fedTax = calcProgressive(taxable, [{ limit: 57375, rate: 0.15 }, { limit: 114750, rate: 0.205 }, { limit: 177882, rate: 0.26 }, { limit: 253414, rate: 0.29 }, { limit: Infinity, rate: 0.33 }]);
+                const cpp = Math.min(Math.max(0, gross - 3500), 67800) * 0.0595;
+                const ei = Math.min(gross, 65700) * 0.0164;
+                tax = fedTax + cpp + ei;
+                advice = `💡 Includes C$16,129 Federal Basic Personal Amount + CPP & EI payroll contributions.`;
+
+            } else if (currentCountry === "AU") {
+                taxable = Math.max(0, gross - 18200 - ded);
+                const baseTax = calcProgressive(taxable, [{ limit: 26800, rate: 0.16 }, { limit: 116800, rate: 0.30 }, { limit: 171800, rate: 0.37 }, { limit: Infinity, rate: 0.45 }]);
+                const medicareLevy = (gross - ded) > 26000 ? Math.max(0, gross - ded) * 0.02 : 0;
+                tax = baseTax + medicareLevy;
+                advice = `💡 Includes A$18,200 Tax-Free Threshold (Stage 3 rates) + 2% Australian Medicare Levy.`;
+
+            } else if (currentCountry === "SG") {
+                taxable = Math.max(0, gross - 20000 - ded);
+                tax = calcProgressive(taxable, [
+                    { limit: 10000, rate: 0.02 }, { limit: 20000, rate: 0.035 }, { limit: 60000, rate: 0.07 },
+                    { limit: 100000, rate: 0.115 }, { limit: 140000, rate: 0.15 }, { limit: 180000, rate: 0.18 },
+                    { limit: 220000, rate: 0.19 }, { limit: 300000, rate: 0.195 }, { limit: 480000, rate: 0.20 },
+                    { limit: 980000, rate: 0.22 }, { limit: Infinity, rate: 0.24 }
+                ]);
+                advice = `💡 Calculated using all 11 official IRAS Singapore resident progressive tax brackets (0% to 24%).`;
+
+            } else if (currentCountry === "DE") {
+                taxable = Math.max(0, gross - 12096 - ded);
+                const incomeTax = calcProgressive(taxable, [{ limit: 56000, rate: 0.24 }, { limit: 265000, rate: 0.42 }, { limit: Infinity, rate: 0.45 }]);
+                const soli = incomeTax > 18130 ? incomeTax * 0.055 : 0;
+                tax = incomeTax + soli;
+                advice = `💡 Includes €12,096 Grundfreibetrag + 5.5% Solidaritätszuschlag surtax on higher brackets.`;
+
+            } else if (currentCountry === "JP") {
+                taxable = Math.max(0, gross - 480000 - ded);
+                const baseTax = calcProgressive(taxable, [
+                    { limit: 1950000, rate: 0.05 }, { limit: 3300000, rate: 0.10 }, { limit: 6950000, rate: 0.20 },
+                    { limit: 9000000, rate: 0.23 }, { limit: 18000000, rate: 0.33 }, { limit: 40000000, rate: 0.40 },
+                    { limit: Infinity, rate: 0.45 }
+                ]);
+                tax = baseTax * 1.021; // +2.1% Reconstruction Surtax
+                advice = `💡 Includes ¥480,000 basic deduction, all 7 NTA Japan slabs (5%–45%) + 2.1% Reconstruction Surtax.`;
+            }
+
+            const netAnnual = Math.max(0, gross - tax);
+            const monthlyTake = netAnnual / 12;
+            const effRate = gross > 0 ? ((tax / gross) * 100).toFixed(1) : "0.0";
+            const netPct = (100 - parseFloat(effRate)).toFixed(1);
+
+            document.getElementById("resMonthlyTake").innerText = formatMoney(monthlyTake);
+            document.getElementById("resGross").innerText = formatMoney(gross);
+            document.getElementById("resTaxable").innerText = formatMoney(taxable);
+            document.getElementById("resAnnualTax").innerText = formatMoney(tax);
+            document.getElementById("resEffRate").innerText = effRate + "%";
+            document.getElementById("taxAdviceBox").innerText = advice;
+
+            document.getElementById("barNet").style.width = netPct + "%";
+            document.getElementById("barTax").style.width = effRate + "%";
+            document.getElementById("legNet").innerText = `Take-Home: ${netPct}%`;
+            document.getElementById("legTax").innerText = `Tax: ${effRate}%`;
+        }
+
+        function copySummary() {
+            const cfg = TAX_COUNTRIES[currentCountry];
+            const text = `SmartWebTools ${cfg.name} Income Tax Report:\nGross Income: ${document.getElementById("resGross").innerText}\nAnnual Tax: ${document.getElementById("resAnnualTax").innerText}\nMonthly Take-Home: ${document.getElementById("resMonthlyTake").innerText}`;
+            navigator.clipboard.writeText(text);
+            const btn = document.getElementById("btnCopy");
+            const old = btn.innerText;
+            btn.innerText = "✅ Copied!";
+            setTimeout(() => btn.innerText = old, 1800);
+        }
+
+        function resetCalc() {
+            onCountryChange();
+        }
+
+        onCountryChange();
+        onLanguageChange();
+    </script>
+</body>
+</html>
