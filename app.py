@@ -194,6 +194,21 @@ def us_auto_loan_calculator():
 def us_tip_calculator():
     return render_template('us-tip-calculator.html')
 
+@app.route('/sitemap.xml')
+def sitemap():
+    base = "https://onrender.com"
+    pages = [
+        "", "/us-paycheck-calculator", "/us-auto-loan-calculator",
+        "/us-tip-calculator", "/gst-calculator", "/emi-calculator",
+        "/tax-calculator", "/background-remover", "/passport-photo-maker",
+        "/image-compressor", "/pdf-converter", "/password-generator",
+        "/word-counter", "/about", "/contact", "/privacy-policy"
+    ]
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://sitemaps.org">']
+    for p in pages:
+        xml.append(f'<url><loc>{base}{p}</loc><changefreq>weekly</changefreq></url>')
+    xml.append('</urlset>')
+    return "\n".join(xml), 200, {'Content-Type': 'application/xml'}
 
 if __name__ == "__main__":
     app.run(host='0.0.0.0', port=5000)
