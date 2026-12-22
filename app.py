@@ -182,6 +182,18 @@ def emi_calculator():
 def tax_calculator():
     return render_template('tax-calculator.html')
 
+@app.route('/us-paycheck-calculator')
+def us_paycheck_calculator():
+    return render_template('us-paycheck-calculator.html')
+
+@app.route('/us-auto-loan-calculator')
+def us_auto_loan_calculator():
+    return render_template('us-auto-loan-calculator.html')
+
+@app.route('/us-tip-calculator')
+def us_tip_calculator():
+    return render_template('us-tip-calculator.html')
+
 
 if __name__ == "__main__":
     app.run(host='0.0.0.0', port=5000)

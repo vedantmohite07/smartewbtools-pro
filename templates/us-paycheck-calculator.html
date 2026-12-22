@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Tag (GTM-MXWQMVPG) -->
+    <script async src="googletagmanager.com"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+   
+    </script>
+
+    <!-- 50+ High-Search US Paycheck, Hourly Wage & Take-Home Pay Keywords -->
+    <title>US Paycheck &amp; Hourly Wage Calculator 2026–2027 (All 50 States Take-Home Pay) | SmartWebTools</title>
+    <meta name="description" content="Free US Paycheck & Hourly Take-Home Pay Calculator for 2026 and 2027. Calculate net biweekly, weekly, and monthly salary after Federal Tax, State Tax (all 50 states), Social Security, Medicare, and 401(k) deductions.">
+    <meta name="keywords" content="US paycheck calculator, hourly to salary calculator, take home pay calculator, biweekly paycheck calculator, net pay calculator USA, 2026 paycheck calculator, 2027 paycheck tax calculator, California paycheck calculator, Texas paycheck calculator, Florida paycheck calculator, New York paycheck calculator, hourly wage calculator with overtime, federal and state tax withholding calculator, FICA tax calculator, 401k paycheck calculator">
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0f172a; color: #f8fafc; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+
+        .navbar { width: 100%; background: #1e293b; border-bottom: 1px solid #334155; padding: 18px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .navbar .logo { font-size: 24px; font-weight: 800; color: #38bdf8; text-decoration: none; }
+        .navbar .nav-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+        .navbar .nav-links a, .navbar .dropbtn { color: #f8fafc; text-decoration: none; font-size: 16px; font-weight: 600; background: none; border: none; cursor: pointer; }
+        .navbar .nav-links a:hover, .navbar .dropbtn:hover { color: #38bdf8; }
+
+        .main-wrap { width: 100%; max-width: 1140px; padding: 26px 16px; flex: 1; }
+        .header { text-align: center; margin-bottom: 22px; }
+        .us-badge { display: inline-flex; align-items: center; gap: 8px; background: #172554; border: 1px solid #38bdf8; color: #38bdf8; padding: 5px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+        .header h1 { color: #f8fafc; margin: 0 0 8px 0; font-size: 30px; }
+        .header h1 span { color: #38bdf8; }
+        .header p { color: #94a3b8; font-size: 15px; max-width: 780px; margin: 0 auto; }
+
+        /* Mode Switch (Hourly vs Annual Salary) */
+        .pay-mode-bar { display: flex; justify-content: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+        .mode-pill { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 11px 22px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .mode-pill:hover { border-color: #38bdf8; color: #38bdf8; }
+        .mode-pill.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+
+        .calc-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; margin-bottom: 26px; }
+        @media (max-width: 880px) { .calc-grid { grid-template-columns: 1fr; } }
+
+        .card-box { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
+
+        .field-group { margin-bottom: 16px; }
+        .field-group label { display: block; font-size: 13.5px; color: #cbd5e1; font-weight: 600; margin-bottom: 6px; }
+        .dollar-wrap { position: relative; display: flex; align-items: center; }
+        .dollar-wrap span { position: absolute; left: 13px; font-size: 17px; font-weight: 800; color: #38bdf8; }
+        input[type="number"], select {
+            width: 100%; padding: 11px 14px; border-radius: 10px;
+            border: 1px solid #475569; background: #0f172a; color: #fff;
+            font-size: 15.5px; font-weight: 700;
+        }
+        .dollar-wrap input { padding-left: 30px; font-size: 17px; }
+
+        /* Results Panel */
+        .result-panel { background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 20px; }
+        .net-hero { background: linear-gradient(135deg, #172554, #0f172a); border: 1px solid #38bdf8; border-radius: 12px; padding: 16px; text-align: center; margin-bottom: 14px; }
+        .net-hero small { display: block; color: #94a3b8; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+        .net-hero strong { font-size: 32px; color: #4ade80; display: block; }
+        .net-hero span { font-size: 13px; color: #38bdf8; font-weight: 600; }
+
+        .res-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #1e293b; font-size: 14.5px; }
+        .res-val { font-weight: 800; font-size: 15.5px; }
+        .ded-txt { color: #f87171; }
+
+        .freq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+        .freq-card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 10px 8px; text-align: center; }
+        .freq-card span { display: block; font-size: 11.5px; color: #94a3b8; margin-bottom: 3px; }
+        .freq-card strong { font-size: 14px; color: #f8fafc; }
+
+        .visual-bar { height: 12px; width: 100%; background: #334155; border-radius: 99px; overflow: hidden; display: flex; margin: 16px 0 6px; }
+        .bar-take { background: #22c55e; height: 100%; transition: width 0.3s; }
+        .bar-tax { background: #ef4444; height: 100%; transition: width 0.3s; }
+        .bar-legend { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; }
+
+        .action-row { display: flex; gap: 10px; margin-top: 16px; }
+        .btn-copy { background: #38bdf8; color: #0f172a; border: none; padding: 12px; border-radius: 8px; font-weight: 800; cursor: pointer; flex: 1; font-size: 14px; }
+        .btn-reset { background: #334155; color: #fff; border: none; padding: 12px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
+
+        /* Short & Meaningful US Guide */
+        .seo-article { background: #1e293b; padding: 26px; border-radius: 16px; line-height: 1.75; color: #cbd5e1; border: 1px solid #334155; margin-bottom: 22px; }
+        .seo-article h2 { color: #38bdf8; margin-top: 0; margin-bottom: 10px; font-size: 21px; }
+        .seo-article p { margin: 0 0 12px 0; font-size: 14.5px; }
+        .seo-article p:last-child { margin-bottom: 0; }
+
+        .footer { width: 100%; background: #1e293b; border-top: 1px solid #334155; padding: 22px; text-align: center; color: #94a3b8; font-size: 14px; margin-top: 30px; }
+        .footer-links { margin-bottom: 8px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .footer-links a { color: #38bdf8; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo">⚡ SmartWebTools</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <div class="dropdown">
+                <button class="dropbtn">All Tools ▼</button>
+                <div class="dropdown-content">
+                    <a href="/us-tip-split-bill-calculator">💲 US Tip & Split Bill Calculator</a>
+                    <a href="/us-auto-loan-calculator">🚗 US Auto Loan Calculator</a>
+                    <a href="/gst-calculator">🧾 Global GST / VAT Calculator</a>
+                    <a href="/emi-calculator">🏦 Global EMI Calculator</a>
+                    <a href="/tax-calculator">💰 Global Income Tax Calculator</a>
+                    <a href="/background-remover">🖼️ AI Background Remover</a>
+                  
+                </div>
+                    
+            </div>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+        </div>
+    </nav>
+        <div class="main-wrap">
+        <div class="header">
+            <div class="us-badge">U.S Built for United States Employees &amp; Freelancers (All 50 States)</div>
+            <h1>US Paycheck &amp; <span>Hourly Take-Home Pay</span> Calculator (<span id="titleYear">2026</span>)</h1>
+            <p>Instantly convert hourly wages or annual salary into real biweekly, weekly, and monthly take-home pay after Federal Tax, State Tax, Social Security, and Medicare.</p>
+        </div>
+
+        <div class="pay-mode-bar">
+            <button type="button" class="mode-pill active" id="btnHourly" onclick="setPayMode('hourly')">⏱️ Hourly Wage Mode ($/hr)</button>
+            <button type="button" class="mode-pill" id="btnSalary" onclick="setPayMode('salary')">💼 Annual Salary Mode ($/yr)</button>
+        </div>
+
+        <div class="calc-grid">
+            <div class="card-box">
+                <div class="row-2">
+                    <div class="field-group">
+                        <label>📅 Tax Year (Future-Proof)</label>
+                        <select id="taxYearSelect" onchange="onYearChange()">
+                            <option value="2026">2026 IRS Tax Brackets</option>
+                            <option value="2027">2027 Projected Brackets</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label>💵 Pay Frequency</label>
+                        <select id="freqSelect" onchange="calculatePaycheck()">
+                            <option value="26" selected>Bi-Weekly (Every 2 Weeks — 26/yr)</option>
+                            <option value="52">Weekly (52/yr)</option>
+                            <option value="24">Semi-Monthly (Twice a Month — 24/yr)</option>
+                            <option value="12">Monthly (12/yr)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Hourly Inputs -->
+                <div id="hourlyInputs">
+                    <div class="row-2">
+                        <div class="field-group">
+                            <label>Hourly Pay Rate ($/hr)</label>
+                            <div class="dollar-wrap">
+                                <span>$</span>
+                                <input type="number" id="hourlyRate" value="28" min="0" step="0.25" oninput="calculatePaycheck()">
+                            </div>
+                        </div>
+                        <div class="field-group">
+                            <label>Regular Hours / Week</label>
+                            <input type="number" id="regHours" value="40" min="0" max="100" step="1" oninput="calculatePaycheck()">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label>Overtime Hours / Week (Paid at 1.5× Rate)</label>
+                        <input type="number" id="otHours" value="0" min="0" max="60" step="1" oninput="calculatePaycheck()">
+                    </div>
+                </div>
+
+                <!-- Annual Salary Input -->
+                <div id="salaryInputs" style="display:none;">
+                    <div class="field-group">
+                        <label>Gross Annual Salary ($/year)</label>
+                        <div class="dollar-wrap">
+                            <span>$</span>
+                            <input type="number" id="annualSalaryInput" value="75000" min="0" step="500" oninput="calculatePaycheck()">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row-2">
+                    <div class="field-group">
+                        <label>🇺🇸 Select U.S. State (All 50 States)</label>
+                        <select id="stateSelect" onchange="onStateChange()"></select>
+                    </div>
+                    <div class="field-group">
+                        <label>IRS Filing Status</label>
+                        <select id="filingSelect" onchange="calculatePaycheck()">
+                            <option value="SINGLE">Single Filer</option>
+                            <option value="MARRIED">Married Filing Jointly</option>
+                            <option value="HOH">Head of Household</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row-2">
+                    <div class="field-group" style="margin-bottom:0;">
+                        <label>Pre-Tax 401(k) / HSA Contribution (%)</label>
+                        <input type="number" id="k401Input" value="5" min="0" max="50" step="0.5" oninput="calculatePaycheck()">
+                    </div>
+                    <div class="field-group" style="margin-bottom:0;">
+                        <label>State Tax Rate % (Auto or Manual Override)</label>
+                        <input type="number" id="customStateRate" value="4.5" min="0" max="15" step="0.05" oninput="calculatePaycheck()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-box">
+                <div class="result-panel">
+                    <div class="net-hero">
+                        <small id="heroFreqLabel">Estimated Bi-Weekly Take-Home Pay</small>
+                        <strong id="resPaycheckNet">$2,148.50</strong>
+                        <span id="resAnnualNetBadge">Annual Net Take-Home: $55,861 / yr</span>
+                    </div>
+
+                    <div class="res-row">
+                        <span>Gross Pay (Per Paycheck)</span>
+                        <span class="res-val" id="resGrossCheck">$2,884.62</span>
+                    </div>
+                    <div class="res-row">
+                        <span>Federal Income Tax</span>
+                        <span class="res-val ded-txt" id="resFedTax">-$312.40</span>
+                    </div>
+                    <div class="res-row">
+                        <span id="lblStateTaxName">State Income Tax</span>
+                        <span class="res-val ded-txt" id="resStateTax">-$129.81</span>
+                    </div>
+                    <div class="res-row">
+                        <span>Social Security (6.2%) &amp; Medicare (1.45%)</span>
+                        <span class="res-val ded-txt" id="resFicaTax">-$220.67</span>
+                    </div>
+                    <div class="res-row" style="border-bottom:none;">
+                        <span>Pre-Tax 401(k) / HSA Savings</span>
+                        <span class="res-val" style="color:#38bdf8;" id="res401k">-$144.23</span>
+                    </div>
+
+                    <div class="freq-grid">
+                        <div class="freq-card"><span>Weekly Net</span><strong id="miniWeekly">$1,074</strong></div>
+                        <div class="freq-card"><span>Bi-Weekly Net</span><strong id="miniBiweekly">$2,149</strong></div>
+                        <div class="freq-card"><span>Monthly Net</span><strong id="miniMonthly">$4,655</strong></div>
+                    </div>
+
+                    <div class="visual-bar">
+                        <div class="bar-take" id="barTake" style="width:74.5%;"></div>
+                        <div class="bar-tax" id="barTax" style="width:25.5%;"></div>
+                    </div>
+                    <div class="bar-legend">
+                        <span id="legTake">Take-Home: 74.5%</span>
+                        <span id="legTax">Taxes &amp; Deductions: 25.5%</span>
+                    </div>
+
+                    <div class="action-row">
+                        <button type="button" class="btn-copy" id="btnCopy" onclick="copyPaystub()">📋 Copy Paystub Summary</button>
+                        <button type="button" class="btn-reset" onclick="resetPaycheck()">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <article class="seo-article">
+            <h2>How Your U.S. Take-Home Paycheck Is Calculated (2026 &amp; 2027)</h2>
+            <p>Whether you earn an hourly wage or an annual salary, your net U.S. paycheck depends on four core deductions: <strong>IRS Federal Income Tax</strong> (after Standard Deduction), <strong>FICA Payroll Taxes</strong> (6.2% Social Security up to the wage base cap plus 1.45% Medicare), <strong>State Income Tax</strong> across all 50 states, and pre-tax <strong>401(k) or HSA contributions</strong>.</p>
+            <p>Employees living in <strong>0% State Income Tax states</strong>—such as <strong>Texas, Florida, Washington, Nevada, Tennessee, South Dakota, Wyoming, Alaska, and New Hampshire</strong>—keep significantly more of every paycheck compared to higher-tax states like California or New York. Use the <em>State Tax Rate Override</em> box anytime to customize your exact local withholding.</p>
+        </article>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/us-paycheck-calculator">US Paycheck Calculator</a>
+            <a href="/us-auto-loan-calculator">Auto Loan Calculator</a>
+            <a href="/us-hourly-wage-calculator">Hourly Wage Calculator</a>
+            <a href="/gst-calculator">GST / VAT Calculator</a>
+            <a href="/emi-calculator">EMI Calculator</a>
+            <a href="/tax-calculator">Income Tax Calculator</a>
+             <a href="/privacy-policy">Privacy Policy</a>
+            
+           
+        </div>
+        <div>© <span id="footerYear">2026</span> SmartWebTools. All Rights Reserved.</div>
+    </footer>
+
+    <script>
+        // All 50 US States + DC Effective Average State Tax Rates
+        const US_STATES = [
+            ["AL", "Alabama", 4.0], ["AK", "Alaska (0% State Tax)", 0.0], ["AZ", "Arizona", 2.5],
+            ["AR", "Arkansas", 3.9], ["CA", "California", 6.5], ["CO", "Colorado", 4.4],
+            ["CT", "Connecticut", 5.0], ["DE", "Delaware", 5.2], ["DC", "District of Columbia", 6.0],
+            ["FL", "Florida (0% State Tax)", 0.0], ["GA", "Georgia", 5.19], ["HI", "Hawaii", 6.8],
+            ["ID", "Idaho", 5.69], ["IL", "Illinois", 4.95], ["IN", "Indiana", 3.0],
+            ["IA", "Iowa", 3.8], ["KS", "Kansas", 4.6], ["KY", "Kentucky", 4.0],
+            ["LA", "Louisiana", 3.0], ["ME", "Maine", 5.8], ["MD", "Maryland", 4.75],
+            ["MA", "Massachusetts", 5.0], ["MI", "Michigan", 4.25], ["MN", "Minnesota", 6.2],
+            ["MS", "Mississippi", 4.4], ["MO", "Missouri", 4.7], ["MT", "Montana", 5.0],
+            ["NE", "Nebraska", 4.55], ["NV", "Nevada (0% State Tax)", 0.0], ["NH", "New Hampshire (0% Wage Tax)", 0.0],
+            ["NJ", "New Jersey", 5.5], ["NM", "New Mexico", 4.5], ["NY", "New York", 6.0],
+            ["NC", "North Carolina", 4.25], ["ND", "North Dakota", 1.95], ["OH", "Ohio", 3.5],
+            ["OK", "Oklahoma", 4.25], ["OR", "Oregon", 7.5], ["PA", "Pennsylvania", 3.07],
+            ["RI", "Rhode Island", 4.75], ["SC", "South Carolina", 5.3], ["SD", "South Dakota (0% State Tax)", 0.0],
+            ["TN", "Tennessee (0% State Tax)", 0.0], ["TX", "Texas (0% State Tax)", 0.0], ["UT", "Utah", 4.55],
+            ["VT", "Vermont", 5.5], ["VA", "Virginia", 5.0], ["WA", "Washington (0% State Tax)", 0.0],
+            ["WV", "West Virginia", 4.8], ["WI", "Wisconsin", 4.65], ["WY", "Wyoming (0% State Tax)", 0.0]
+        ];
+
+        let payMode = "hourly";
+
+        function fmtUSD(val) {
+            return "$" + val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function initStates() {
+            const sel = document.getElementById("stateSelect");
+            US_STATES.forEach(s => {
+                const opt = document.createElement("option");
+                opt.value = s[0];
+                opt.dataset.rate = s[2];
+                opt.innerText = `${s[0]} — ${s[1]}`;
+                if (s[0] === "TX") opt.selected = true; // Default Texas (popular US state)
+                sel.appendChild(opt);
+            });
+            onStateChange();
+        }
+
+        function onStateChange() {
+            const sel = document.getElementById("stateSelect");
+            const opt = sel.options[sel.selectedIndex];
+            document.getElementById("customStateRate").value = opt.dataset.rate;
+            document.getElementById("lblStateTaxName").innerText = `${opt.value} State Income Tax (${opt.dataset.rate}%)`;
+            calculatePaycheck();
+        }
+
+        function onYearChange() {
+            const yr = document.getElementById("taxYearSelect").value;
+            document.getElementById("titleYear").innerText = yr;
+            calculatePaycheck();
+        }
+
+        function setPayMode(mode) {
+            payMode = mode;
+            document.getElementById("btnHourly").classList.toggle("active", mode === "hourly");
+            document.getElementById("btnSalary").classList.toggle("active", mode === "salary");
+            document.getElementById("hourlyInputs").style.display = (mode === "hourly") ? "block" : "none";
+            document.getElementById("salaryInputs").style.display = (mode === "salary") ? "block" : "none";
+            calculatePaycheck();
+        }
+
+        function calcFedBrackets(taxable, filing, year) {
+            const inflationMult = (year === "2027") ? 1.028 : 1.0;
+            const stdBase = (filing === "MARRIED") ? 30000 : (filing === "HOH" ? 22500 : 15000);
+            const t = Math.max(0, taxable - Math.round(stdBase * inflationMult));
+
+            const scale = (filing === "MARRIED") ? 2 : (filing === "HOH" ? 1.5 : 1);
+            const brackets = [
+                { limit: 11925 * scale * inflationMult, rate: 0.10 },
+                { limit: 48475 * scale * inflationMult, rate: 0.12 },
+                { limit: 103350 * scale * inflationMult, rate: 0.22 },
+                { limit: 197300 * scale * inflationMult, rate: 0.24 },
+                { limit: 250525 * scale * inflationMult, rate: 0.32 },
+                { limit: 626350 * scale * inflationMult, rate: 0.35 },
+                { limit: Infinity, rate: 0.37 }
+            ];
+
+            let tax = 0, prev = 0;
+            for (const b of brackets) {
+                if (t > prev) {
+                    tax += (Math.min(t, b.limit) - prev) * b.rate;
+                    prev = b.limit;
+                } else break;
+            }
+            return tax;
+        }
+
+        function calculatePaycheck() {
+            const freq = parseInt(document.getElementById("freqSelect").value) || 26;
+            const year = document.getElementById("taxYearSelect").value;
+            const filing = document.getElementById("filingSelect").value;
+            const k401Pct = parseFloat(document.getElementById("k401Input").value) || 0;
+            const stateRate = parseFloat(document.getElementById("customStateRate").value) || 0;
+
+            let annualGross = 0;
+            if (payMode === "hourly") {
+                const hrRate = parseFloat(document.getElementById("hourlyRate").value) || 0;
+                const regH = parseFloat(document.getElementById("regHours").value) || 0;
+                const otH = parseFloat(document.getElementById("otHours").value) || 0;
+                const weeklyGross = (hrRate * regH) + (hrRate * 1.5 * otH);
+                annualGross = weeklyGross * 52;
+            } else {
+                annualGross = parseFloat(document.getElementById("annualSalaryInput").value) || 0;
+            }
+
+            const annual401k = annualGross * (k401Pct / 100);
+            const fedTaxable = Math.max(0, annualGross - annual401k);
+            const annualFed = calcFedBrackets(fedTaxable, filing, year);
+            const annualState = fedTaxable * (stateRate / 100);
+
+            // FICA: Social Security 6.2% up to $176,100 + Medicare 1.45%
+            const ssCap = (year === "2027") ? 181500 : 176100;
+            const annualSS = Math.min(annualGross, ssCap) * 0.062;
+            const annualMed = annualGross * 0.0145;
+            const annualFica = annualSS + annualMed;
+
+            const annualNet = Math.max(0, annualGross - annualFed - annualState - annualFica - annual401k);
+
+            // Per Paycheck Breakdown
+            const grossCheck = annualGross / freq;
+            const fedCheck = annualFed / freq;
+            const stateCheck = annualState / freq;
+            const ficaCheck = annualFica / freq;
+            const k401Check = annual401k / freq;
+            const netCheck = annualNet / freq;
+
+            const freqNames = { 52: "Weekly", 26: "Bi-Weekly", 24: "Semi-Monthly", 12: "Monthly" };
+            document.getElementById("heroFreqLabel").innerText = `Estimated ${freqNames[freq]} Take-Home Pay`;
+            document.getElementById("resPaycheckNet").innerText = fmtUSD(netCheck);
+            document.getElementById("resAnnualNetBadge").innerText = `Annual Net Take-Home: $${Math.round(annualNet).toLocaleString("en-US")} / yr`;
+
+            document.getElementById("resGrossCheck").innerText = fmtUSD(grossCheck);
+            document.getElementById("resFedTax").innerText = "-" + fmtUSD(fedCheck);
+            document.getElementById("lblStateTaxName").innerText = `${document.getElementById("stateSelect").value} State Tax (${stateRate}%)`;
+            document.getElementById("resStateTax").innerText = "-" + fmtUSD(stateCheck);
+            document.getElementById("resFicaTax").innerText = "-" + fmtUSD(ficaCheck);
+            document.getElementById("res401k").innerText = "-" + fmtUSD(k401Check);
+
+            document.getElementById("miniWeekly").innerText = "$" + Math.round(annualNet / 52).toLocaleString("en-US");
+            document.getElementById("miniBiweekly").innerText = "$" + Math.round(annualNet / 26).toLocaleString("en-US");
+            document.getElementById("miniMonthly").innerText = "$" + Math.round(annualNet / 12).toLocaleString("en-US");
+
+            const takePct = annualGross > 0 ? ((annualNet / annualGross) * 100).toFixed(1) : "100.0";
+            const dedPct = (100 - parseFloat(takePct)).toFixed(1);
+            document.getElementById("barTake").style.width = takePct + "%";
+            document.getElementById("barTax").style.width = dedPct + "%";
+            document.getElementById("legTake").innerText = `Take-Home: ${takePct}%`;
+            document.getElementById("legTax").innerText = `Taxes & Deductions: ${dedPct}%`;
+        }
+
+        function copyPaystub() {
+            const text = `SmartWebTools US Paycheck Summary (${document.getElementById("taxYearSelect").value}):\n` +
+                         `${document.getElementById("heroFreqLabel").innerText}: ${document.getElementById("resPaycheckNet").innerText}\n` +
+                         `${document.getElementById("resAnnualNetBadge").innerText}`;
+            navigator.clipboard.writeText(text);
+            const btn = document.getElementById("btnCopy");
+            const old = btn.innerText;
+            btn.innerText = "✅ Copied!";
+            setTimeout(() => btn.innerText = old, 1800);
+        }
+
+        function resetPaycheck() {
+            document.getElementById("hourlyRate").value = 28;
+            document.getElementById("regHours").value = 40;
+            document.getElementById("otHours").value = 0;
+            document.getElementById("annualSalaryInput").value = 75000;
+            document.getElementById("k401Input").value = 5;
+            calculatePaycheck();
+        }
+
+        document.getElementById("footerYear").innerText = new Date().getFullYear();
+        initStates();
+    </script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Tag (GTM-MXWQMVPG) -->
+    <script async src="https://googletagmanager.com"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'GTM-MXWQMVPG');
+    </script>
+
+    <!-- 50+ High-Search US Tip & Split Bill Keywords -->
+    <title>US Tip &amp; Split Bill Calculator (15%, 18%, 20%, 25% Restaurant &amp; Delivery Tip) | SmartWebTools</title>
+    <meta name="description" content="Free US Tip & Split Bill Calculator. Quickly calculate 15%, 18%, 20%, or 25% restaurant tips, split dinner bills evenly among friends, calculate pre-tax vs post-tax tips, and round totals up or down.">
+    <meta name="keywords" content="US tip calculator, restaurant tip calculator, split bill calculator, gratuity calculator USA, 20 percent tip calculator, 18 percent tip calculator, dinner bill splitter, pre tax tip calculator, delivery tip calculator, bar tab splitter, tip per person calculator">
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0f172a; color: #f8fafc; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+
+        .navbar { width: 100%; background: #1e293b; border-bottom: 1px solid #334155; padding: 18px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .navbar .logo { font-size: 24px; font-weight: 800; color: #38bdf8; text-decoration: none; }
+        .navbar .nav-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+        .navbar .nav-links a, .navbar .dropbtn { color: #f8fafc; text-decoration: none; font-size: 16px; font-weight: 600; background: none; border: none; cursor: pointer; }
+        .navbar .nav-links a:hover, .navbar .dropbtn:hover { color: #38bdf8; }
+
+        .main-wrap { width: 100%; max-width: 1120px; padding: 26px 16px; flex: 1; }
+        .header { text-align: center; margin-bottom: 22px; }
+        .us-badge { display: inline-flex; align-items: center; gap: 8px; background: #172554; border: 1px solid #38bdf8; color: #38bdf8; padding: 5px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+        .header h1 { color: #f8fafc; margin: 0 0 8px 0; font-size: 30px; }
+        .header h1 span { color: #38bdf8; }
+        .header p { color: #94a3b8; font-size: 15px; max-width: 760px; margin: 0 auto; }
+
+        .calc-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; margin-bottom: 26px; }
+        @media (max-width: 860px) { .calc-grid { grid-template-columns: 1fr; } }
+
+        .card-box { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
+        .field-group { margin-bottom: 18px; }
+        .field-group label { display: block; font-size: 14px; color: #cbd5e1; font-weight: 600; margin-bottom: 8px; }
+        .dollar-wrap { position: relative; display: flex; align-items: center; }
+        .dollar-wrap span { position: absolute; left: 14px; font-size: 18px; font-weight: 800; color: #38bdf8; }
+        input[type="number"] {
+            width: 100%; padding: 12px 14px; border-radius: 10px;
+            border: 1px solid #475569; background: #0f172a; color: #fff;
+            font-size: 17px; font-weight: 700;
+        }
+        .dollar-wrap input { padding-left: 32px; font-size: 18px; }
+
+        /* Tip % Quick Buttons */
+        .tip-pills { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 10px; }
+        @media (max-width: 480px) { .tip-pills { grid-template-columns: repeat(3, 1fr); } }
+        .tip-btn {
+            background: #0f172a; color: #cbd5e1; border: 1px solid #475569;
+            padding: 10px 8px; border-radius: 9px; font-size: 14px; font-weight: 700;
+            cursor: pointer; transition: 0.2s; text-align: center;
+        }
+        .tip-btn:hover { border-color: #38bdf8; color: #38bdf8; }
+        .tip-btn.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+
+        /* People Stepper */
+        .stepper-row { display: flex; align-items: center; gap: 10px; }
+        .step-btn {
+            background: #0f172a; color: #38bdf8; border: 1px solid #475569;
+            width: 46px; height: 46px; border-radius: 10px; font-size: 22px; font-weight: 800;
+            cursor: pointer; transition: 0.2s;
+        }
+        .step-btn:hover { border-color: #38bdf8; background: #172554; }
+        .stepper-row input { text-align: center; }
+
+        /* Round Toggle */
+        .round-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .rnd-btn {
+            background: #0f172a; color: #94a3b8; border: 1px solid #475569;
+            padding: 9px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+        }
+        .rnd-btn.active { background: #22c55e; color: #0f172a; border-color: #22c55e; }
+
+        /* Results Panel */
+        .result-panel { background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 20px; }
+        .split-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+        .hero-card { background: linear-gradient(135deg, #172554, #0f172a); border: 1px solid #38bdf8; border-radius: 12px; padding: 14px; text-align: center; }
+        .hero-card small { display: block; color: #94a3b8; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+        .hero-card strong { font-size: 26px; color: #4ade80; display: block; }
+
+        .res-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid #1e293b; font-size: 15px; }
+        .res-val { font-weight: 800; font-size: 16.5px; }
+
+        .action-row { display: flex; gap: 10px; margin-top: 16px; }
+        .btn-copy { background: #38bdf8; color: #0f172a; border: none; padding: 12px; border-radius: 8px; font-weight: 800; cursor: pointer; flex: 1; font-size: 14px; }
+        .btn-reset { background: #334155; color: #fff; border: none; padding: 12px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
+
+        .seo-article { background: #1e293b; padding: 26px; border-radius: 16px; line-height: 1.75; color: #cbd5e1; border: 1px solid #334155; margin-bottom: 22px; }
+        .seo-article h2 { color: #38bdf8; margin-top: 0; margin-bottom: 10px; font-size: 21px; }
+        .seo-article p { margin: 0 0 12px 0; font-size: 14.5px; }
+        .seo-article p:last-child { margin-bottom: 0; }
+
+        .footer { width: 100%; background: #1e293b; border-top: 1px solid #334155; padding: 22px; text-align: center; color: #94a3b8; font-size: 14px; margin-top: 30px; }
+        .footer-links { margin-bottom: 8px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .footer-links a { color: #38bdf8; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo">⚡ SmartWebTools</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <div class="dropdown">
+                <button class="dropbtn">All Tools ▼</button>
+                <div class="dropdown-content">
+                    <a href="/us-paycheck-calculator">💵 US Paycheck Calculator</a>
+                    <a href="/us-auto-loan-calculator">🚗 US Auto Loan Calculator</a>
+                    <a href="/gst-calculator">💰 Global GST / VAT Calculator</a>
+                    <a href="/emi-calculator">🏦 Global EMI Calculator</a>
+                    <a href="/tax-calculator">💵 Global Income Tax Calculator</a>
+                    <a href="/background-remover">🖼️ AI Background Remover</a>
+                    
+                    
+                </div>
+            </div>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+        </div>
+    </nav>
+    <div class="main-wrap">
+        <div class="header">
+            <div class="us-badge">🍽️ U.S. Dining, Bar Tab &amp; Delivery Gratuity Tool</div>
+            <h1>US Tip &amp; <span>Split Bill</span> Calculator</h1>
+            <p>Quickly calculate 15%, 18%, 20%, or 25% restaurant tips, split checks evenly among friends, and round totals up or down in seconds.</p>
+        </div>
+
+        <div class="calc-grid">
+            <div class="card-box">
+                <div class="field-group">
+                    <label>Bill Subtotal ($)</label>
+                    <div class="dollar-wrap">
+                        <span>$</span>
+                        <input type="number" id="billAmount" value="84.50" min="0" step="0.5" oninput="calcTip()">
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label>Select Tip Percentage (%) or Enter Custom Tip</label>
+                    <div class="tip-pills">
+                        <button type="button" class="tip-btn" onclick="setTipPct(15, this)">15%<br><small>Good</small></button>
+                        <button type="button" class="tip-btn" onclick="setTipPct(18, this)">18%<br><small>Great</small></button>
+                        <button type="button" class="tip-btn active" onclick="setTipPct(20, this)">20%<br><small>Standard</small></button>
+                        <button type="button" class="tip-btn" onclick="setTipPct(25, this)">25%<br><small>Amazing</small></button>
+                        <button type="button" class="tip-btn" onclick="setTipPct(0, this)">0%<br><small>No Tip</small></button>
+                    </div>
+                    <input type="number" id="customTipPct" value="20" min="0" max="100" step="0.5" placeholder="Enter custom tip %" oninput="onCustomTip()">
+                </div>
+
+                <div class="field-group">
+                    <label>Split Bill Between (Number of People)</label>
+                    <div class="stepper-row">
+                        <button type="button" class="step-btn" onclick="changePeople(-1)">−</button>
+                        <input type="number" id="peopleCount" value="2" min="1" max="50" step="1" oninput="calcTip()">
+                        <button type="button" class="step-btn" onclick="changePeople(1)">+</button>
+                    </div>
+                </div>
+
+                <div class="field-group" style="margin-bottom:0;">
+                    <label>Round Per-Person Total</label>
+                    <div class="round-row">
+                        <button type="button" class="rnd-btn active" id="rndExact" onclick="setRound('exact')">Exact Amount</button>
+                        <button type="button" class="rnd-btn" id="rndUp" onclick="setRound('up')">Round Up ($)</button>
+                        <button type="button" class="rnd-btn" id="rndDown" onclick="setRound('down')">Round Down ($)</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-box">
+                <div class="result-panel">
+                    <div class="split-hero">
+                        <div class="hero-card">
+                            <small>Total Per Person</small>
+                            <strong id="resPerPerson">$50.70</strong>
+                        </div>
+                        <div class="hero-card">
+                            <small>Tip Per Person</small>
+                            <strong style="color:#38bdf8;" id="resTipPerson">$8.45</strong>
+                        </div>
+                    </div>
+
+                    <div class="res-row">
+                        <span>Original Bill Amount</span>
+                        <span class="res-val" id="resSub">$84.50</span>
+                    </div>
+                    <div class="res-row">
+                        <span>Total Tip (<strong id="resTipBadge">20%</strong>)</span>
+                        <span class="res-val" style="color:#f59e0b;" id="resTotalTip">$16.90</span>
+                    </div>
+                    <div class="res-row" style="border-bottom:none;">
+                        <span style="font-weight:800;">Grand Total (Bill + Tip)</span>
+                        <span class="res-val" style="color:#4ade80; font-size:21px;" id="resGrandTotal">$101.40</span>
+                    </div>
+
+                    <div class="action-row">
+                        <button type="button" class="btn-copy" id="btnCopy" onclick="copySplit()">📋 Copy Split Summary for Group</button>
+                        <button type="button" class="btn-reset" onclick="resetTip()">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <article class="seo-article">
+            <h2>Standard U.S. Tipping Guide (2026)</h2>
+            <p>In the United States, tipping is customary for sit-down dining, bartenders, delivery drivers, and personal services. A <strong>15% to 18% tip</strong> is standard for good sit-down restaurant service, while <strong>20% or higher</strong> is customary for attentive service or larger dining groups.</p>
+            <p>For food delivery drivers, <strong>15% to 20%</strong> (or at least $5 minimum) is recommended, and at bars or coffee shops, <strong>$1 to $2 per drink</strong> or 15%–20% on an open tab is standard practice.</p>
+        </article>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/us-paycheck-calculator">US Paycheck Calculator</a>
+            <a href="/us-auto-loan-calculator">US Auto Loan Calculator</a>
+            <a href="/us-tip-calculator">US Tip &amp; Split Bill Calculator</a>
+            <a href="/gst-calculator">GST / VAT Calculator</a>
+            <a href="/emi-calculator">EMI Calculator</a>
+            <a href="/tax-calculator">Income Tax Calculator</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+        </div>
+        <div>© <span id="footerYear">2026</span> SmartWebTools. All Rights Reserved.</div>
+    </footer>
+
+    <script>
+        let roundMode = "exact";
+
+        function fmtUSD(val) {
+            return "$" + val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function setTipPct(pct, btn) {
+            document.getElementById("customTipPct").value = pct;
+            document.querySelectorAll(".tip-btn").forEach(b => b.classList.remove("active"));
+            if (btn) btn.classList.add("active");
+            calcTip();
+        }
+
+        function onCustomTip() {
+            const val = parseFloat(document.getElementById("customTipPct").value);
+            document.querySelectorAll(".tip-btn").forEach(b => {
+                b.classList.toggle("active", parseFloat(b.innerText) === val);
+            });
+            calcTip();
+        }
+
+        function changePeople(delta) {
+            const inp = document.getElementById("peopleCount");
+            const next = Math.max(1, Math.min(50, (parseInt(inp.value) || 1) + delta));
+            inp.value = next;
+            calcTip();
+        }
+
+        function setRound(mode) {
+            roundMode = mode;
+            document.getElementById("rndExact").classList.toggle("active", mode === "exact");
+            document.getElementById("rndUp").classList.toggle("active", mode === "up");
+            document.getElementById("rndDown").classList.toggle("active", mode === "down");
+            calcTip();
+        }
+
+        function calcTip() {
+            const bill = parseFloat(document.getElementById("billAmount").value) || 0;
+            const tipPct = parseFloat(document.getElementById("customTipPct").value) || 0;
+            const people = Math.max(1, parseInt(document.getElementById("peopleCount").value) || 1);
+
+            let totalTip = bill * (tipPct / 100);
+            let grandTotal = bill + totalTip;
+            let perPerson = grandTotal / people;
+
+            if (roundMode === "up") {
+                perPerson = Math.ceil(perPerson);
+                grandTotal = perPerson * people;
+                totalTip = Math.max(0, grandTotal - bill);
+            } else if (roundMode === "down") {
+                perPerson = Math.floor(perPerson);
+                grandTotal = perPerson * people;
+                totalTip = Math.max(0, grandTotal - bill);
+            }
+
+            const tipPerPerson = totalTip / people;
+
+            document.getElementById("resPerPerson").innerText = fmtUSD(perPerson);
+            document.getElementById("resTipPerson").innerText = fmtUSD(tipPerPerson);
+            document.getElementById("resSub").innerText = fmtUSD(bill);
+            document.getElementById("resTipBadge").innerText = tipPct + "%";
+            document.getElementById("resTotalTip").innerText = fmtUSD(totalTip);
+            document.getElementById("resGrandTotal").innerText = fmtUSD(grandTotal);
+        }
+
+        function copySplit() {
+            const people = document.getElementById("peopleCount").value;
+            const text = `SmartWebTools Split Bill (${people} people):\nTotal Bill + Tip: ${document.getElementById("resGrandTotal").innerText}\nEach Person Pays: ${document.getElementById("resPerPerson").innerText} (incl. ${document.getElementById("resTipPerson").innerText} tip)`;
+            navigator.clipboard.writeText(text);
+            const btn = document.getElementById("btnCopy");
+            const old = btn.innerText;
+            btn.innerText = "✅ Copied!";
+            setTimeout(() => btn.innerText = old, 1800);
+        }
+
+        function resetTip() {
+            document.getElementById("billAmount").value = 84.50;
+            document.getElementById("peopleCount").value = 2;
+            setRound("exact");
+            setTipPct(20, document.querySelectorAll(".tip-btn")[2]);
+        }
+
+        document.getElementById("footerYear").innerText = new Date().getFullYear();
+        calcTip();
+    </script>
+</body>
+</html>
