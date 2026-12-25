@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Tag (GTM-MXWQMVPG) -->
+    <script async src="https://googletagmanager.com/gtag/js?id=GTM-MXWQMVPG"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'GTM-MXWQMVPG');
+    </script>
+
+    <!-- 50+ High-Search AI Email & Cover Letter Keywords -->
+    <title>Free AI Email &amp; Cover Letter Writer 2026 (Job Application, Proposal &amp; Follow-Up Generator) | SmartWebTools</title>
+    <meta name="description" content="Free AI Email & Cover Letter Writer. Generate professional job cover letters, recruiter emails, freelance client proposals, interview follow-ups, and resignation letters in seconds with zero sign-up.">
+    <meta name="keywords" content="AI email writer free, cover letter generator free, job application email generator, freelance proposal generator, interview follow up email template, resignation letter generator, professional email writer online, cold email generator for clients, AI cover letter builder 2026">
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0f172a; color: #f8fafc; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+
+        .navbar { width: 100%; background: #1e293b; border-bottom: 1px solid #334155; padding: 18px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .navbar .logo { font-size: 24px; font-weight: 800; color: #38bdf8; text-decoration: none; }
+        .navbar .nav-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+        .navbar .nav-links a, .navbar .dropbtn { color: #f8fafc; text-decoration: none; font-size: 16px; font-weight: 600; background: none; border: none; cursor: pointer; }
+        .navbar .nav-links a:hover, .navbar .dropbtn:hover { color: #38bdf8; }
+
+        .main-wrap { width: 100%; max-width: 1140px; padding: 26px 16px; flex: 1; }
+        .header { text-align: center; margin-bottom: 22px; }
+        .badge-pill { display: inline-flex; align-items: center; gap: 8px; background: #172554; border: 1px solid #38bdf8; color: #38bdf8; padding: 5px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+        .header h1 { color: #f8fafc; margin: 0 0 8px 0; font-size: 30px; }
+        .header h1 span { color: #38bdf8; }
+        .header p { color: #94a3b8; font-size: 15px; max-width: 780px; margin: 0 auto; }
+
+        .writer-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; margin-bottom: 26px; }
+        @media (max-width: 880px) { .writer-grid { grid-template-columns: 1fr; } }
+
+        .card-box { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
+
+        .field-group { margin-bottom: 15px; }
+        .field-group label { display: block; font-size: 13.5px; color: #cbd5e1; font-weight: 600; margin-bottom: 6px; }
+        input[type="text"], select, textarea {
+            width: 100%; padding: 11px 14px; border-radius: 10px;
+            border: 1px solid #475569; background: #0f172a; color: #fff;
+            font-size: 14.5px; font-weight: 500;
+        }
+        input[type="text"]:focus, select:focus, textarea:focus { outline: none; border-color: #38bdf8; }
+
+        /* Tone Buttons */
+        .tone-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .tone-btn {
+            background: #0f172a; color: #cbd5e1; border: 1px solid #475569;
+            padding: 9px 8px; border-radius: 8px; font-size: 13px; font-weight: 700;
+            cursor: pointer; text-align: center; transition: 0.2s;
+        }
+        .tone-btn:hover { border-color: #38bdf8; color: #38bdf8; }
+        .tone-btn.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+
+        .btn-generate {
+            width: 100%; background: linear-gradient(135deg, #38bdf8, #0284c7);
+            color: #0f172a; border: none; padding: 13px; border-radius: 10px;
+            font-size: 15.5px; font-weight: 800; cursor: pointer; margin-top: 6px; transition: 0.2s;
+        }
+        .btn-generate:hover { filter: brightness(1.08); }
+
+        /* Output Box */
+        .output-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+        .output-head span { font-size: 14px; font-weight: 700; color: #38bdf8; }
+        .stats-badge { font-size: 12.5px; color: #94a3b8; background: #0f172a; padding: 4px 10px; border-radius: 99px; border: 1px solid #334155; }
+
+        #emailOutput {
+            min-height: 340px; line-height: 1.65; font-size: 14.5px;
+            resize: vertical; padding: 16px; border-radius: 12px;
+        }
+
+        .action-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+        .btn-copy { background: #22c55e; color: #0f172a; border: none; padding: 12px 16px; border-radius: 8px; font-weight: 800; cursor: pointer; flex: 1; font-size: 14px; }
+        .btn-dl { background: #38bdf8; color: #0f172a; border: none; padding: 12px 16px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 14px; }
+        .btn-clear { background: #334155; color: #fff; border: none; padding: 12px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
+
+        .seo-article { background: #1e293b; padding: 26px; border-radius: 16px; line-height: 1.75; color: #cbd5e1; border: 1px solid #334155; margin-bottom: 22px; }
+        .seo-article h2 { color: #38bdf8; margin-top: 0; margin-bottom: 10px; font-size: 21px; }
+        .seo-article p { margin: 0 0 12px 0; font-size: 14.5px; }
+        .seo-article p:last-child { margin-bottom: 0; }
+
+        .footer { width: 100%; background: #1e293b; border-top: 1px solid #334155; padding: 22px; text-align: center; color: #94a3b8; font-size: 14px; margin-top: 30px; }
+        .footer-links { margin-bottom: 8px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .footer-links a { color: #38bdf8; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo">⚡ SmartWebTools</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <div class="dropdown">
+                <button class="dropbtn">All Tools ▼</button>
+                <div class="dropdown-content">
+                    <a href="/ai-email-writer">✍️ AI Email &amp; Cover Letter Writer</a>
+                    <a href="/us-mortgage-calculator">🏡 US Mortgage &amp; Affordability</a>
+                    <a href="/us-paycheck-calculator">💵 US Paycheck Calculator</a>
+                    <a href="/us-auto-loan-calculator">🚗 US Auto Loan Calculator</a>
+                    <a href="/us-tip-calculator">💲 US Tip &amp; Split Bill Calculator</a>
+                    <a href="/gst-calculator">🧾Global GST / VAT Calculator</a>
+                    <a href="/emi-calculator">🏦 Global EMI Calculator</a>
+                    <a href="/tax-calculator">💰 Global Income Tax Calculator</a>
+                </div>
+            </div>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+        </div>
+    </nav>
+     <div class="main-wrap">
+        <div class="header">
+            <div class="badge-pill">✨ Instant Career, Freelance &amp; Business Writing Assistant</div>
+            <h1>AI Email &amp; <span>Cover Letter</span> Writer</h1>
+            <p>Generate tailored job cover letters, recruiter outreach emails, freelance client proposals, and interview follow-ups in seconds—100% free and private.</p>
+        </div>
+
+        <div class="writer-grid">
+            <div class="card-box">
+                <div class="field-group">
+                    <label>1. Choose Document / Email Type</label>
+                    <select id="docType" onchange="generateDraft()">
+                        <option value="cover_letter">📄 Job Cover Letter (Full Letter)</option>
+                        <option value="job_email">💼 Job Application Email (To Recruiter/HR)</option>
+                        <option value="proposal">🚀 Freelance / Client Project Proposal</option>
+                        <option value="followup">🤝 Interview Follow-Up &amp; Thank You Email</option>
+                        <option value="leave">📅 Professional Leave / Time-Off Request</option>
+                        <option value="resignation">✉️ Polite Resignation Letter</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label>2. Select Writing Tone</label>
+                    <div class="tone-pills">
+                        <button type="button" class="tone-btn active" onclick="setTone('professional', this)">👔 Professional</button>
+                        <button type="button" class="tone-btn" onclick="setTone('confident', this)">🔥 Confident</button>
+                        <button type="button" class="tone-btn" onclick="setTone('friendly', this)">😊 Warm &amp; Friendly</button>
+                    </div>
+                </div>
+
+                <div class="row-2">
+                    <div class="field-group">
+                        <label>Your Full Name</label>
+                        <input type="text" id="senderName" value="Alex Morgan" placeholder="e.g. Alex Morgan" oninput="generateDraft()">
+                    </div>
+                    <div class="field-group">
+                        <label>Recipient / Hiring Manager</label>
+                        <input type="text" id="recipientName" value="Hiring Manager" placeholder="e.g. Sarah Jenkins" oninput="generateDraft()">
+                    </div>
+                </div>
+
+                <div class="row-2">
+                    <div class="field-group">
+                        <label>Job Title / Project Name</label>
+                        <input type="text" id="roleTitle" value="Software Developer" placeholder="e.g. Marketing Specialist" oninput="generateDraft()">
+                    </div>
+                    <div class="field-group">
+                        <label>Company / Client Name</label>
+                        <input type="text" id="companyName" value="Apex Digital Solutions" placeholder="e.g. Google / Acme Corp" oninput="generateDraft()">
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label>Key Skills, Experience, or Main Points (Optional)</label>
+                    <textarea id="keySkills" rows="3" placeholder="e.g. 3+ years in Python & web apps, strong problem solver, delivered 15+ client projects on time" oninput="generateDraft()">3+ years of hands-on experience, strong problem-solving skills, and a proven track record of delivering high-quality projects on time</textarea>
+                </div>
+
+                <button type="button" class="btn-generate" onclick="generateDraft()">✨ Generate / Refresh Draft</button>
+            </div>
+
+            <div class="card-box">
+                <div class="output-head">
+                    <span>📝 Generated Email / Cover Letter (Editable)</span>
+                    <div class="stats-badge" id="wordStats">0 words • 0 chars</div>
+                </div>
+
+                <textarea id="emailOutput" oninput="updateStats()"></textarea>
+
+                <div class="action-row">
+                    <button type="button" class="btn-copy" id="btnCopy" onclick="copyEmail()">📋 Copy to Clipboard</button>
+                    <button type="button" class="btn-dl" onclick="downloadTxt()">⬇️ Download .TXT</button>
+                    <button type="button" class="btn-clear" onclick="clearFields()">Clear</button>
+                </div>
+            </div>
+        </div>
+
+        <article class="seo-article">
+            <h2>Tips for Writing High-Response Job Cover Letters &amp; Professional Emails</h2>
+            <p>Hiring managers and busy clients spend an average of <strong>15 to 30 seconds</strong> scanning an initial cover letter or proposal. Always open with the exact role or project you are applying for, highlight <strong>two or three measurable achievements or core skills</strong> in the middle paragraph, and end with a clear, polite call to action.</p>
+            <p>With SmartWebTools' <strong>Free AI Email &amp; Cover Letter Writer</strong>, your details stay completely private inside your browser—customize any generated draft directly in the editor before copying or downloading it.</p>
+        </article>
+    </div>
+
+    <footer style="width: 100%; background: #1e293b; border-top: 1px solid #334155; padding: 26px 20px; text-align: center; color: #94a3b8; font-size: 14px; margin-top: 36px;">
+        <div style="max-width: 1100px; margin: 0 auto 12px auto; display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; line-height: 1.8;">
+            <a href="/" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Home</a>
+           
+            <a href="/youtube-tiktok-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">YouTube &amp; TikTok Money Calculator</a>
+            <a href="/us-mortgage-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">US Mortgage Calculator</a>
+            <a href="/us-paycheck-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">US Paycheck Calculator</a>
+            <a href="/us-auto-loan-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">US Auto Loan Calculator</a>
+            <a href="/us-tip-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">US Tip Calculator</a>
+            <a href="/ai-email-writer" style="color: #38bdf8; text-decoration: none; font-weight: 600;">AI Email Writer</a>
+            <a href="/password-generator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Password Generator</a>
+            <a href="/word-counter" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Word Counter</a>
+            <a href="/image-compressor" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Image Compressor</a>
+            <a href="/pdf-converter" style="color: #38bdf8; text-decoration: none; font-weight: 600;">PDF Converter</a>
+            <a href="/background-remover" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Background Remover</a>
+            <a href="/passport-photo-maker" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Passport Photo Maker</a>
+            <a href="/gst-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">GST Calculator</a>
+            <a href="/emi-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">EMI Calculator</a>
+            <a href="/tax-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Tax Calculator</a>
+        </div>
+        <div>© 2026 SmartWebTools. All Rights Reserved.</div>
+    </footer>
+
+    <script>
+        let currentTone = "professional";
+
+        function setTone(tone, btn) {
+            currentTone = tone;
+            document.querySelectorAll(".tone-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            generateDraft();
+        }
+
+        function generateDraft() {
+            const type = document.getElementById("docType").value;
+            const me = document.getElementById("senderName").value.trim() || "[Your Name]";
+            const to = document.getElementById("recipientName").value.trim() || "Hiring Manager";
+            const role = document.getElementById("roleTitle").value.trim() || "[Role / Project]";
+            const comp = document.getElementById("companyName").value.trim() || "[Company Name]";
+            const skills = document.getElementById("keySkills").value.trim() || "strong relevant skills and dedication to excellence";
+
+            const openers = {
+                professional: `I am writing to express my sincere interest in the ${role} position at ${comp}.`,
+                confident: `I am excited to apply for the ${role} role at ${comp}, where my background and results-driven mindset can make an immediate impact.`,
+                friendly: `I hope you're having a wonderful week! I was thrilled to see the opening for ${role} at ${comp} and would love to be considered.`
+            };
+
+            const closers = {
+                professional: `Thank you for your time and consideration. I look forward to the opportunity to discuss how my background aligns with your team's goals.\n\nSincerely,\n${me}`,
+                confident: `I would welcome the chance to discuss how I can help ${comp} achieve its upcoming milestones. Thank you for reviewing my application.\n\nBest regards,\n${me}`,
+                friendly: `Thank you so much for taking the time to read my note! I'd love to chat whenever it's convenient for you.\n\nWarm regards,\n${me}`
+            };
+
+            let text = "";
+
+            if (type === "cover_letter") {
+                text = `Subject: Application for ${role} – ${me}\n\nDear ${to},\n\n${openers[currentTone]}\n\nWith ${skills}, I am confident in my ability to contribute meaningfully to ${comp} from day one. Throughout my work, I have focused on combining reliability, clear communication, and practical problem-solving to deliver consistent results.\n\nWhat draws me most to ${comp} is your commitment to quality and innovation. I am eager to bring my skills to your team and help drive future projects forward.\n\n${closers[currentTone]}`;
+            } else if (type === "job_email") {
+                text = `Subject: ${role} Application – ${me}\n\nHi ${to},\n\n${openers[currentTone]} Please find my resume attached for your review.\n\nBriefly, I bring ${skills}, and I would be thrilled to contribute to ${comp}'s upcoming initiatives.\n\n${closers[currentTone]}`;
+            } else if (type === "proposal") {
+                text = `Subject: Project Proposal: ${role} for ${comp}\n\nHi ${to},\n\nI reviewed your requirements for ${role} at ${comp} and would love to help bring this project to life.\n\nWhy work with me:\n• Proven background with ${skills}\n• Clear milestone updates and on-time delivery\n• Clean, scalable, and user-focused execution\n\nI would be glad to share a quick roadmap or hop on a brief call to discuss your timeline and goals.\n\nBest regards,\n${me}`;
+            } else if (type === "followup") {
+                text = `Subject: Thank you – ${role} Interview at ${comp}\n\nDear ${to},\n\nThank you for taking the time to speak with me today regarding the ${role} position at ${comp}. I truly enjoyed learning more about your team and the exciting work ahead.\n\nOur conversation reinforced my enthusiasm for the role, especially where ${skills} can add immediate value.\n\nPlease let me know if you need any additional information from my side. I look forward to staying in touch!\n\nBest regards,\n${me}`;
+            } else if (type === "leave") {
+                text = `Subject: Leave Request – ${me} (${role})\n\nDear ${to},\n\nI am writing to formally request time off from work. Prior to my absence, I will ensure all current tasks and handovers for my ${role} responsibilities are completely up to date so there is no disruption to the team.\n\nThank you for your understanding and approval.\n\nBest regards,\n${me}`;
+            } else if (type === "resignation") {
+                text = `Subject: Resignation Notice – ${me}\n\nDear ${to},\n\nPlease accept this letter as formal notification that I am resigning from my position as ${role} at ${comp}, with my final working day being two weeks from today.\n\nI am deeply grateful for the opportunities, support, and experience I have gained during my time at ${comp}. I will do everything I can over the next two weeks to ensure a smooth transition of my responsibilities.\n\nSincerely,\n${me}`;
+            }
+
+            document.getElementById("emailOutput").value = text;
+            updateStats();
+        }
+
+        function updateStats() {
+            const val = document.getElementById("emailOutput").value.trim();
+            const words = val ? val.split(/\s+/).length : 0;
+            const chars = val.length;
+            document.getElementById("wordStats").innerText = `${words} words • ${chars} chars`;
+        }
+
+        function copyEmail() {
+            const box = document.getElementById("emailOutput");
+            navigator.clipboard.writeText(box.value);
+            const btn = document.getElementById("btnCopy");
+            const old = btn.innerText;
+            btn.innerText = "✅ Copied!";
+            setTimeout(() => btn.innerText = old, 1800);
+        }
+
+        function downloadTxt() {
+            const text = document.getElementById("emailOutput").value;
+            const blob = new Blob([text], { type: "text/plain" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "SmartWebTools-Draft.txt";
+            a.click();
+        }
+
+        function clearFields() {
+            document.getElementById("keySkills").value = "";
+            generateDraft();
+        }
+
+        document.getElementById("footerYear").innerText = new Date().getFullYear();
+        generateDraft();
+    </script>
+</body>
+</html>

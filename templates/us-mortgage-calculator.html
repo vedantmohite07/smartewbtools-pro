@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Tag (GTM-MXWQMVPG) -->
+    <script async src="https://googletagmanager.com"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'GTM-MXWQMVPG');
+    </script>
+
+    <!-- 50+ High-Search US Mortgage & Home Affordability Keywords -->
+    <title>US Mortgage &amp; Home Affordability Calculator 2026–2027 (PITI, PMI, Property Tax &amp; HOA) | SmartWebTools</title>
+    <meta name="description" content="Free US Mortgage & Home Affordability Calculator. Calculate monthly PITI house payments including down payment, property tax, home insurance, PMI, HOA fees, extra payment savings, and how much house you can afford.">
+    <meta name="keywords" content="US mortgage calculator, home affordability calculator, how much house can I afford calculator, monthly mortgage payment calculator with taxes and insurance, PITI calculator USA, 30 year fixed mortgage calculator, 15 year mortgage calculator, PMI calculator, HOA mortgage estimator, extra mortgage payment calculator, FHA conventional home loan calculator">
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0f172a; color: #f8fafc; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+
+        .navbar { width: 100%; background: #1e293b; border-bottom: 1px solid #334155; padding: 18px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .navbar .logo { font-size: 24px; font-weight: 800; color: #38bdf8; text-decoration: none; }
+        .navbar .nav-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+        .navbar .nav-links a, .navbar .dropbtn { color: #f8fafc; text-decoration: none; font-size: 16px; font-weight: 600; background: none; border: none; cursor: pointer; }
+        .navbar .nav-links a:hover, .navbar .dropbtn:hover { color: #38bdf8; }
+
+        .main-wrap { width: 100%; max-width: 1140px; padding: 26px 16px; flex: 1; }
+        .header { text-align: center; margin-bottom: 22px; }
+        .us-badge { display: inline-flex; align-items: center; gap: 8px; background: #172554; border: 1px solid #38bdf8; color: #38bdf8; padding: 5px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+        .header h1 { color: #f8fafc; margin: 0 0 8px 0; font-size: 30px; }
+        .header h1 span { color: #38bdf8; }
+        .header p { color: #94a3b8; font-size: 15px; max-width: 790px; margin: 0 auto; }
+
+        /* 2-in-1 Mode Switcher */
+        .mode-bar { display: flex; justify-content: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+        .mode-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 11px 22px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .mode-btn:hover { border-color: #38bdf8; color: #38bdf8; }
+        .mode-btn.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+
+        .calc-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; margin-bottom: 26px; }
+        @media (max-width: 880px) { .calc-grid { grid-template-columns: 1fr; } }
+
+        .card-box { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
+
+        .field-group { margin-bottom: 16px; }
+        .field-group label { display: block; font-size: 13.5px; color: #cbd5e1; font-weight: 600; margin-bottom: 6px; }
+        .dollar-wrap { position: relative; display: flex; align-items: center; }
+        .dollar-wrap span { position: absolute; left: 13px; font-size: 17px; font-weight: 800; color: #38bdf8; }
+        input[type="number"], select {
+            width: 100%; padding: 11px 14px; border-radius: 10px;
+            border: 1px solid #475569; background: #0f172a; color: #fff;
+            font-size: 15.5px; font-weight: 700;
+        }
+        .dollar-wrap input { padding-left: 30px; font-size: 17px; }
+
+        .term-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+        .term-btn {
+            background: #0f172a; color: #cbd5e1; border: 1px solid #475569;
+            padding: 9px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 700;
+            cursor: pointer; flex: 1; text-align: center;
+        }
+        .term-btn.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+
+        /* Results Panel */
+        .result-panel { background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 20px; }
+        .hero-box { background: linear-gradient(135deg, #172554, #0f172a); border: 1px solid #38bdf8; border-radius: 12px; padding: 16px; text-align: center; margin-bottom: 14px; }
+        .hero-box small { display: block; color: #94a3b8; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+        .hero-box strong { font-size: 32px; color: #4ade80; display: block; }
+        .hero-box span { font-size: 13px; color: #38bdf8; font-weight: 600; }
+
+        .res-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #1e293b; font-size: 14.5px; }
+        .res-val { font-weight: 800; font-size: 15.5px; }
+
+        .smart-tip { background: #064e3b; border: 1px solid #10b981; border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-size: 13px; color: #d1fae5; line-height: 1.5; }
+        .smart-tip strong { color: #6ee7b7; }
+
+        /* PITI Multi-Color Bar */
+        .piti-bar { height: 13px; width: 100%; background: #334155; border-radius: 99px; overflow: hidden; display: flex; margin: 16px 0 8px; }
+        .seg-pi { background: #38bdf8; height: 100%; }
+        .seg-tax { background: #f59e0b; height: 100%; }
+        .seg-ins { background: #22c55e; height: 100%; }
+        .seg-hoa { background: #a855f7; height: 100%; }
+        .legend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; color: #94a3b8; }
+        .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+
+        .action-row { display: flex; gap: 10px; margin-top: 16px; }
+        .btn-copy { background: #38bdf8; color: #0f172a; border: none; padding: 12px; border-radius: 8px; font-weight: 800; cursor: pointer; flex: 1; font-size: 14px; }
+        .btn-reset { background: #334155; color: #fff; border: none; padding: 12px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
+
+        /* Amortization Schedule */
+        .schedule-box { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 24px; margin-bottom: 24px; overflow-x: auto; }
+        .schedule-box h2 { color: #38bdf8; margin: 0 0 14px 0; font-size: 20px; }
+        table { width: 100%; border-collapse: collapse; min-width: 540px; font-size: 14px; }
+        th { background: #0f172a; color: #38bdf8; text-align: left; padding: 11px 12px; border-bottom: 2px solid #334155; }
+        td { padding: 10px 12px; border-bottom: 1px solid #334155; color: #e2e8f0; }
+
+        .seo-article { background: #1e293b; padding: 26px; border-radius: 16px; line-height: 1.75; color: #cbd5e1; border: 1px solid #334155; margin-bottom: 22px; }
+        .seo-article h2 { color: #38bdf8; margin-top: 0; margin-bottom: 10px; font-size: 21px; }
+        .seo-article p { margin: 0 0 12px 0; font-size: 14.5px; }
+        .seo-article p:last-child { margin-bottom: 0; }
+
+        .footer { width: 100%; background: #1e293b; border-top: 1px solid #334155; padding: 22px; text-align: center; color: #94a3b8; font-size: 14px; margin-top: 30px; }
+        .footer-links { margin-bottom: 8px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .footer-links a { color: #38bdf8; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo">⚡ SmartWebTools</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <div class="dropdown">
+                <button class="dropbtn">All Tools ▼</button>
+                <div class="dropdown-content">
+                   
+                    <a href="/us-paycheck-calculator">💵 US Paycheck Calculator</a>
+                    <a href="/us-auto-loan-calculator">🚗 US Auto Loan Calculator</a>
+                    <a href="/us-tip-calculator">💲US Tip &amp; Split Bill Calculator</a>
+                    <a href="/gst-calculator">🧾Global GST / VAT Calculator</a>
+                    <a href="/emi-calculator">🏦 Global EMI Calculator</a>
+                    <a href="/tax-calculator">💰 Global Income Tax Calculator</a>
+                      <a href="/ai-email-writer">🤖 AI Email Writer</a>
+                </div>
+            </div>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+        </div>
+    </nav>
+    <div class="main-wrap">
+        <div class="header">
+            <div class="us-badge">🏡 U.S. Home Buying &amp; PITI Payment Estimator</div>
+            <h1>US Mortgage &amp; <span>Home Affordability</span> Calculator</h1>
+            <p>Calculate true monthly PITI house payments (Principal, Interest, Property Tax, Insurance, PMI &amp; HOA) or find out how much house you can afford based on your income.</p>
+        </div>
+
+        <div class="mode-bar">
+            <button type="button" class="mode-btn active" id="tabPiti" onclick="switchMode('piti')">🏠 Monthly Mortgage Payment (PITI)</button>
+            <button type="button" class="mode-btn" id="tabAfford" onclick="switchMode('afford')">💰 How Much House Can I Afford?</button>
+        </div>
+
+        <!-- MODE 1: MONTHLY MORTGAGE (PITI) -->
+        <div class="calc-grid" id="pitiSection">
+            <div class="card-box">
+                <div class="row-2">
+                    <div class="field-group">
+                        <label>Home Purchase Price ($)</label>
+                        <div class="dollar-wrap">
+                            <span>$</span>
+                            <input type="number" id="homePrice" value="425000" min="10000" step="2500" oninput="syncDownFromPrice()">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label>Interest Rate (APR %)</label>
+                        <input type="number" id="mortRate" value="6.5" min="0" max="25" step="0.05" oninput="calcMortgage()">
+                    </div>
+                </div>
+
+                <div class="row-2">
+                    <div class="field-group">
+                        <label>Down Payment ($)</label>
+                        <div class="dollar-wrap">
+                            <span>$</span>
+                            <input type="number" id="downDollar" value="85000" min="0" step="1000" oninput="syncDownPct()">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label>Down Payment (%)</label>
+                        <input type="number" id="downPct" value="20" min="0" max="95" step="0.5" oninput="syncDownDollar()">
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    
+                    <label>Loan Term (Select Years or Enter Custom Years 1–40)</label>
+                    <div class="term-pills" style="margin-bottom: 10px;">
+                        <button type="button" class="term-btn" onclick="setMortTerm(15, this)">15 Years</button>
+                        <button type="button" class="term-btn" onclick="setMortTerm(20, this)">20 Years</button>
+                        <button type="button" class="term-btn active" onclick="setMortTerm(30, this)">30 Years Fixed</button>
+                    </div>
+                    <input type="number" id="customMortYears" value="30" min="1" max="40" step="1" placeholder="Enter custom years (e.g. 10, 25, 35)" oninput="onCustomMortYears()">
+                </div>
+                
+
+                <div class="row-2">
+                    <div class="field-group">
+                        <label>Annual Property Tax ($/yr)</label>
+                        <div class="dollar-wrap">
+                            <span>$</span>
+                            <input type="number" id="propTax" value="4800" min="0" step="100" oninput="calcMortgage()">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label>Homeowners Insurance ($/yr)</label>
+                        <div class="dollar-wrap">
+                            <span>$</span>
+                            <input type="number" id="homeIns" value="1600" min="0" step="100" oninput="calcMortgage()">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row-2">
+                    <div class="field-group" style="margin-bottom:0;">
+                        <label>Monthly HOA Fees ($/mo)</label>
+                        <div class="dollar-wrap">
+                            <span>$</span>
+                            <input type="number" id="hoaFee" value="150" min="0" step="25" oninput="calcMortgage()">
+                        </div>
+                    </div>
+                    <div class="field-group" style="margin-bottom:0;">
+                        <label>Extra Monthly Principal ($/mo)</label>
+                        <div class="dollar-wrap">
+                            <span>$</span>
+                            <input type="number" id="extraPay" value="0" min="0" step="50" oninput="calcMortgage()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-box">
+                <div class="result-panel">
+                    <div class="hero-box">
+                        <small>Total Estimated Monthly Payment (PITI + HOA)</small>
+                        <strong id="resTotalMonthly">$2,832.16</strong>
+                        <span id="resLoanSub">Loan Amount: $340,000 • 30 Years @ 6.5%</span>
+                    </div>
+
+                    <div class="res-row">
+                        <span>Principal &amp; Interest (P&amp;I)</span>
+                        <span class="res-val" style="color:#38bdf8;" id="resPI">$2,149.03</span>
+                    </div>
+                    <div class="res-row">
+                        <span>Monthly Property Tax</span>
+                        <span class="res-val" style="color:#f59e0b;" id="resTax">$400.00</span>
+                    </div>
+                    <div class="res-row">
+                        <span>Home Insurance &amp; PMI</span>
+                        <span class="res-val" style="color:#22c55e;" id="resInsPmi">$133.33</span>
+                    </div>
+                    <div class="res-row" style="border-bottom:none;">
+                        <span>Monthly HOA Dues</span>
+                        <span class="res-val" style="color:#c084fc;" id="resHoa">$150.00</span>
+                    </div>
+
+                    <div class="smart-tip" id="mortSmartTip"></div>
+
+                    <div class="piti-bar">
+                        <div class="seg-pi" id="segPI" style="width:75%;"></div>
+                        <div class="seg-tax" id="segTax" style="width:14%;"></div>
+                        <div class="seg-ins" id="segIns" style="width:6%;"></div>
+                        <div class="seg-hoa" id="segHoa" style="width:5%;"></div>
+                    </div>
+                    <div class="legend-grid">
+                        <div><span class="dot" style="background:#38bdf8;"></span>Principal &amp; Interest</div>
+                        <div><span class="dot" style="background:#f59e0b;"></span>Property Tax</div>
+                        <div><span class="dot" style="background:#22c55e;"></span>Insurance &amp; PMI</div>
+                        <div><span class="dot" style="background:#a855f7;"></span>HOA Fees</div>
+                    </div>
+
+                    <div class="action-row">
+                        <button type="button" class="btn-copy" id="btnCopy" onclick="copyMortgage()">📋 Copy Mortgage Summary</button>
+                        <button type="button" class="btn-reset" onclick="resetMortgage()">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODE 2: HOME AFFORDABILITY CALCULATOR -->
+        <div class="calc-grid" id="affordSection" style="display:none;">
+            <div class="card-box">
+                <div class="row-2">
+                    <div class="field-group">
+                        <label>Annual Household Gross Income ($/yr)</label>
+                        <div class="dollar-wrap">
+                            <span>$</span>
+                            <input type="number" id="affIncome" value="110000" min="10000" step="2500" oninput="calcAfford()">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label>Existing Monthly Debts (Car, Student, Cards)</label>
+                        <div class="dollar-wrap">
+                            <span>$</span>
+                            <input type="number" id="affDebts" value="450" min="0" step="50" oninput="calcAfford()">
+                        </div>
+                    </div>
+                </div>
+                <div class="row-2">
+                    <div class="field-group" style="margin-bottom:0;">
+                        <label>Available Down Payment Cash ($)</label>
+                        <div class="dollar-wrap">
+                            <span>$</span>
+                            <input type="number" id="affDown" value="60000" min="0" step="2500" oninput="calcAfford()">
+                        </div>
+                    </div>
+                    <div class="field-group" style="margin-bottom:0;">
+                        <label>Expected Mortgage Rate (APR %)</label>
+                        <input type="number" id="affRate" value="6.5" min="0" max="20" step="0.1" oninput="calcAfford()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-box">
+                <div class="result-panel">
+                    <div class="hero-box">
+                        <small>Recommended Maximum Home Budget (28/36 Rule)</small>
+                        <strong id="resAffordPrice">$438,500</strong>
+                        <span id="resAffordMonthly">Comfortable Monthly PITI Budget: $2,567 / mo</span>
+                    </div>
+                    <div class="res-row">
+                        <span>Estimated Mortgage Loan</span>
+                        <span class="res-val" id="resAffordLoan">$378,500</span>
+                    </div>
+                    <div class="res-row" style="border-bottom:none;">
+                        <span>Debt-to-Income (DTI) Guideline</span>
+                        <span class="res-val" style="color:#4ade80;">28% Front-End / 36% Back-End</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="schedule-box" id="schedWrap">
+            <h2>📅 Year-by-Year Mortgage Amortization Schedule</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Year</th>
+                        <th>Principal Paid</th>
+                        <th>Interest Paid</th>
+                        <th>Ending Loan Balance</th>
+                    </tr>
+                </thead>
+                <tbody id="mortSchedBody"></tbody>
+            </table>
+        </div>
+
+        <article class="seo-article">
+            <h2>Understanding U.S. Mortgage Payments (PITI) &amp; the 28/36 Rule</h2>
+            <p>A true U.S. monthly house payment includes more than just loan principal and interest. Lenders evaluate <strong>PITI</strong>—<strong>Principal, Interest, Property Taxes, and Homeowners Insurance</strong>—plus <strong>HOA fees</strong> and <strong>Private Mortgage Insurance (PMI)</strong> if your down payment is below 20%.</p>
+            <p>To avoid becoming house-poor, U.S. financial planners recommend the <strong>28/36 Rule</strong>: keep your total monthly housing payment under <strong>28% of your gross monthly income</strong>, and total monthly debt payments (housing + auto + student loans) under <strong>36%</strong>.</p>
+        </article>
+    </div>
+
+    <footer style="width: 100%; background: #1e293b; border-top: 1px solid #334155; padding: 26px 20px; text-align: center; color: #94a3b8; font-size: 14px; margin-top: 36px;">
+        <div style="max-width: 1100px; margin: 0 auto 12px auto; display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; line-height: 1.8;">
+            <a href="/" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Home</a>
+           
+            <a href="/youtube-tiktok-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">YouTube &amp; TikTok Money Calculator</a>
+            <a href="/us-mortgage-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">US Mortgage Calculator</a>
+            <a href="/us-paycheck-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">US Paycheck Calculator</a>
+            <a href="/us-auto-loan-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">US Auto Loan Calculator</a>
+            <a href="/us-tip-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">US Tip Calculator</a>
+            <a href="/ai-email-writer" style="color: #38bdf8; text-decoration: none; font-weight: 600;">AI Email Writer</a>
+            <a href="/password-generator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Password Generator</a>
+            <a href="/word-counter" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Word Counter</a>
+            <a href="/image-compressor" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Image Compressor</a>
+            <a href="/pdf-converter" style="color: #38bdf8; text-decoration: none; font-weight: 600;">PDF Converter</a>
+            <a href="/background-remover" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Background Remover</a>
+            <a href="/passport-photo-maker" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Passport Photo Maker</a>
+            <a href="/gst-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">GST Calculator</a>
+            <a href="/emi-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">EMI Calculator</a>
+            <a href="/tax-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Tax Calculator</a>
+        </div>
+        <div>© 2026 SmartWebTools. All Rights Reserved.</div>
+    </footer>
+    <script>
+        let mortYears = 30;
+
+        function fmtUSD(v) {
+            return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function switchMode(m) {
+            document.getElementById("tabPiti").classList.toggle("active", m === "piti");
+            document.getElementById("tabAfford").classList.toggle("active", m === "afford");
+            document.getElementById("pitiSection").style.display = (m === "piti") ? "grid" : "none";
+            document.getElementById("schedWrap").style.display = (m === "piti") ? "block" : "none";
+            document.getElementById("affordSection").style.display = (m === "afford") ? "grid" : "none";
+            if (m === "afford") calcAfford();
+        }
+
+        function setMortTerm(yrs, btn) {
+            mortYears = yrs;
+            document.getElementById("customMortYears").value = yrs;
+            document.querySelectorAll(".term-btn").forEach(b => b.classList.remove("active"));
+            if (btn) btn.classList.add("active");
+            calcMortgage();
+        }
+
+        function onCustomMortYears() {
+            const val = parseInt(document.getElementById("customMortYears").value);
+            if (val && val >= 1 && val <= 50) {
+                mortYears = val;
+                document.querySelectorAll(".term-btn").forEach(b => {
+                    b.classList.toggle("active", parseInt(b.innerText) === val);
+                });
+                calcMortgage();
+            }
+        }
+
+        function syncDownFromPrice() {
+            const price = parseFloat(document.getElementById("homePrice").value) || 0;
+            const pct = parseFloat(document.getElementById("downPct").value) || 0;
+            document.getElementById("downDollar").value = Math.round(price * (pct / 100));
+            calcMortgage();
+        }
+
+        function syncDownPct() {
+            const price = parseFloat(document.getElementById("homePrice").value) || 0;
+            const d = parseFloat(document.getElementById("downDollar").value) || 0;
+            if (price > 0) document.getElementById("downPct").value = ((d / price) * 100).toFixed(1);
+            calcMortgage();
+        }
+
+        function syncDownDollar() {
+            const price = parseFloat(document.getElementById("homePrice").value) || 0;
+            const pct = parseFloat(document.getElementById("downPct").value) || 0;
+            document.getElementById("downDollar").value = Math.round(price * (pct / 100));
+            calcMortgage();
+        }
+
+        function calcMortgage() {
+            const price = parseFloat(document.getElementById("homePrice").value) || 0;
+            const down = parseFloat(document.getElementById("downDollar").value) || 0;
+            const pct = price > 0 ? (down / price) * 100 : 0;
+            const rate = parseFloat(document.getElementById("mortRate").value) || 0;
+            const taxYr = parseFloat(document.getElementById("propTax").value) || 0;
+            const insYr = parseFloat(document.getElementById("homeIns").value) || 0;
+            const hoa = parseFloat(document.getElementById("hoaFee").value) || 0;
+            const extra = parseFloat(document.getElementById("extraPay").value) || 0;
+
+            const principal = Math.max(0, price - down);
+            const n = mortYears * 12;
+            const r = rate / 12 / 100;
+
+            let pi = 0;
+            if (r === 0) pi = principal / n;
+            else pi = (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+
+            const mTax = taxYr / 12;
+            const mIns = insYr / 12;
+            // PMI applies if down payment < 20% (~0.65% annual rate)
+            const mPmi = (pct < 20 && principal > 0) ? (principal * 0.0065) / 12 : 0;
+            const totalMonthly = pi + mTax + mIns + mPmi + hoa;
+
+            document.getElementById("resTotalMonthly").innerText = fmtUSD(totalMonthly);
+            document.getElementById("resLoanSub").innerText = `Loan: $${Math.round(principal).toLocaleString("en-US")} • ${mortYears} Yrs @ ${rate}%`;
+            document.getElementById("resPI").innerText = fmtUSD(pi);
+            document.getElementById("resTax").innerText = fmtUSD(mTax);
+            document.getElementById("resInsPmi").innerText = fmtUSD(mIns + mPmi) + (mPmi > 0 ? " (incl. PMI)" : "");
+            document.getElementById("resHoa").innerText = fmtUSD(hoa);
+
+            // Bar Segments
+            if (totalMonthly > 0) {
+                document.getElementById("segPI").style.width = ((pi / totalMonthly) * 100) + "%";
+                document.getElementById("segTax").style.width = ((mTax / totalMonthly) * 100) + "%";
+                document.getElementById("segIns").style.width = (((mIns + mPmi) / totalMonthly) * 100) + "%";
+                document.getElementById("segHoa").style.width = ((hoa / totalMonthly) * 100) + "%";
+            }
+
+            // Amortization & Extra Payment Savings
+            const tbody = document.getElementById("mortSchedBody");
+            tbody.innerHTML = "";
+            let bal = principal, yrPrin = 0, yrInt = 0, yrNum = 1, actualMonths = 0, totalIntWithExtra = 0;
+            const stdTotalInt = Math.max(0, (pi * n) - principal);
+
+            for (let m = 1; m <= n; m++) {
+                if (bal <= 0) break;
+                actualMonths++;
+                const mInt = bal * r;
+                totalIntWithExtra += mInt;
+                const mPrin = Math.min(bal, (pi - mInt) + extra);
+                bal = Math.max(0, bal - mPrin);
+                yrPrin += mPrin;
+                yrInt += mInt;
+                if (m % 12 === 0 || bal <= 0) {
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `<td><strong>Year ${yrNum}</strong></td>
+                                    <td style="color:#38bdf8;">${fmtUSD(yrPrin)}</td>
+                                    <td style="color:#f59e0b;">${fmtUSD(yrInt)}</td>
+                                    <td><strong>${fmtUSD(bal)}</strong></td>`;
+                    tbody.appendChild(tr);
+                    yrPrin = 0; yrInt = 0; yrNum++;
+                }
+            }
+
+            const tipBox = document.getElementById("mortSmartTip");
+            if (extra > 0 && stdTotalInt > totalIntWithExtra) {
+                const savedInt = stdTotalInt - totalIntWithExtra;
+                const savedMos = n - actualMonths;
+                tipBox.innerHTML = `🎉 <strong>Extra Payment Impact:</strong> Paying <strong>$${extra}/mo</strong> extra saves you <strong>$${Math.round(savedInt).toLocaleString("en-US")}</strong> in interest and pays off your home <strong>${Math.floor(savedMos/12)} yrs ${savedMos%12} mos</strong> early!`;
+            } else if (mPmi > 0) {
+                tipBox.innerHTML = `💡 <strong>PMI Notice:</strong> Because your down payment is under 20% (${pct.toFixed(1)}%), ~${fmtUSD(mPmi)}/mo PMI is included until you reach 20% home equity.`;
+            } else {
+                tipBox.innerHTML = `✅ <strong>Zero PMI!</strong> With 20%+ down payment, you avoid Private Mortgage Insurance completely. Try adding $100 in <em>Extra Monthly Principal</em> to see interest savings.`;
+            }
+        }
+
+        function calcAfford() {
+            const inc = parseFloat(document.getElementById("affIncome").value) || 0;
+            const debts = parseFloat(document.getElementById("affDebts").value) || 0;
+            const down = parseFloat(document.getElementById("affDown").value) || 0;
+            const rate = parseFloat(document.getElementById("affRate").value) || 6.5;
+
+            const monthlyInc = inc / 12;
+            const maxHousing28 = monthlyInc * 0.28;
+            const maxHousing36 = (monthlyInc * 0.36) - debts;
+            const safePiti = Math.max(0, Math.min(maxHousing28, maxHousing36));
+
+            // ~78% of PITI goes to Principal & Interest, ~22% to Tax & Insurance
+            const availPI = safePiti * 0.78;
+            const r = rate / 12 / 100;
+            const n = 360;
+            let maxLoan = 0;
+            if (r === 0) maxLoan = availPI * n;
+            else maxLoan = availPI * ((Math.pow(1 + r, n) - 1) / (r * Math.pow(1 + r, n)));
+
+            const maxHome = maxLoan + down;
+            document.getElementById("resAffordPrice").innerText = "$" + Math.round(maxHome).toLocaleString("en-US");
+            document.getElementById("resAffordMonthly").innerText = `Comfortable Monthly PITI Budget: $${Math.round(safePiti).toLocaleString("en-US")} / mo`;
+            document.getElementById("resAffordLoan").innerText = "$" + Math.round(maxLoan).toLocaleString("en-US");
+        }
+
+        function copyMortgage() {
+            const text = `SmartWebTools US Mortgage Estimate:\nTotal Monthly PITI: ${document.getElementById("resTotalMonthly").innerText}\n${document.getElementById("resLoanSub").innerText}`;
+            navigator.clipboard.writeText(text);
+            const btn = document.getElementById("btnCopy");
+            const old = btn.innerText;
+            btn.innerText = "✅ Copied!";
+            setTimeout(() => btn.innerText = old, 1800);
+        }
+
+        function resetMortgage() {
+            document.getElementById("homePrice").value = 425000;
+            document.getElementById("downDollar").value = 85000;
+            document.getElementById("downPct").value = 20;
+            document.getElementById("mortRate").value = 6.5;
+            document.getElementById("propTax").value = 4800;
+            document.getElementById("homeIns").value = 1600;
+            document.getElementById("hoaFee").value = 150;
+            document.getElementById("extraPay").value = 0;
+            calcMortgage();
+        }
+
+        document.getElementById("footerYear").innerText = new Date().getFullYear();
+        calcMortgage();
+    </script>
+</body>
+</html>

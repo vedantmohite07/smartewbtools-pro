@@ -194,6 +194,18 @@ def us_auto_loan_calculator():
 def us_tip_calculator():
     return render_template('us-tip-calculator.html')
 
+@app.route('/us-mortgage-calculator')
+def us_mortgage_calculator():
+    return render_template('us-mortgage-calculator.html')
+
+@app.route('/ai-email-writer')
+def ai_email_writer():
+    return render_template('ai-email-writer.html')
+
+@app.route('/youtube-tiktok-calculator')
+def youtube_tiktok_calculator():
+    return render_template('youtube-tiktok-calculator.html')
+
 @app.route('/sitemap.xml')
 def sitemap():
     base = "https://onrender.com"
