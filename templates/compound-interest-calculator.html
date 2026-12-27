@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script async src="https://googletagmanager.com"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'GTM-MXWQMVPG');
+    </script>
+
+    <!-- 100+ High-Search US & India Compound Interest, 401k & SIP Calculator Keywords -->
+    <title>Compound Interest &amp; SIP Investment Calculator 2026 (USA 401k / Roth IRA &amp; India Mutual Fund SIP) | SmartWebTools</title>
+    <meta name="description" content="Free Compound Interest & SIP Investment Calculator for USA ($) and India (₹). Calculate future wealth, 401(k) & Roth IRA growth, Mutual Fund SIP returns with annual step-up, and year-by-year compounding schedule.">
+    <meta name="keywords" content="compound interest calculator, SIP calculator India, 401k retirement calculator USA, Roth IRA growth calculator, mutual fund SIP return calculator, step up SIP calculator, daily monthly compound interest calculator, S&P 500 investment calculator, lumpsum + SIP calculator, compound interest formula calculator, wealth growth estimator, investment return calculator 2026, power of compounding calculator, retirement savings calculator USA, crorepati calculator SIP India, monthly investment calculator, compound interest calculator in rupees, compound interest calculator in dollars, index fund growth calculator, financial freedom calculator, long term wealth calculator, high yield savings compound calculator">
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0f172a; color: #f8fafc; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+
+        .navbar { width: 100%; background: #1e293b; border-bottom: 1px solid #334155; padding: 18px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .navbar .logo { font-size: 24px; font-weight: 800; color: #38bdf8; text-decoration: none; }
+        .navbar .nav-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+        .navbar .nav-links a, .navbar .dropbtn { color: #f8fafc; text-decoration: none; font-size: 16px; font-weight: 600; background: none; border: none; cursor: pointer; }
+        .navbar .nav-links a:hover, .navbar .dropbtn:hover { color: #38bdf8; }
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content { display: none; position: absolute; right: 0; background-color: #1e293b; min-width: 250px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); border: 1px solid #334155; border-radius: 10px; z-index: 1000; padding: 8px 0; }
+        .dropdown-content a { color: #f8fafc; padding: 10px 16px; text-decoration: none; display: block; font-size: 14.5px; }
+        .dropdown-content a:hover { background-color: #334155; color: #38bdf8; }
+        .dropdown:hover .dropdown-content { display: block; }
+
+        .main-wrap { width: 100%; max-width: 1100px; padding: 28px 16px; flex: 1; }
+        .header { text-align: center; margin-bottom: 22px; }
+        .badge-pill { display: inline-flex; align-items: center; gap: 8px; background: #172554; border: 1px solid #38bdf8; color: #38bdf8; padding: 5px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+        .header h1 { margin: 0 0 8px 0; font-size: 30px; }
+        .header h1 span { color: #38bdf8; }
+        .header p { color: #94a3b8; font-size: 15.5px; max-width: 780px; margin: 0 auto; }
+
+        .curr-bar { display: flex; justify-content: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+        .curr-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 11px 22px; border-radius: 10px; font-size: 14.5px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .curr-btn:hover { border-color: #38bdf8; color: #38bdf8; }
+        .curr-btn.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+
+        .calc-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 22px; margin-bottom: 26px; }
+        @media (max-width: 860px) { .calc-grid { grid-template-columns: 1fr; } }
+
+        .card-box { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 26px; box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
+
+        .field-group { margin-bottom: 16px; }
+        .field-group label { display: block; font-size: 13.5px; color: #cbd5e1; font-weight: 600; margin-bottom: 6px; }
+        .sym-wrap { position: relative; display: flex; align-items: center; }
+        .sym-wrap span { position: absolute; left: 13px; font-size: 16.5px; font-weight: 800; color: #38bdf8; }
+        input[type="number"] {
+            width: 100%; padding: 11px 14px; border-radius: 10px;
+            border: 1px solid #475569; background: #0f172a; color: #fff;
+            font-size: 15.5px; font-weight: 700;
+        }
+        .sym-wrap input { padding-left: 30px; }
+
+        .result-panel { background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 20px; }
+        .hero-box { background: linear-gradient(135deg, #172554, #0f172a); border: 1px solid #38bdf8; border-radius: 12px; padding: 18px; text-align: center; margin-bottom: 16px; }
+        .hero-box small { display: block; color: #94a3b8; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+        .hero-box strong { font-size: 30px; color: #4ade80; display: block; }
+        .hero-box span { font-size: 13.5px; color: #38bdf8; font-weight: 700; }
+
+        .res-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid #1e293b; font-size: 14.5px; }
+        .res-val { font-weight: 800; font-size: 15.5px; }
+
+        .bar-wrap { height: 14px; width: 100%; background: #334155; border-radius: 99px; overflow: hidden; display: flex; margin: 14px 0 8px; }
+        .seg-inv { background: #38bdf8; height: 100%; }
+        .seg-gain { background: #22c55e; height: 100%; }
+        .bar-legend { display: flex; justify-content: space-between; font-size: 12.5px; color: #94a3b8; }
+
+        .smart-tip { background: #064e3b; border: 1px solid #10b981; border-radius: 10px; padding: 12px 14px; margin-top: 14px; font-size: 13.5px; color: #d1fae5; line-height: 1.55; }
+        .btn-copy { width: 100%; background: #38bdf8; color: #0f172a; border: none; padding: 12px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 14.5px; margin-top: 14px; }
+
+        .schedule-box { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 26px; margin-bottom: 26px; overflow-x: auto; }
+        .schedule-box h2 { color: #38bdf8; margin: 0 0 14px 0; font-size: 21px; }
+        table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 14.5px; }
+        th { background: #0f172a; color: #38bdf8; text-align: left; padding: 12px; border-bottom: 2px solid #334155; }
+        td { padding: 11px 12px; border-bottom: 1px solid #334155; color: #e2e8f0; }
+
+        .info-card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 32px 36px; color: #cbd5e1; line-height: 1.8; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        .info-card h2 { color: #38bdf8; margin-top: 0; margin-bottom: 14px; font-size: 24px; }
+        .info-card h3 { color: #38bdf8; margin: 22px 0 12px 0; font-size: 20px; }
+        .info-card p { margin: 0 0 16px 0; font-size: 16px; }
+        .info-card .faq-q { margin: 0 0 6px 0; color: #f8fafc; font-weight: 700; font-size: 16.5px; }
+
+        footer { width: 100%; background: #1e293b; border-top: 1px solid #334155; padding: 26px 20px; text-align: center; color: #94a3b8; font-size: 14px; margin-top: 36px; }
+        .footer-links { max-width: 1100px; margin: 0 auto 12px auto; display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; line-height: 1.8; }
+        .footer-links a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo">⚡ SmartWebTools</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <div class="dropdown">
+                <button class="dropbtn">All Tools ▼</button>
+                <div class="dropdown-content">
+                    <a href="/compound-interest-calculator">📈 Compound Interest &amp; SIP</a>
+                    <a href="/freelancer-rate-calculator">💼 Freelancer Rate &amp; Tax</a>
+                    <a href="/credit-card-calculator">💳 Credit Card Payoff</a>
+                    <a href="/youtube-tiktok-calculator">🎬 YouTube &amp; TikTok Money</a>
+                    <a href="/ai-email-writer">✍️ AI Email &amp; Cover Letter Writer</a>
+                    <a href="/us-mortgage-calculator">🏡 US Mortgage &amp; Affordability</a>
+                    <a href="/us-paycheck-calculator">💵 US Paycheck Calculator</a>
+                    <a href="/us-auto-loan-calculator">🚗 US Auto Loan Calculator</a>
+                    <a href="/us-tip-calculator">🧾 US Tip &amp; Split Bill Calculator</a>
+                    <a href="/gst-calculator">🧮 Global GST / VAT Calculator</a>
+                    <a href="/emi-calculator">🏦 Global EMI Calculator</a>
+                    <a href="/tax-calculator">💰 Global Income Tax Calculator</a>
+                </div>
+            </div>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+        </div>
+    </nav>
+     <div class="main-wrap">
+        <div class="header">
+            <div class="badge-pill">📈 USA 401(k) / Roth IRA &amp; India Mutual Fund SIP Estimator</div>
+            <h1>Compound Interest &amp; <span>SIP Investment</span> Calculator</h1>
+            <p>Calculate how your initial investment and monthly SIP contributions grow over time with compound interest and optional annual step-up increases.</p>
+        </div>
+
+        <div class="curr-bar">
+            <button type="button" class="curr-btn active" id="btnUSD" onclick="setMode('USD')">🇺🇸 US Dollars ($ • 401k / S&amp;P 500)</button>
+            <button type="button" class="curr-btn" id="btnINR" onclick="setMode('INR')">🇮🇳 Indian Rupees (₹ • Mutual Fund SIP)</button>
+        </div>
+
+        <div class="calc-grid">
+            <div class="card-box">
+                <div class="row-2">
+                    <div class="field-group">
+                        <label>Initial Lumpsum Investment</label>
+                        <div class="sym-wrap">
+                            <span class="currSym">$</span>
+                            <input type="number" id="initPrincipal" value="10000" min="0" step="500" oninput="calcCompound()">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label>Monthly SIP / Contribution</label>
+                        <div class="sym-wrap">
+                            <span class="currSym">$</span>
+                            <input type="number" id="monthlySip" value="500" min="0" step="50" oninput="calcCompound()">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row-2">
+                    <div class="field-group">
+                        <label>Expected Annual Return (%)</label>
+                        <input type="number" id="annualReturn" value="10" min="0" max="40" step="0.5" oninput="calcCompound()">
+                    </div>
+                    <div class="field-group">
+                        <label>Investment Duration (Years: 1–50)</label>
+                        <input type="number" id="investYears" value="20" min="1" max="50" step="1" oninput="calcCompound()">
+                    </div>
+                </div>
+
+                <div class="field-group" style="margin-bottom:0;">
+                    <label>Annual Step-Up Increase in Monthly SIP (% per year — Optional)</label>
+                    <input type="number" id="stepUpPct" value="5" min="0" max="50" step="1" oninput="calcCompound()">
+                </div>
+            </div>
+
+            <div class="card-box">
+                <div class="result-panel">
+                    <div class="hero-box">
+                        <small>Total Future Investment Value</small>
+                        <strong id="resFutureVal">$564,892.00</strong>
+                        <span id="resMultiplier">Your money grew 3.0× over 20 years</span>
+                    </div>
+
+                    <div class="res-row">
+                        <span>Total Amount Invested</span>
+                        <span class="res-val" style="color:#38bdf8;" id="resTotalInv">$208,395.00</span>
+                    </div>
+                    <div class="res-row" style="border-bottom:none;">
+                        <span>Total Compound Interest / Wealth Gained</span>
+                        <span class="res-val" style="color:#4ade80;" id="resWealthGain">$356,497.00</span>
+                    </div>
+
+                    <div class="bar-wrap">
+                        <div class="seg-inv" id="segInv" style="width:37%;"></div>
+                        <div class="seg-gain" id="segGain" style="width:63%;"></div>
+                    </div>
+                    <div class="bar-legend">
+                        <span>🔵 Principal Invested</span>
+                        <span>🟢 Compound Gains</span>
+                    </div>
+
+                    <div class="smart-tip" id="compTip"></div>
+                    <button type="button" class="btn-copy" id="btnCopy" onclick="copyCompound()">📋 Copy Investment Summary</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="schedule-box">
+            <h2>📅 Year-by-Year Compounding Growth Schedule</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Year</th>
+                        <th>Total Invested</th>
+                        <th>Interest Earned</th>
+                        <th>Ending Portfolio Value</th>
+                    </tr>
+                </thead>
+                <tbody id="compSchedBody"></tbody>
+            </table>
+        </div>
+
+        <div class="info-card">
+            <h2>How Compound Interest &amp; Step-Up SIPs Build Long-Term Wealth</h2>
+            <p>Compound interest means earning returns not just on your original deposit, but also on all the interest and gains accumulated in previous years. In the <strong>United States</strong>, long-term index funds like the S&amp;P 500 have historically averaged around <strong>8% to 10% annually</strong>, while in <strong>India</strong>, diversified equity Mutual Fund SIPs typically target <strong>11% to 14% per annum</strong> over 10+ year horizons.</p>
+
+            <h3>Frequently Asked Questions</h3>
+
+            <p class="faq-q">What is a Step-Up SIP or Annual Contribution Increase?</p>
+            <p>Increasing your monthly SIP or 401(k) contribution by just <strong>5% to 10% every year</strong> as your income grows can dramatically accelerate your final retirement corpus without straining your current monthly budget.</p>
+
+            <p class="faq-q">Is my investment data saved anywhere?</p>
+            <p style="margin-bottom:0;">No. Every calculation happens locally inside your web browser—your financial inputs are never stored on any server.</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/compound-interest-calculator">Compound Interest &amp; SIP</a>
+            <a href="/freelancer-rate-calculator">Freelancer Rate Calculator</a>
+            <a href="/credit-card-calculator">Credit Card Payoff Calculator</a>
+            <a href="/youtube-tiktok-calculator">YouTube &amp; TikTok Money Calculator</a>
+            <a href="/us-mortgage-calculator">US Mortgage Calculator</a>
+            <a href="/us-paycheck-calculator">US Paycheck Calculator</a>
+            <a href="/us-auto-loan-calculator">US Auto Loan Calculator</a>
+            <a href="/us-tip-calculator">US Tip Calculator</a>
+            <a href="/ai-email-writer">AI Email Writer</a>
+            <a href="/password-generator">Password Generator</a>
+            <a href="/word-counter">Word Counter</a>
+            <a href="/image-compressor">Image Compressor</a>
+            <a href="/pdf-converter">PDF Converter</a>
+            <a href="/background-remover">Background Remover</a>
+            <a href="/passport-photo-maker">Passport Photo Maker</a>
+            <a href="/gst-calculator">GST Calculator</a>
+            <a href="/emi-calculator">EMI Calculator</a>
+            <a href="/tax-calculator">Tax Calculator</a>
+        </div>
+        <div>© 2026 SmartWebTools. All Rights Reserved.</div>
+    </footer>
+
+    <script>
+        let mode = "USD";
+
+        function fmtMoney(v) {
+            if (mode === "INR") {
+                return "₹" + Math.round(v).toLocaleString("en-IN");
+            }
+            return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function setMode(m) {
+            mode = m;
+            document.getElementById("btnUSD").classList.toggle("active", m === "USD");
+            document.getElementById("btnINR").classList.toggle("active", m === "INR");
+            document.querySelectorAll(".currSym").forEach(el => el.innerText = m === "INR" ? "₹" : "$");
+
+            if (m === "INR") {
+                document.getElementById("initPrincipal").value = 100000;
+                document.getElementById("monthlySip").value = 10000;
+                document.getElementById("annualReturn").value = 12;
+                document.getElementById("investYears").value = 15;
+                document.getElementById("stepUpPct").value = 10;
+            } else {
+                document.getElementById("initPrincipal").value = 10000;
+                document.getElementById("monthlySip").value = 500;
+                document.getElementById("annualReturn").value = 10;
+                document.getElementById("investYears").value = 20;
+                document.getElementById("stepUpPct").value = 5;
+            }
+            calcCompound();
+        }
+
+        function calcCompound() {
+            const init = parseFloat(document.getElementById("initPrincipal").value) || 0;
+            let sip = parseFloat(document.getElementById("monthlySip").value) || 0;
+            const rate = parseFloat(document.getElementById("annualReturn").value) || 0;
+            const yrs = Math.min(50, Math.max(1, parseInt(document.getElementById("investYears").value) || 10));
+            const stepUp = parseFloat(document.getElementById("stepUpPct").value) || 0;
+
+            const r = (rate / 100) / 12;
+            let balance = init;
+            let totalInvested = init;
+            const tbody = document.getElementById("compSchedBody");
+            tbody.innerHTML = "";
+
+            for (let y = 1; y <= yrs; y++) {
+                for (let m = 1; m <= 12; m++) {
+                    balance = (balance + sip) * (1 + r);
+                    totalInvested += sip;
+                }
+                const gain = Math.max(0, balance - totalInvested);
+                const tr = document.createElement("tr");
+                tr.innerHTML = `<td><strong>Year ${y}</strong></td>
+                                <td style="color:#38bdf8;">${fmtMoney(totalInvested)}</td>
+                                <td style="color:#4ade80;">${fmtMoney(gain)}</td>
+                                <td><strong>${fmtMoney(balance)}</strong></td>`;
+                tbody.appendChild(tr);
+
+                sip = sip * (1 + stepUp / 100);
+            }
+
+            const totalGain = Math.max(0, balance - totalInvested);
+            const mult = totalInvested > 0 ? (balance / totalInvested).toFixed(1) : "1.0";
+
+            document.getElementById("resFutureVal").innerText = fmtMoney(balance);
+            document.getElementById("resMultiplier").innerText = `Your money grew ${mult}× over ${yrs} years`;
+            document.getElementById("resTotalInv").innerText = fmtMoney(totalInvested);
+            document.getElementById("resWealthGain").innerText = fmtMoney(totalGain);
+
+            if (balance > 0) {
+                document.getElementById("segInv").style.width = ((totalInvested / balance) * 100) + "%";
+                document.getElementById("segGain").style.width = ((totalGain / balance) * 100) + "%";
+            }
+
+            document.getElementById("compTip").innerHTML = `🚀 <strong>Power of Compounding:</strong> Out of your final <strong>${fmtMoney(balance)}</strong> corpus, <strong>${fmtMoney(totalGain)}</strong> comes purely from compound returns!`;
+        }
+
+        function copyCompound() {
+            const txt = `SmartWebTools Investment Projection:\nFuture Value: ${document.getElementById("resFutureVal").innerText}\nTotal Invested: ${document.getElementById("resTotalInv").innerText}\nCompound Gains: ${document.getElementById("resWealthGain").innerText}`;
+            navigator.clipboard.writeText(txt);
+            const btn = document.getElementById("btnCopy");
+            const old = btn.innerText;
+            btn.innerText = "✅ Copied!";
+            setTimeout(() => btn.innerText = old, 1800);
+        }
+
+        calcCompound();
+    </script>
+</body>
+</html>

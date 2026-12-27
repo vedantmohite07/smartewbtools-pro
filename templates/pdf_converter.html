@@ -3,23 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script async src="https://googletagmanager.com"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'GTM-MXWQMVPG');
-    </script>
     <title>Free Images to PDF Converter (JPG, PNG, WebP to PDF) | SmartWebTools</title>
     <meta name="description" content="Convert JPG, PNG, and WebP images into a clean, watermark-free PDF directly in your browser. Fast, private, and 100% free.">
-    <script src="https://cloudflare.com"></script>
     <style>
         * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background: #0f172a; color: #f8fafc; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
 
-        .navbar { width: 100%; background: #1e293b; border-bottom: 1px solid #334155; padding: 18px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
-        .navbar .logo { font-size: 24px; font-weight: 800; color: #38bdf8; text-decoration: none; }
-        .navbar .nav-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+        .navbar { width: 100%; background: #1e293b; border-bottom: 1px solid #334155; padding: 18px 40px; display: flex; justify-content: center; gap: 30px; align-items: center; flex-wrap: wrap; }
+        .navbar .logo { font-size: 24px; font-weight: 800; color: #38bdf8; text-decoration: none; margin-right: auto; }
+        .navbar .nav-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
         .navbar .nav-links a { color: #f8fafc; text-decoration: none; font-size: 16px; font-weight: 600; }
         .navbar .nav-links a:hover { color: #38bdf8; }
 
@@ -52,8 +44,8 @@
         .info-card p { margin: 0 0 16px 0; font-size: 16px; }
         .info-card .faq-q { margin: 0 0 6px 0; color: #f8fafc; font-weight: 700; font-size: 16.5px; }
 
-        footer { width: 100%; background: #1e293b; border-top: 1px solid #334155; padding: 22px 16px; text-align: center; color: #94a3b8; font-size: 14px; margin-top: 36px; }
-        .footer-links { margin-bottom: 8px; display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; }
+        footer { width: 100%; background: #1e293b; border-top: 1px solid #334155; padding: 26px 20px; text-align: center; color: #94a3b8; font-size: 14px; margin-top: 36px; }
+        .footer-links { max-width: 1100px; margin: 0 auto 12px auto; display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; line-height: 1.8; }
         .footer-links a { color: #38bdf8; text-decoration: none; font-weight: 600; }
     </style>
 </head>
@@ -70,42 +62,239 @@
         </div>
     </nav>
 
-     </main>
+    <main>
+        <div class="header">
+            <h1>Free Images to <span>PDF Converter</span></h1>
+            <p>Combine JPG, PNG, and WebP images into a clean, watermark-free PDF in seconds.</p>
+        </div>
 
-    <div style="max-width: 1100px; width: 95%; margin: 24px auto; background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 32px 36px; color: #cbd5e1; line-height: 1.8; box-shadow: 0 10px 25px rgba(0,0,0,0.3);">
-        <h2 style="color: #38bdf8; margin-top: 0; margin-bottom: 14px; font-size: 24px;">Free Online Image Compressor Without Losing Quality (JPG, PNG, WebP)</h2>
-        <p style="margin: 0 0 18px 0; font-size: 16px;">Reduce image file size by up to 80% while maintaining crisp visual clarity. Our browser-based image optimizer is ideal for speeding up websites, sending email attachments, and meeting strict upload size limits.</p>
+        <div class="tool-box">
+            <div class="drop-zone" onclick="document.getElementById('imgInput').click()">
+                <input type="file" id="imgInput" accept="image/jpeg,image/png,image/webp" multiple style="display:none;" onchange="handleFiles(this.files)">
+                <button type="button" class="btn-select">📁 Select Images From Computer</button>
+                <p style="color:#94a3b8; margin:12px 0 0 0; font-size:14px;">Supports multiple JPG, PNG, or WebP files • 100% Private Browser Processing</p>
+            </div>
 
-        <h3 style="color: #38bdf8; margin: 22px 0 12px 0; font-size: 20px;">Frequently Asked Questions</h3>
-        
-        <p style="margin: 0 0 6px 0; color: #f8fafc; font-weight: 700; font-size: 16.5px;">Does compressing an image reduce its dimensions?</p>
-        <p style="margin: 0 0 16px 0; font-size: 16px;">No, SmartWebTools compresses the file size in KB/MB while preserving your original width and height.</p>
+            <div class="preview-grid" id="previewGrid"></div>
 
-        <p style="margin: 0 0 6px 0; color: #f8fafc; font-weight: 700; font-size: 16.5px;">Is it safe to compress private photos here?</p>
-        <p style="margin: 0; font-size: 16px;">Yes, 100% of the compression happens directly inside your browser—your files are never stored on any external server.</p>
-    </div>
+            <div class="controls-row">
+                <input type="text" id="pdfFileName" placeholder="Optional: Enter PDF file name (default: SmartWebTools-Document)">
+                <button type="button" class="btn-convert" id="convertBtn" onclick="generatePDF()" disabled>📄 Convert &amp; Download PDF</button>
+                <button type="button" class="btn-clear" onclick="clearAll()">Clear All</button>
+            </div>
+        </div>
 
-    <footer style="width: 100%; background: #1e293b; border-top: 1px solid #334155; padding: 26px 20px; text-align: center; color: #94a3b8; font-size: 14px; margin-top: 36px;">
-        <div style="max-width: 1100px; margin: 0 auto 12px auto; display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; line-height: 1.8;">
-            <a href="/" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Home</a>
-           
-            <a href="/youtube-tiktok-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">YouTube &amp; TikTok Money Calculator</a>
-            <a href="/us-mortgage-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">US Mortgage Calculator</a>
-            <a href="/us-paycheck-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">US Paycheck Calculator</a>
-            <a href="/us-auto-loan-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">US Auto Loan Calculator</a>
-            <a href="/us-tip-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">US Tip Calculator</a>
-            <a href="/ai-email-writer" style="color: #38bdf8; text-decoration: none; font-weight: 600;">AI Email Writer</a>
-            <a href="/password-generator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Password Generator</a>
-            <a href="/word-counter" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Word Counter</a>
-            <a href="/image-compressor" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Image Compressor</a>
-            <a href="/pdf-converter" style="color: #38bdf8; text-decoration: none; font-weight: 600;">PDF Converter</a>
-            <a href="/background-remover" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Background Remover</a>
-            <a href="/passport-photo-maker" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Passport Photo Maker</a>
-            <a href="/gst-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">GST Calculator</a>
-            <a href="/emi-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">EMI Calculator</a>
-            <a href="/tax-calculator" style="color: #38bdf8; text-decoration: none; font-weight: 600;">Tax Calculator</a>
+        <div class="info-card">
+            <h2>Free Online Images to PDF Converter — Fast, Clean &amp; Watermark-Free</h2>
+            <p>Combine multiple JPG, PNG, or WebP images into a single professional PDF document in seconds. Perfect for scanned receipts, homework assignments, ID proofs, and office documents.</p>
+
+            <h3>Frequently Asked Questions</h3>
+
+            <p class="faq-q">Are my converted PDF files uploaded to any server?</p>
+            <p>No. Your images are converted into a PDF locally inside your web browser for complete privacy and instant speed.</p>
+
+            <p class="faq-q">Does SmartWebTools add any watermark to the PDF?</p>
+            <p style="margin-bottom:0;">Never. Every PDF you generate is 100% free and completely free of watermarks.</p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact Us</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="/terms">Terms &amp; Conditions</a>
+            <a href="/youtube-tiktok-calculator">YouTube &amp; TikTok Money Calculator</a>
+            <a href="/us-mortgage-calculator">US Mortgage Calculator</a>
+            <a href="/us-paycheck-calculator">US Paycheck Calculator</a>
+            <a href="/us-auto-loan-calculator">US Auto Loan Calculator</a>
+            <a href="/us-tip-calculator">US Tip Calculator</a>
+            <a href="/ai-email-writer">AI Email Writer</a>
+            <a href="/password-generator">Password Generator</a>
+            <a href="/word-counter">Word Counter</a>
+            <a href="/image-compressor">Image Compressor</a>
+            <a href="/pdf-converter">PDF Converter</a>
+            <a href="/background-remover">Background Remover</a>
+            <a href="/passport-photo-maker">Passport Photo Maker</a>
+            <a href="/gst-calculator">GST Calculator</a>
+            <a href="/emi-calculator">EMI Calculator</a>
+            <a href="/tax-calculator">Tax Calculator</a>
+             <a href="/freelancer-rate-calculator"> Freelancer Rate Calculator</a>
         </div>
         <div>© 2026 SmartWebTools. All Rights Reserved.</div>
     </footer>
+
+    <script>
+        let selectedFiles = [];
+
+        function handleFiles(files) {
+            for (const file of files) {
+                if (file.type.startsWith('image/')) {
+                    selectedFiles.push(file);
+                }
+            }
+            renderPreviews();
+        }
+
+        function renderPreviews() {
+            const grid = document.getElementById('previewGrid');
+            const btn = document.getElementById('convertBtn');
+            grid.innerHTML = '';
+            btn.disabled = selectedFiles.length === 0;
+
+            selectedFiles.forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const div = document.createElement('div');
+                    div.className = 'preview-item';
+                    div.innerHTML = `
+                        <button type="button" class="remove-btn" onclick="removeFile(${index})">×</button>
+                        <img src="${e.target.result}" alt="Page ${index + 1}">
+                        <small>${index + 1}. ${file.name}</small>
+                    `;
+                    grid.appendChild(div);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function removeFile(idx) {
+            selectedFiles.splice(idx, 1);
+            renderPreviews();
+        }
+
+        function clearAll() {
+            selectedFiles = [];
+            document.getElementById('imgInput').value = '';
+            renderPreviews();
+        }
+
+        async function generatePDF() {
+            if (selectedFiles.length === 0) return;
+            const btn = document.getElementById('convertBtn');
+            btn.disabled = true;
+            btn.innerText = '⏳ Creating PDF...';
+
+            try {
+                const pages = [];
+                for (let i = 0; i < selectedFiles.length; i++) {
+                    const dataUrl = await readAsDataURL(selectedFiles[i]);
+                    const img = await loadImage(dataUrl);
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(img, 0, 0);
+                    const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+                    const binStr = atob(jpegDataUrl.split(',')[1]);
+                    const bytes = new Uint8Array(binStr.length);
+                    for (let j = 0; j < binStr.length; j++) bytes[j] = binStr.charCodeAt(j);
+                    pages.push({ width: img.width, height: img.height, bytes });
+                }
+
+                const pdfBlob = buildMultipagePDF(pages);
+                const name = (document.getElementById('pdfFileName').value.trim() || 'SmartWebTools-Document') + '.pdf';
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(pdfBlob);
+                link.download = name;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } catch (err) {
+                alert('Error creating PDF. Please try another image.');
+            }
+
+            btn.disabled = false;
+            btn.innerText = '📄 Convert & Download PDF';
+        }
+
+        function buildMultipagePDF(pages) {
+            const encoder = new TextEncoder();
+            const chunks = [];
+            const offsets = [0];
+            let byteLength = 0;
+
+            function addStr(str) {
+                const u8 = encoder.encode(str);
+                chunks.push(u8);
+                byteLength += u8.length;
+            }
+            function addBytes(u8) {
+                chunks.push(u8);
+                byteLength += u8.length;
+            }
+            function markObj() {
+                offsets.push(byteLength);
+            }
+
+            addStr('%PDF-1.4\n');
+            const totalPages = pages.length;
+            const pageIds = [];
+            for (let i = 0; i < totalPages; i++) pageIds.push(3 + i * 3);
+
+            // Obj 1: Catalog
+            markObj();
+            addStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+            // Obj 2: Pages
+            markObj();
+            addStr(`2 0 obj\n<< /Type /Pages /Kids [${pageIds.map(id => id + ' 0 R').join(' ')}] /Count ${totalPages} >>\nendobj\n`);
+
+            for (let i = 0; i < totalPages; i++) {
+                const p = pages[i];
+                const pageObj = 3 + i * 3;
+                const imgObj = pageObj + 1;
+                const contentObj = pageObj + 2;
+
+                const a4W = 595.28, a4H = 841.89, margin = 20;
+                const maxW = a4W - margin * 2, maxH = a4H - margin * 2;
+                const scale = Math.min(maxW / p.width, maxH / p.height);
+                const drawW = (p.width * scale).toFixed(2);
+                const drawH = (p.height * scale).toFixed(2);
+                const x = ((a4W - drawW) / 2).toFixed(2);
+                const y = ((a4H - drawH) / 2).toFixed(2);
+
+                markObj();
+                addStr(`${pageObj} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${a4W} ${a4H}] /Resources << /XObject << /Im0 ${imgObj} 0 R >> >> /Contents ${contentObj} 0 R >>\nendobj\n`);
+
+                markObj();
+                addStr(`${imgObj} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${p.width} /Height ${p.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.bytes.length} >>\nstream\n`);
+                addBytes(p.bytes);
+                addStr('\nendstream\nendobj\n');
+
+                const streamTxt = `q ${drawW} 0 0 ${drawH} ${x} ${y} cm /Im0 Do Q`;
+                markObj();
+                addStr(`${contentObj} 0 obj\n<< /Length ${streamTxt.length} >>\nstream\n${streamTxt}\nendstream\nendobj\n`);
+            }
+
+            const xrefStart = byteLength;
+            addStr(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
+            for (let i = 1; i < offsets.length; i++) {
+                addStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+            }
+            addStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+
+            return new Blob(chunks, { type: 'application/pdf' });
+        }
+
+        function readAsDataURL(file) {
+            return new Promise(res => {
+                const r = new FileReader();
+                r.onload = e => res(e.target.result);
+                r.readAsDataURL(file);
+            });
+        }
+
+        function loadImage(src) {
+            return new Promise(res => {
+                const img = new Image();
+                img.onload = () => res(img);
+                img.src = src;
+            });
+        }
+    </script>
 </body>
 </html>

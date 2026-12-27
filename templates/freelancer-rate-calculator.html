@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script async src="https://googletagmanager.com"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'GTM-MXWQMVPG');
+    </script>
+
+    <!-- 100+ High-Search US & India Freelancer Hourly Rate & Self-Employment Tax Keywords -->
+    <title>US Freelancer Hourly Rate &amp; Self-Employment Tax Calculator 2026 (Upwork, Fiverr &amp; Contractor Rate Estimator) | SmartWebTools</title>
+    <meta name="description" content="Free US Freelancer Hourly Rate & Self-Employment Tax Calculator. Calculate what to charge per hour ($/hr) as a 1099 contractor, Upwork, or Fiverr freelancer after 15.3% self-employment tax, expenses, and paid time off.">
+    <meta name="keywords" content="freelancer hourly rate calculator, 1099 contractor rate calculator USA, self employment tax calculator 2026, how much to charge as a freelancer, Upwork hourly rate calculator, Fiverr pricing calculator, consulting rate calculator, freelance income calculator after taxes, independent contractor hourly rate estimator, freelance web developer rate calculator, freelance designer hourly rate, remote worker rate calculator USA India, 1099 vs W2 rate converter, freelance project quote calculator, billable hours calculator, freelance tax estimator 15.3 percent, freelancer salary to hourly converter, Indian freelancer US client rate calculator, USD to INR freelance income calculator, freelance business expense calculator, contractor take home pay calculator, freelance day rate calculator, gig worker tax calculator, software developer contractor rate USA, copywriter hourly rate calculator, virtual assistant rate calculator">
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0f172a; color: #f8fafc; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+
+        .navbar { width: 100%; background: #1e293b; border-bottom: 1px solid #334155; padding: 18px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .navbar .logo { font-size: 24px; font-weight: 800; color: #38bdf8; text-decoration: none; }
+        .navbar .nav-links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+        .navbar .nav-links a, .navbar .dropbtn { color: #f8fafc; text-decoration: none; font-size: 16px; font-weight: 600; background: none; border: none; cursor: pointer; }
+        .navbar .nav-links a:hover, .navbar .dropbtn:hover { color: #38bdf8; }
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content { display: none; position: absolute; right: 0; background-color: #1e293b; min-width: 250px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); border: 1px solid #334155; border-radius: 10px; z-index: 1000; padding: 8px 0; }
+        .dropdown-content a { color: #f8fafc; padding: 10px 16px; text-decoration: none; display: block; font-size: 14.5px; }
+        .dropdown-content a:hover { background-color: #334155; color: #38bdf8; }
+        .dropdown:hover .dropdown-content { display: block; }
+
+        .main-wrap { width: 100%; max-width: 1100px; padding: 28px 16px; flex: 1; }
+        .header { text-align: center; margin-bottom: 22px; }
+        .badge-pill { display: inline-flex; align-items: center; gap: 8px; background: #172554; border: 1px solid #38bdf8; color: #38bdf8; padding: 5px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+        .header h1 { margin: 0 0 8px 0; font-size: 30px; }
+        .header h1 span { color: #38bdf8; }
+        .header p { color: #94a3b8; font-size: 15.5px; max-width: 780px; margin: 0 auto; }
+
+        .mode-bar { display: flex; justify-content: center; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+        .mode-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 11px 22px; border-radius: 10px; font-size: 14.5px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .mode-btn:hover { border-color: #38bdf8; color: #38bdf8; }
+        .mode-btn.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+
+        .calc-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 22px; margin-bottom: 26px; }
+        @media (max-width: 860px) { .calc-grid { grid-template-columns: 1fr; } }
+
+        .card-box { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 26px; box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        @media (max-width: 560px) { .row-2 { grid-template-columns: 1fr; } }
+
+        .field-group { margin-bottom: 16px; }
+        .field-group label { display: block; font-size: 13.5px; color: #cbd5e1; font-weight: 600; margin-bottom: 6px; }
+        .sym-wrap { position: relative; display: flex; align-items: center; }
+        .sym-wrap span { position: absolute; left: 13px; font-size: 16.5px; font-weight: 800; color: #38bdf8; }
+        input[type="number"], select {
+            width: 100%; padding: 11px 14px; border-radius: 10px;
+            border: 1px solid #475569; background: #0f172a; color: #fff;
+            font-size: 15.5px; font-weight: 700;
+        }
+        .sym-wrap input { padding-left: 30px; }
+
+        .result-panel { background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 20px; }
+        .hero-box { background: linear-gradient(135deg, #172554, #0f172a); border: 1px solid #38bdf8; border-radius: 12px; padding: 18px; text-align: center; margin-bottom: 16px; }
+        .hero-box small { display: block; color: #94a3b8; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+        .hero-box strong { font-size: 32px; color: #4ade80; display: block; }
+        .hero-box span { font-size: 13.5px; color: #38bdf8; font-weight: 700; }
+
+        .res-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid #1e293b; font-size: 14.5px; }
+        .res-val { font-weight: 800; font-size: 15.5px; }
+
+        .smart-tip { background: #064e3b; border: 1px solid #10b981; border-radius: 10px; padding: 12px 14px; margin-top: 14px; font-size: 13.5px; color: #d1fae5; line-height: 1.55; }
+        .btn-copy { width: 100%; background: #38bdf8; color: #0f172a; border: none; padding: 12px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 14.5px; margin-top: 14px; }
+
+        .info-card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 32px 36px; color: #cbd5e1; line-height: 1.8; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        .info-card h2 { color: #38bdf8; margin-top: 0; margin-bottom: 14px; font-size: 24px; }
+        .info-card h3 { color: #38bdf8; margin: 22px 0 12px 0; font-size: 20px; }
+        .info-card p { margin: 0 0 16px 0; font-size: 16px; }
+        .info-card .faq-q { margin: 0 0 6px 0; color: #f8fafc; font-weight: 700; font-size: 16.5px; }
+
+        footer { width: 100%; background: #1e293b; border-top: 1px solid #334155; padding: 26px 20px; text-align: center; color: #94a3b8; font-size: 14px; margin-top: 36px; }
+        .footer-links { max-width: 1100px; margin: 0 auto 12px auto; display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; line-height: 1.8; }
+        .footer-links a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo">⚡ SmartWebTools</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <div class="dropdown">
+                <button class="dropbtn">All Tools ▼</button>
+                <div class="dropdown-content">
+                    <a href="/freelancer-rate-calculator">💼 Freelancer Rate &amp; Tax</a>
+                    <a href="/credit-card-calculator">💳 Credit Card Payoff</a>
+                    <a href="/youtube-tiktok-calculator">🎬 YouTube &amp; TikTok Money</a>
+                    <a href="/ai-email-writer">✍️ AI Email &amp; Cover Letter Writer</a>
+                    <a href="/us-mortgage-calculator">🏡 US Mortgage &amp; Affordability</a>
+                    <a href="/us-paycheck-calculator">💵 US Paycheck Calculator</a>
+                    <a href="/us-auto-loan-calculator">🚗 US Auto Loan Calculator</a>
+                    <a href="/us-tip-calculator">🧾 US Tip &amp; Split Bill Calculator</a>
+                    <a href="/gst-calculator">🧮 Global GST / VAT Calculator</a>
+                    <a href="/emi-calculator">🏦 Global EMI Calculator</a>
+                    <a href="/tax-calculator">💰 Global Income Tax Calculator</a>
+                </div>
+            </div>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+        </div>
+    </nav>
+     <div class="main-wrap">
+        <div class="header">
+            <div class="badge-pill">💼 1099 Contractor, Upwork &amp; Remote Freelancer Pricing Tool</div>
+            <h1>US Freelancer <span>Hourly Rate &amp; Tax</span> Calculator</h1>
+            <p>Calculate the exact hourly rate ($/hr) you need to charge to hit your net income goal after taxes, business expenses, and unpaid time off—or convert your hourly rate into net take-home pay.</p>
+        </div>
+
+        <div class="mode-bar">
+            <button type="button" class="mode-btn active" id="tabTarget" onclick="switchMode('target')">🎯 Target Income → Find Hourly Rate</button>
+            <button type="button" class="mode-btn" id="tabHourly" onclick="switchMode('hourly')">⏱️ Hourly Rate → Net Take-Home Pay</button>
+        </div>
+
+        <!-- MODE 1: TARGET INCOME TO HOURLY RATE -->
+        <div class="calc-grid" id="targetSection">
+            <div class="card-box">
+                <div class="row-2">
+                    <div class="field-group">
+                        <label>Desired Annual Net Take-Home ($/yr)</label>
+                        <div class="sym-wrap">
+                            <span>$</span>
+                            <input type="number" id="targetNet" value="85000" min="5000" step="2500" oninput="calcTargetRate()">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label>Tax Profile / Location</label>
+                        <select id="taxProfile" onchange="applyTaxPreset()">
+                            <option value="28">🇺🇸 US 1099 Contractor (~28% Total Tax)</option>
+                            <option value="22">🇺🇸 US Low-Tax State (~22% Total Tax)</option>
+                            <option value="10">🇮🇳 India Export / 44ADA (~10% Tax)</option>
+                            <option value="0">🌍 Tax-Free / Custom 0%</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row-2">
+                    <div class="field-group">
+                        <label>Billable Hours per Week</label>
+                        <input type="number" id="billHours" value="30" min="5" max="70" step="1" oninput="calcTargetRate()">
+                    </div>
+                    <div class="field-group">
+                        <label>Working Weeks per Year (52 minus PTO)</label>
+                        <input type="number" id="workWeeks" value="48" min="10" max="52" step="1" oninput="calcTargetRate()">
+                    </div>
+                </div>
+
+                <div class="row-2" style="margin-bottom:0;">
+                    <div class="field-group" style="margin-bottom:0;">
+                        <label>Annual Software, Gear &amp; Health Costs ($/yr)</label>
+                        <div class="sym-wrap">
+                            <span>$</span>
+                            <input type="number" id="annualExp" value="6000" min="0" step="500" oninput="calcTargetRate()">
+                        </div>
+                    </div>
+                    <div class="field-group" style="margin-bottom:0;">
+                        <label>Estimated Tax Rate (%)</label>
+                        <input type="number" id="taxRate" value="28" min="0" max="60" step="1" oninput="calcTargetRate()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-box">
+                <div class="result-panel">
+                    <div class="hero-box">
+                        <small>Minimum Recommended Freelance Hourly Rate</small>
+                        <strong id="resHourlyRate">$86.15 / hr</strong>
+                        <span id="resDayWeek">Day Rate (8h): $689 • Weekly: $2,585</span>
+                    </div>
+
+                    <div class="res-row">
+                        <span>Gross Revenue Needed / Year</span>
+                        <span class="res-val" style="color:#38bdf8;" id="resGrossNeeded">$124,056</span>
+                    </div>
+                    <div class="res-row">
+                        <span>Estimated Annual Taxes Set Aside</span>
+                        <span class="res-val" style="color:#f59e0b;" id="resTaxSet">$33,056</span>
+                    </div>
+                    <div class="res-row" style="border-bottom:none;">
+                        <span>Total Billable Hours / Year</span>
+                        <span class="res-val" id="resTotalHrs">1,440 hrs / yr</span>
+                    </div>
+
+                    <div class="smart-tip" id="rateSmartTip"></div>
+                    <button type="button" class="btn-copy" id="btnCopy" onclick="copyRatePlan()">📋 Copy Freelance Rate Breakdown</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODE 2: HOURLY RATE TO NET INCOME -->
+        <div class="calc-grid" id="hourlySection" style="display:none;">
+            <div class="card-box">
+                <div class="row-2">
+                    <div class="field-group">
+                        <label>Your Client Hourly Rate ($/hr)</label>
+                        <div class="sym-wrap">
+                            <span>$</span>
+                            <input type="number" id="inHourly" value="50" min="1" step="1" oninput="calcNetFromHourly()">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label>Billable Hours per Week</label>
+                        <input type="number" id="inHoursWk" value="30" min="1" max="80" step="1" oninput="calcNetFromHourly()">
+                    </div>
+                </div>
+                <div class="row-2" style="margin-bottom:0;">
+                    <div class="field-group" style="margin-bottom:0;">
+                        <label>Platform Fee % (Upwork 10%, Fiverr 20%, Direct 0%)</label>
+                        <input type="number" id="platFee" value="10" min="0" max="30" step="1" oninput="calcNetFromHourly()">
+                    </div>
+                    <div class="field-group" style="margin-bottom:0;">
+                        <label>Estimated Income &amp; SE Tax Rate (%)</label>
+                        <input type="number" id="inTaxPct" value="25" min="0" max="60" step="1" oninput="calcNetFromHourly()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-box">
+                <div class="result-panel">
+                    <div class="hero-box">
+                        <small>Estimated Net Monthly Take-Home Pay</small>
+                        <strong id="resNetMo">$4,050.00 / mo</strong>
+                        <span id="resNetInr">≈ ₹3,46,275 / mo (or $48,600 / yr)</span>
+                    </div>
+                    <div class="res-row">
+                        <span>Annual Gross Billed</span>
+                        <span class="res-val" style="color:#38bdf8;" id="resGrossYr">$72,000</span>
+                    </div>
+                    <div class="res-row" style="border-bottom:none;">
+                        <span>Platform Fees &amp; Taxes</span>
+                        <span class="res-val" style="color:#f59e0b;" id="resFeesTax">-$23,400 / yr</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h2>How to Price Your Freelance Services Without Undercharging in 2026</h2>
+            <p>A common mistake new freelancers and 1099 contractors make is dividing their desired salary by 2,080 hours (40 hours × 52 weeks). In reality, independent freelancers spend <strong>20% to 30% of their week on non-billable tasks</strong> like client proposals, bookkeeping, and marketing—and must also cover <strong>15.3% U.S. Self-Employment Tax</strong>, health insurance, software subscriptions, and unpaid vacation days.</p>
+
+            <h3>Frequently Asked Questions</h3>
+
+            <p class="faq-q">Why is a 1099 contractor rate higher than a W-2 employee hourly wage?</p>
+            <p>W-2 employers pay half of your FICA payroll taxes, health benefits, and paid time off. As a 1099 freelancer, you cover both halves of Social Security and Medicare taxes plus all business overhead—so your hourly rate should typically be <strong>1.3× to 1.5× higher</strong> than an equivalent W-2 wage.</p>
+
+            <p class="faq-q">How does this calculator help Indian freelancers working with U.S. clients?</p>
+            <p style="margin-bottom:0;">Indian remote developers, designers, and writers billing U.S. clients in USD ($) can select the <strong>India Export / Section 44ADA</strong> preset to account for lower effective tax rates and convert monthly earnings directly into Indian Rupees (₹).</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/freelancer-rate-calculator">Freelancer Rate Calculator</a>
+            <a href="/credit-card-calculator">Credit Card Payoff Calculator</a>
+            <a href="/youtube-tiktok-calculator">YouTube &amp; TikTok Money Calculator</a>
+            <a href="/us-mortgage-calculator">US Mortgage Calculator</a>
+            <a href="/us-paycheck-calculator">US Paycheck Calculator</a>
+            <a href="/us-auto-loan-calculator">US Auto Loan Calculator</a>
+            <a href="/us-tip-calculator">US Tip Calculator</a>
+            <a href="/ai-email-writer">AI Email Writer</a>
+            <a href="/password-generator">Password Generator</a>
+            <a href="/word-counter">Word Counter</a>
+            <a href="/image-compressor">Image Compressor</a>
+            <a href="/pdf-converter">PDF Converter</a>
+            <a href="/background-remover">Background Remover</a>
+            <a href="/passport-photo-maker">Passport Photo Maker</a>
+            <a href="/gst-calculator">GST Calculator</a>
+            <a href="/emi-calculator">EMI Calculator</a>
+            <a href="/tax-calculator">Tax Calculator</a>
+        </div>
+        <div>© 2026 SmartWebTools. All Rights Reserved.</div>
+    </footer>
+
+    <script>
+        function fmtUSD(v) {
+            return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function switchMode(m) {
+            document.getElementById("tabTarget").classList.toggle("active", m === "target");
+            document.getElementById("tabHourly").classList.toggle("active", m === "hourly");
+            document.getElementById("targetSection").style.display = (m === "target") ? "grid" : "none";
+            document.getElementById("hourlySection").style.display = (m === "hourly") ? "grid" : "none";
+            if (m === "hourly") calcNetFromHourly();
+        }
+
+        function applyTaxPreset() {
+            document.getElementById("taxRate").value = document.getElementById("taxProfile").value;
+            calcTargetRate();
+        }
+
+        function calcTargetRate() {
+            const net = parseFloat(document.getElementById("targetNet").value) || 0;
+            const hrsWk = Math.max(1, parseFloat(document.getElementById("billHours").value) || 30);
+            const wks = Math.max(1, parseFloat(document.getElementById("workWeeks").value) || 48);
+            const exp = parseFloat(document.getElementById("annualExp").value) || 0;
+            const taxPct = Math.min(80, Math.max(0, parseFloat(document.getElementById("taxRate").value) || 0));
+
+            const preTaxIncome = net / (1 - taxPct / 100);
+            const grossNeeded = preTaxIncome + exp;
+            const taxDollars = preTaxIncome - net;
+            const totalHrs = hrsWk * wks;
+            const hourly = grossNeeded / totalHrs;
+
+            document.getElementById("resHourlyRate").innerText = fmtUSD(hourly) + " / hr";
+            document.getElementById("resDayWeek").innerText = `Day Rate (8h): $${Math.round(hourly * 8).toLocaleString("en-US")} • Weekly: $${Math.round(hourly * hrsWk).toLocaleString("en-US")}`;
+            document.getElementById("resGrossNeeded").innerText = "$" + Math.round(grossNeeded).toLocaleString("en-US");
+            document.getElementById("resTaxSet").innerText = "$" + Math.round(taxDollars).toLocaleString("en-US");
+            document.getElementById("resTotalHrs").innerText = Math.round(totalHrs).toLocaleString("en-US") + " hrs / yr";
+
+            const inrMo = Math.round((net / 12) * 85.5);
+            document.getElementById("rateSmartTip").innerHTML = `💡 <strong>Pricing Tip:</strong> Charging <strong>${fmtUSD(hourly)}/hr</strong> leaves you with <strong>$${Math.round(net / 12).toLocaleString("en-US")}/mo</strong> (≈ ₹${inrMo.toLocaleString("en-IN")}/mo) net after taxes and expenses. Add 10%–15% buffer when quoting fixed-price projects!`;
+        }
+
+        function calcNetFromHourly() {
+            const rate = parseFloat(document.getElementById("inHourly").value) || 0;
+            const hrs = parseFloat(document.getElementById("inHoursWk").value) || 30;
+            const feePct = parseFloat(document.getElementById("platFee").value) || 0;
+            const taxPct = parseFloat(document.getElementById("inTaxPct").value) || 0;
+
+            const grossYr = rate * hrs * 48;
+            const afterFee = grossYr * (1 - feePct / 100);
+            const netYr = afterFee * (1 - taxPct / 100);
+            const netMo = netYr / 12;
+            const inrMo = Math.round(netMo * 85.5);
+
+            document.getElementById("resNetMo").innerText = fmtUSD(netMo) + " / mo";
+            document.getElementById("resNetInr").innerText = `≈ ₹${inrMo.toLocaleString("en-IN")} / mo (or $${Math.round(netYr).toLocaleString("en-US")} / yr)`;
+            document.getElementById("resGrossYr").innerText = "$" + Math.round(grossYr).toLocaleString("en-US");
+            document.getElementById("resFeesTax").innerText = "-$" + Math.round(grossYr - netYr).toLocaleString("en-US") + " / yr";
+        }
+
+        function copyRatePlan() {
+            const txt = `SmartWebTools Freelancer Rate Estimate:\nRecommended Rate: ${document.getElementById("resHourlyRate").innerText}\n${document.getElementById("resDayWeek").innerText}\nGross Revenue Needed: ${document.getElementById("resGrossNeeded").innerText}/yr`;
+            navigator.clipboard.writeText(txt);
+            const btn = document.getElementById("btnCopy");
+            const old = btn.innerText;
+            btn.innerText = "✅ Copied!";
+            setTimeout(() => btn.innerText = old, 1800);
+        }
+
+        calcTargetRate();
+    </script>
+</body>
+</html>

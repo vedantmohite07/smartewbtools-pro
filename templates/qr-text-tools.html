@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script async src="https://googletagmanager.com"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'GTM-MXWQMVPG');
+    </script>
+
+    <!-- 100+ High-Search US & India QR Code with Logo, SVG/PNG/JPG & Text Tools Keywords -->
+    <title>Free HD QR Code Generator with Logo (PNG, SVG, JPG) &amp; Text Case Converter | SmartWebTools</title>
+    <meta name="description" content="Free HD QR Code Generator with custom Logo upload, Error Correction levels (L/M/Q/H), and PNG, SVG, & JPG downloads—plus instant Text Case Converter. 100% browser-based & non-expiring.">
+    <meta name="keywords" content="QR code generator with logo free, HD QR code generator SVG PNG JPG, custom QR code maker with logo center, error correction QR code generator, static non expiring QR code generator, WhatsApp QR code maker with logo, business card vector SVG QR code, text case converter online, uppercase lowercase title case converter, free QR code generator India USA">
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0f172a; color: #f8fafc; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+
+        /* Top Navigation Bar (Desktop & Mobile Responsive) */
+        .navbar { width: 100%; background: #1e293b; border-bottom: 1px solid #334155; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .navbar .logo { font-size: 22px; font-weight: 800; color: #38bdf8; text-decoration: none; }
+        .navbar .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+        .navbar .nav-links a, .navbar .dropbtn { color: #f8fafc; text-decoration: none; font-size: 15px; font-weight: 600; background: none; border: none; cursor: pointer; padding: 4px 0; }
+        .navbar .nav-links a:hover, .navbar .dropbtn:hover { color: #38bdf8; }
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content { display: none; position: absolute; right: 0; background-color: #1e293b; min-width: 245px; box-shadow: 0 10px 25px rgba(0,0,0,0.55); border: 1px solid #334155; border-radius: 10px; z-index: 1000; padding: 8px 0; max-height: 75vh; overflow-y: auto; }
+        .dropdown-content a { color: #f8fafc; padding: 10px 16px; text-decoration: none; display: block; font-size: 14px; }
+        .dropdown-content a:hover { background-color: #334155; color: #38bdf8; }
+        .dropdown:hover .dropdown-content { display: block; }
+        @media (max-width: 640px) {
+            .navbar { padding: 12px 16px; justify-content: center; text-align: center; }
+            .navbar .nav-links { justify-content: center; gap: 14px; }
+            .dropdown-content { left: 50%; right: auto; transform: translateX(-50%); }
+        }
+
+        .main-wrap { width: 100%; max-width: 1120px; padding: 24px 14px; flex: 1; }
+        .header { text-align: center; margin-bottom: 20px; }
+        .badge-pill { display: inline-flex; align-items: center; gap: 8px; background: #172554; border: 1px solid #38bdf8; color: #38bdf8; padding: 5px 14px; border-radius: 99px; font-size: 12.5px; font-weight: 700; margin-bottom: 10px; }
+        .header h1 { margin: 0 0 8px 0; font-size: clamp(24px, 4vw, 31px); }
+        .header h1 span { color: #38bdf8; }
+        .header p { color: #94a3b8; font-size: 15px; max-width: 780px; margin: 0 auto; line-height: 1.5; }
+
+        .mode-bar { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .mode-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 11px 20px; border-radius: 10px; font-size: 14.5px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .mode-btn:hover { border-color: #38bdf8; color: #38bdf8; }
+        .mode-btn.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+
+        .tool-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; margin-bottom: 26px; }
+        @media (max-width: 860px) { .tool-grid { grid-template-columns: 1fr; } }
+
+        .card-box { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 22px; box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+        @media (max-width: 560px) { .row-2, .row-3 { grid-template-columns: 1fr; } }
+
+        .field-group { margin-bottom: 15px; }
+        .field-group label { display: block; font-size: 13px; color: #cbd5e1; font-weight: 600; margin-bottom: 6px; }
+        input[type="text"], select, textarea {
+            width: 100%; padding: 11px 13px; border-radius: 10px;
+            border: 1px solid #475569; background: #0f172a; color: #fff;
+            font-size: 14.5px; font-weight: 500;
+        }
+        input[type="text"]:focus, select:focus, textarea:focus { outline: none; border-color: #38bdf8; }
+        input[type="color"] { width: 100%; height: 42px; border: 1px solid #475569; border-radius: 10px; background: #0f172a; padding: 3px; cursor: pointer; }
+
+        .logo-upload-row { display: flex; gap: 8px; align-items: center; }
+        .btn-upload { flex: 1; background: #0f172a; color: #38bdf8; border: 1px dashed #38bdf8; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer; text-align: center; }
+        .btn-upload:hover { background: #172554; }
+        .btn-rm-logo { background: #ef4444; color: #fff; border: none; padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; display: none; }
+
+        .btn-generate { width: 100%; background: linear-gradient(135deg, #38bdf8, #0284c7); color: #0f172a; border: none; padding: 13px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 15.5px; margin-top: 4px; transition: 0.2s; }
+        .btn-generate:hover { filter: brightness(1.08); }
+
+        .qr-stage { background: #0f172a; border: 1px solid #334155; border-radius: 14px; padding: 20px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        #qrBox { background: #ffffff; padding: 12px; border-radius: 12px; display: inline-block; margin-bottom: 14px; max-width: 100%; transition: transform 0.15s ease; }
+        #qrCanvas { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+
+        .dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+        .btn-dl { border: none; padding: 11px 8px; border-radius: 9px; font-weight: 800; cursor: pointer; font-size: 13.5px; color: #0f172a; }
+        .dl-png { background: #22c55e; }
+        .dl-jpg { background: #38bdf8; }
+        .dl-svg { background: #f59e0b; }
+
+        .case-btns { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+        .c-btn { background: #0f172a; color: #38bdf8; border: 1px solid #38bdf8; padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .c-btn:hover { background: #38bdf8; color: #0f172a; }
+        .btn-copy-txt { width: 100%; background: #22c55e; color: #0f172a; border: none; padding: 13px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 15px; }
+
+        .info-card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 28px 26px; color: #cbd5e1; line-height: 1.75; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+        .info-card h2 { color: #38bdf8; margin-top: 0; margin-bottom: 12px; font-size: 22px; }
+        .info-card h3 { color: #38bdf8; margin: 20px 0 10px 0; font-size: 18.5px; }
+        .info-card p { margin: 0 0 14px 0; font-size: 15.5px; }
+        .info-card .faq-q { margin: 0 0 5px 0; color: #f8fafc; font-weight: 700; font-size: 16px; }
+
+        footer { width: 100%; background: #1e293b; border-top: 1px solid #334155; padding: 24px 16px; text-align: center; color: #94a3b8; font-size: 13.5px; margin-top: 34px; }
+        .footer-links { max-width: 1100px; margin: 0 auto 12px auto; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; line-height: 1.8; }
+        .footer-links a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo">⚡ SmartWebTools</a>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <div class="dropdown">
+                <button class="dropbtn">All Tools ▼</button>
+                <div class="dropdown-content">
+                    <a href="/qr-text-tools">📱 QR Code &amp; Text Tools</a>
+                    <a href="/compound-interest-calculator">📈 Compound Interest &amp; SIP</a>
+                    <a href="/freelancer-rate-calculator">💼 Freelancer Rate &amp; Tax</a>
+                    <a href="/credit-card-calculator">💳 Credit Card Payoff</a>
+                    <a href="/youtube-tiktok-calculator">🎬 YouTube &amp; TikTok Money</a>
+                    <a href="/ai-email-writer">✍️ AI Email &amp; Cover Letter Writer</a>
+                    <a href="/us-mortgage-calculator">🏡 US Mortgage &amp; Affordability</a>
+                    <a href="/us-paycheck-calculator">💵 US Paycheck Calculator</a>
+                    <a href="/us-auto-loan-calculator">🚗 US Auto Loan Calculator</a>
+                    <a href="/us-tip-calculator">🧾 US Tip &amp; Split Bill Calculator</a>
+                    <a href="/gst-calculator">🧮 Global GST / VAT Calculator</a>
+                    <a href="/emi-calculator">🏦 Global EMI Calculator</a>
+                    <a href="/tax-calculator">💰 Global Income Tax Calculator</a>
+                </div>
+            </div>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+        </div>
+    </nav>
+     <div class="main-wrap">
+        <div class="header">
+            <div class="badge-pill">📱 Custom Logo QR Codes (PNG, SVG, JPG) &amp; Smart Text Tools</div>
+            <h1>HD QR Code Generator &amp; <span>Text Case Converter</span></h1>
+            <p>Create permanent, non-expiring HD QR codes with a center logo, custom colors, and error correction—download in PNG, JPG, or vector SVG.</p>
+        </div>
+
+        <div class="mode-bar">
+            <button type="button" class="mode-btn active" id="tabQr" onclick="switchTool('qr')">📱 HD QR Code Generator</button>
+            <button type="button" class="mode-btn" id="tabCase" onclick="switchTool('case')">🔤 Text Case &amp; Space Converter</button>
+        </div>
+
+        <!-- TOOL 1: PRO QR CODE GENERATOR WITH LOGO, ECC & PNG/JPG/SVG -->
+        <div class="tool-grid" id="qrSection">
+            <div class="card-box">
+                <div class="field-group">
+                    <label>1. Enter Website URL, WhatsApp Link, or Plain Text</label>
+                    <input type="text" id="qrInput" value="https://smartwebtools-v.onrender.com" placeholder="https://example.com or any text">
+                </div>
+
+                <div class="row-3">
+                    <div class="field-group">
+                        <label>QR Foreground Color</label>
+                        <input type="color" id="qrDark" value="#0f172a" onchange="makeQR()">
+                    </div>
+                    <div class="field-group">
+                        <label>Background Color</label>
+                        <input type="color" id="qrLight" value="#ffffff" onchange="makeQR()">
+                    </div>
+                    <div class="field-group">
+                        <label>Resolution Size</label>
+                        <select id="qrSize" onchange="makeQR()">
+                            <option value="256">Standard (256×256)</option>
+                            <option value="340" selected>High Quality (340×340)</option>
+                            <option value="512">Print HD (512×512)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row-2">
+                    <div class="field-group">
+                        <label>Center Logo Overlay (Optional)</label>
+                        <div class="logo-upload-row">
+                            <input type="file" id="logoFile" accept="image/*" style="display:none;" onchange="handleLogoUpload(this.files[0])">
+                            <button type="button" class="btn-upload" id="logoBtnLabel" onclick="document.getElementById('logoFile').click()">🖼️ Upload Center Logo</button>
+                            <button type="button" class="btn-rm-logo" id="rmLogoBtn" onclick="removeLogo()">✕</button>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label>Error Correction Level (ECC)</label>
+                        <select id="qrEcc" onchange="makeQR()">
+                            <option value="L">Level L — 7% (Cleanest Look)</option>
+                            <option value="M">Level M — 15% (Standard)</option>
+                            <option value="Q">Level Q — 25% (Reliable)</option>
+                            <option value="H" selected>Level H — 30% (Best for Logo)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-generate" id="genBtn" onclick="generateWithFeedback()">⚡ Generate / Update HD QR Code</button>
+            </div>
+
+            <div class="card-box">
+                <div class="qr-stage">
+                    <div id="qrBox">
+                        <canvas id="qrCanvas" width="340" height="340"></canvas>
+                    </div>
+                    <div class="dl-grid">
+                        <button type="button" class="btn-dl dl-png" onclick="downloadRaster('png')">⬇️ PNG</button>
+                        <button type="button" class="btn-dl dl-jpg" onclick="downloadRaster('jpg')">⬇️ JPG</button>
+                        <button type="button" class="btn-dl dl-svg" onclick="downloadSVG()">⬇️ SVG</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOOL 2: TEXT CASE CONVERTER -->
+        <div class="card-box" id="caseSection" style="display:none; margin-bottom:26px;">
+            <div class="field-group" style="margin-bottom:10px;">
+                <label>Paste or Type Your Text Below</label>
+                <textarea id="caseText" rows="6" placeholder="Type or paste your text here to convert UPPERCASE, lowercase, Title Case, or remove extra spaces...">welcome to smartwebtools! convert any text to uppercase, lowercase, or title case in one click.</textarea>
+            </div>
+            <div class="case-btns">
+                <button type="button" class="c-btn" onclick="convertCase('upper')">UPPERCASE</button>
+                <button type="button" class="c-btn" onclick="convertCase('lower')">lowercase</button>
+                <button type="button" class="c-btn" onclick="convertCase('title')">Title Case</button>
+                <button type="button" class="c-btn" onclick="convertCase('sentence')">Sentence case</button>
+                <button type="button" class="c-btn" onclick="convertCase('spaces')">Clean Extra Spaces</button>
+            </div>
+            <button type="button" class="btn-copy-txt" id="btnCopyText" onclick="copyCaseText()">📋 Copy Converted Text</button>
+        </div>
+
+        <div class="info-card">
+            <h2>Permanent, Non-Expiring HD QR Codes with Custom Logo &amp; Vector SVG Export</h2>
+            <p>Many free QR code websites create "dynamic" links that stop working after a 14-day trial unless you pay a monthly subscription. SmartWebTools generates <strong>100% static, permanent QR codes</strong> directly inside your browser—complete with center logo overlay, adjustable <strong>Error Correction (L, M, Q, H)</strong>, and instant <strong>PNG, JPG, and scalable vector SVG</strong> downloads.</p>
+
+            <h3>Frequently Asked Questions</h3>
+
+            <p class="faq-q">Which Error Correction level should I choose when adding a logo?</p>
+            <p>Choose <strong>Level H (30% recovery)</strong>—which is selected automatically when you upload a center logo—so smartphone cameras can scan your QR code reliably even with a logo covering the center.</p>
+
+            <p class="faq-q">Why download SVG vs. PNG or JPG?</p>
+            <p style="margin-bottom:0;"><strong>PNG</strong> is ideal for websites and social media, <strong>JPG</strong> gives a lightweight file size, and <strong>SVG</strong> is a vector format that scales infinitely without pixelation for banners, menus, and commercial printing.</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact Us</a>
+            <a href="/privacy-policy">Privacy Policy</a>
+            <a href="/terms">Terms &amp; Conditions</a>
+            <a href="/qr-text-tools">QR Code &amp; Text Tools</a>
+            <a href="/compound-interest-calculator">Compound Interest &amp; SIP</a>
+            <a href="/freelancer-rate-calculator">Freelancer Rate Calculator</a>
+            <a href="/credit-card-calculator">Credit Card Payoff Calculator</a>
+            <a href="/youtube-tiktok-calculator">YouTube &amp; TikTok Money Calculator</a>
+            <a href="/us-mortgage-calculator">US Mortgage Calculator</a>
+            <a href="/us-paycheck-calculator">US Paycheck Calculator</a>
+            <a href="/us-auto-loan-calculator">US Auto Loan Calculator</a>
+            <a href="/us-tip-calculator">US Tip Calculator</a>
+            <a href="/ai-email-writer">AI Email Writer</a>
+            <a href="/password-generator">Password Generator</a>
+            <a href="/word-counter">Word Counter</a>
+            <a href="/image-compressor">Image Compressor</a>
+            <a href="/pdf-converter">PDF Converter</a>
+            <a href="/background-remover">Background Remover</a>
+            <a href="/passport-photo-maker">Passport Photo Maker</a>
+            <a href="/gst-calculator">GST Calculator</a>
+            <a href="/emi-calculator">EMI Calculator</a>
+            <a href="/tax-calculator">Tax Calculator</a>
+        </div>
+        <div>© 2026 SmartWebTools. All Rights Reserved.</div>
+    </footer>
+
+    <script>
+        let centerLogoImg = null;
+        let centerLogoDataUrl = "";
+        let lastMatrix = null;
+
+        function switchTool(t) {
+            document.getElementById("tabQr").classList.toggle("active", t === "qr");
+            document.getElementById("tabCase").classList.toggle("active", t === "case");
+            document.getElementById("qrSection").style.display = (t === "qr") ? "grid" : "none";
+            document.getElementById("caseSection").style.display = (t === "case") ? "block" : "none";
+        }
+
+        function handleLogoUpload(file) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                centerLogoDataUrl = e.target.result;
+                const img = new Image();
+                img.onload = function() {
+                    centerLogoImg = img;
+                    document.getElementById("qrEcc").value = "H";
+                    document.getElementById("logoBtnLabel").innerText = "✅ " + file.name.slice(0, 16);
+                    document.getElementById("rmLogoBtn").style.display = "inline-block";
+                    makeQR();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeLogo() {
+            centerLogoImg = null;
+            centerLogoDataUrl = "";
+            document.getElementById("logoFile").value = "";
+            document.getElementById("logoBtnLabel").innerText = "🖼️ Upload Center Logo";
+            document.getElementById("rmLogoBtn").style.display = "none";
+            makeQR();
+        }
+
+        function generateWithFeedback() {
+            makeQR();
+            const qrBox = document.getElementById("qrBox");
+            qrBox.style.transform = "scale(0.95)";
+            setTimeout(() => qrBox.style.transform = "scale(1)", 150);
+
+            const btn = document.getElementById("genBtn");
+            const oldText = btn.innerText;
+            btn.innerText = "✅ QR Code Generated & Updated!";
+            btn.style.background = "#22c55e";
+            setTimeout(() => {
+                btn.innerText = oldText;
+                btn.style.background = "";
+            }, 1400);
+        }
+
+        const QRGen = (function() {
+            const EXP = new Array(256), LOG = new Array(256);
+            for (let i = 0; i < 8; i++) EXP[i] = 1 << i;
+            for (let i = 8; i < 256; i++) EXP[i] = EXP[i-4] ^ EXP[i-5] ^ EXP[i-6] ^ EXP[i-8];
+            for (let i = 0; i < 255; i++) LOG[EXP[i]] = i;
+            function glog(n) { return LOG[n]; }
+            function gexp(n) { while (n < 0) n += 255; while (n >= 256) n -= 255; return EXP[n]; }
+
+            function Poly(num, shift) {
+                let offset = 0;
+                while (offset < num.length && num[offset] === 0) offset++;
+                this.num = new Array(num.length - offset + shift);
+                for (let i = 0; i < num.length - offset; i++) this.num[i] = num[i + offset];
+                for (let i = num.length - offset; i < this.num.length; i++) this.num[i] = 0;
+            }
+            Poly.prototype.get = function(i) { return this.num[i]; };
+            Poly.prototype.len = function() { return this.num.length; };
+            Poly.prototype.mul = function(e) {
+                const n = new Array(this.len() + e.len() - 1).fill(0);
+                for (let i = 0; i < this.len(); i++)
+                    for (let j = 0; j < e.len(); j++)
+                        n[i + j] ^= gexp(glog(this.get(i)) + glog(e.get(j)));
+                return new Poly(n, 0);
+            };
+            Poly.prototype.mod = function(e) {
+                if (this.len() - e.len() < 0) return this;
+                const ratio = glog(this.get(0)) - glog(e.get(0));
+                const n = this.num.slice();
+                for (let i = 0; i < e.len(); i++) n[i] ^= gexp(glog(e.get(i)) + ratio);
+                return new Poly(n, 0).mod(e);
+            };
+
+            const RS_TABLE = [
+                [[1,26,19],[1,26,16],[1,26,13],[1,26,9]],
+                [[1,44,34],[1,44,28],[1,44,22],[1,44,16]],
+                [[1,70,55],[1,70,44],[2,35,17],[2,35,13]],
+                [[1,100,80],[2,50,32],[2,50,24],[4,25,9]],
+                [[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12]],
+                [[2,86,68],[4,43,27],[4,43,19],[4,43,15]],
+                [[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14]],
+                [[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15]],
+                [[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13]],
+                [[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16]]
+            ];
+            const ECC_MAP = { L: 0, M: 1, Q: 2, H: 3 };
+            const ECC_BITS = { L: 1, M: 0, Q: 3, H: 2 };
+            const ALIGN_PATTERNS = [
+                [], [6,18], [6,22], [6,26], [6,30], [6,34],
+                [6,22,38], [6,24,42], [6,26,46], [6,28,50]
+            ];
+
+            function getRSBlocks(type, eccIdx) {
+                const r = RS_TABLE[type - 1][eccIdx], list = [];
+                for (let i = 0; i < r.length; i += 3)
+                    for (let j = 0; j < r[i]; j++) list.push({ total: r[i+1], data: r[i+2] });
+                return list;
+            }
+            function getECPoly(len) {
+                let a = new Poly([1], 0);
+                for (let i = 0; i < len; i++) a = a.mul(new Poly([1, gexp(i)], 0));
+                return a;
+            }
+            function getBCHTypeInfo(data) {
+                let d = data << 10;
+                while (getBCHDigit(d) - getBCHDigit(1335) >= 0) d ^= (1335 << (getBCHDigit(d) - getBCHDigit(1335)));
+                return ((data << 10) | d) ^ 21522;
+            }
+            function getBCHTypeNumber(data) {
+                let d = data << 12;
+                while (getBCHDigit(d) - getBCHDigit(7973) >= 0) d ^= (7973 << (getBCHDigit(d) - getBCHDigit(7973)));
+                return (data << 12) | d;
+            }
+            function getBCHDigit(data) { let d = 0; while (data !== 0) { d++; data >>>= 1; } return d; }
+
+            return function generateMatrix(text, eccLevel) {
+                const eccIdx = ECC_MAP[eccLevel] !== undefined ? ECC_MAP[eccLevel] : 3;
+                const bytes = Array.from(new TextEncoder().encode(text));
+                let type = 1;
+                for (type = 1; type <= 10; type++) {
+                    const blocks = getRSBlocks(type, eccIdx);
+                    const cap = blocks.reduce((s, b) => s + b.data, 0) - (type < 10 ? 2 : 3);
+                    if (bytes.length <= cap) break;
+                }
+                if (type > 10) type = 10;
+
+                const blocks = getRSBlocks(type, eccIdx);
+                const totalDataCount = blocks.reduce((s, b) => s + b.data, 0);
+                const buf = [];
+                function put(num, len) { for (let i = 0; i < len; i++) buf.push(((num >>> (len - i - 1)) & 1) === 1); }
+
+                put(4, 4);
+                put(bytes.length, type < 10 ? 8 : 16);
+                for (let i = 0; i < bytes.length; i++) put(bytes[i], 8);
+                if (buf.length + 4 <= totalDataCount * 8) put(0, 4);
+                while (buf.length % 8 !== 0) buf.push(false);
+                while (buf.length < totalDataCount * 8) {
+                    put(236, 8);
+                    if (buf.length >= totalDataCount * 8) break;
+                    put(17, 8);
+                }
+
+                let offset = 0, maxDc = 0, maxEc = 0;
+                const dcdata = new Array(blocks.length), ecdata = new Array(blocks.length);
+                for (let r = 0; r < blocks.length; r++) {
+                    const dcCount = blocks[r].data, ecCount = blocks[r].total - dcCount;
+                    maxDc = Math.max(maxDc, dcCount); maxEc = Math.max(maxEc, ecCount);
+                    dcdata[r] = new Array(dcCount);
+                    for (let i = 0; i < dcCount; i++) {
+                        let b = 0;
+                        for (let j = 0; j < 8; j++) if (buf[(i + offset) * 8 + j]) b |= (1 << (7 - j));
+                        dcdata[r][i] = b;
+                    }
+                    offset += dcCount;
+                    const rsPoly = getECPoly(ecCount);
+                    const modPoly = new Poly(dcdata[r], rsPoly.len() - 1).mod(rsPoly);
+                    ecdata[r] = new Array(rsPoly.len() - 1);
+                    for (let i = 0; i < ecdata[r].length; i++) {
+                        const modIdx = i + modPoly.len() - ecdata[r].length;
+                        ecdata[r][i] = modIdx >= 0 ? modPoly.get(modIdx) : 0;
+                    }
+                }
+
+                const data = [];
+                for (let i = 0; i < maxDc; i++)
+                    for (let r = 0; r < blocks.length; r++) if (i < dcdata[r].length) data.push(dcdata[r][i]);
+                for (let i = 0; i < maxEc; i++)
+                    for (let r = 0; r < blocks.length; r++) if (i < ecdata[r].length) data.push(ecdata[r][i]);
+
+                const count = type * 4 + 17;
+                const mod = Array.from({ length: count }, () => new Array(count).fill(null));
+
+                function setupProbe(row, col) {
+                    for (let r = -1; r <= 7; r++) {
+                        if (row + r <= -1 || count <= row + r) continue;
+                        for (let c = -1; c <= 7; c++) {
+                            if (col + c <= -1 || count <= col + c) continue;
+                            mod[row + r][col + c] = (0 <= r && r <= 6 && (c === 0 || c === 6)) ||
+                                (0 <= c && c <= 6 && (r === 0 || r === 6)) ||
+                                (2 <= r && r <= 4 && 2 <= c && c <= 4);
+                        }
+                    }
+                }
+                setupProbe(0, 0); setupProbe(count - 7, 0); setupProbe(0, count - 7);
+
+                const pos = ALIGN_PATTERNS[type - 1];
+                for (let i = 0; i < pos.length; i++) {
+                    for (let j = 0; j < pos.length; j++) {
+                        const row = pos[i], col = pos[j];
+                        if (mod[row][col] !== null) continue;
+                        for (let r = -2; r <= 2; r++)
+                            for (let c = -2; c <= 2; c++)
+                                mod[row + r][col + c] = r === -2 || r === 2 || c === -2 || c === 2 || (r === 0 && c === 0);
+                    }
+                }
+
+                for (let r = 8; r < count - 8; r++) if (mod[r][6] === null) mod[r][6] = (r % 2 === 0);
+                for (let c = 8; c < count - 8; c++) if (mod[6][c] === null) mod[6][c] = (c % 2 === 0);
+
+                const bits = getBCHTypeInfo((ECC_BITS[eccLevel] << 3) | 0);
+                for (let i = 0; i < 15; i++) {
+                    const m = ((bits >> i) & 1) === 1;
+                    if (i < 6) mod[i][8] = m;
+                    else if (i < 8) mod[i + 1][8] = m;
+                    else mod[count - 15 + i][8] = m;
+                    if (i < 8) mod[8][count - i - 1] = m;
+                    else if (i < 9) mod[8][15 - i] = m;
+                    else mod[8][15 - i - 1] = m;
+                }
+                mod[count - 8][8] = true;
+
+                if (type >= 7) {
+                    const tbits = getBCHTypeNumber(type);
+                    for (let i = 0; i < 18; i++) {
+                        const m = ((tbits >> i) & 1) === 1;
+                        mod[Math.floor(i / 3)][i % 3 + count - 11] = m;
+                        mod[i % 3 + count - 11][Math.floor(i / 3)] = m;
+                    }
+                }
+
+                let inc = -1, row = count - 1, bitIdx = 7, byteIdx = 0;
+                for (let col = count - 1; col > 0; col -= 2) {
+                    if (col === 6) col--;
+                    while (true) {
+                        for (let c = 0; c < 2; c++) {
+                            if (mod[row][col - c] === null) {
+                                let dark = false;
+                                if (byteIdx < data.length) dark = (((data[byteIdx] >>> bitIdx) & 1) === 1);
+                                if ((row + col - c) % 2 === 0) dark = !dark;
+                                mod[row][col - c] = dark;
+                                bitIdx--;
+                                if (bitIdx === -1) { byteIdx++; bitIdx = 7; }
+                            }
+                        }
+                        row += inc;
+                        if (row < 0 || count <= row) { row -= inc; inc = -inc; break; }
+                    }
+                }
+                return mod;
+            };
+        })();
+
+        function makeQR() {
+            const txt = document.getElementById("qrInput").value.trim() || "https://smartwebtools-v.onrender.com";
+            const dark = document.getElementById("qrDark").value;
+            const light = document.getElementById("qrLight").value;
+            const size = parseInt(document.getElementById("qrSize").value) || 340;
+            const ecc = document.getElementById("qrEcc").value;
+
+            document.getElementById("qrBox").style.background = light;
+            const canvas = document.getElementById("qrCanvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+
+            const matrix = QRGen(txt, ecc);
+            lastMatrix = matrix;
+            const n = matrix.length;
+            const pad = 2;
+            const cell = size / (n + pad * 2);
+
+            ctx.fillStyle = light;
+            ctx.fillRect(0, 0, size, size);
+
+            ctx.fillStyle = dark;
+            for (let r = 0; r < n; r++) {
+                for (let c = 0; c < n; c++) {
+                    if (matrix[r][c]) {
+                        ctx.fillRect(
+                            Math.floor((c + pad) * cell),
+                            Math.floor((r + pad) * cell),
+                            Math.ceil(cell),
+                            Math.ceil(cell)
+                        );
+                    }
+                }
+            }
+
+            if (centerLogoImg) {
+                const logoBoxSize = Math.floor(size * 0.22);
+                const x = Math.floor((size - logoBoxSize) / 2);
+                const y = Math.floor((size - logoBoxSize) / 2);
+                ctx.fillStyle = light;
+                ctx.fillRect(x - 5, y - 5, logoBoxSize + 10, logoBoxSize + 10);
+                ctx.drawImage(centerLogoImg, x, y, logoBoxSize, logoBoxSize);
+            }
+        }
+
+        function downloadRaster(fmt) {
+            const canvas = document.getElementById("qrCanvas");
+            const a = document.createElement("a");
+            if (fmt === "jpg") {
+                a.href = canvas.toDataURL("image/jpeg", 0.95);
+                a.download = "SmartWebTools-QRCode.jpg";
+            } else {
+                a.href = canvas.toDataURL("image/png");
+                a.download = "SmartWebTools-QRCode.png";
+            }
+            a.click();
+        }
+
+        function downloadSVG() {
+            if (!lastMatrix) return;
+            const dark = document.getElementById("qrDark").value;
+            const light = document.getElementById("qrLight").value;
+            const size = parseInt(document.getElementById("qrSize").value) || 340;
+            const n = lastMatrix.length;
+            const pad = 2;
+            const total = n + pad * 2;
+
+            let rects = `<rect width="100%" height="100%" fill="${light}"/>`;
+            for (let r = 0; r < n; r++) {
+                for (let c = 0; c < n; c++) {
+                    if (lastMatrix[r][c]) {
+                        rects += `<rect x="${c + pad}" y="${r + pad}" width="1" height="1" fill="${dark}"/>`;
+                    }
+                }
+            }
+            let logoSvg = "";
+            if (centerLogoDataUrl) {
+                const lSize = (total * 0.22).toFixed(2);
+                const lPos = ((total - lSize) / 2).toFixed(2);
+                logoSvg = `<rect x="${(lPos - 0.4).toFixed(2)}" y="${(lPos - 0.4).toFixed(2)}" width="${(parseFloat(lSize) + 0.8).toFixed(2)}" height="${(parseFloat(lSize) + 0.8).toFixed(2)}" fill="${light}"/><image href="${centerLogoDataUrl}" x="${lPos}" y="${lPos}" width="${lSize}" height="${lSize}"/>`;
+            }
+            const svgStr = `<svg xmlns="http://w3.org" viewBox="0 0 ${total} ${total}" width="${size}" height="${size}" shape-rendering="crispEdges">${rects}${logoSvg}</svg>`;
+            const blob = new Blob([svgStr], { type: "image/svg+xml" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "SmartWebTools-QRCode.svg";
+            a.click();
+        }
+
+        function convertCase(type) {
+            const el = document.getElementById("caseText");
+            let v = el.value;
+            if (type === "upper") el.value = v.toUpperCase();
+            else if (type === "lower") el.value = v.toLowerCase();
+            else if (type === "title") {
+                el.value = v.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+            } else if (type === "sentence") {
+                el.value = v.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, c => c.toUpperCase());
+            } else if (type === "spaces") {
+                el.value = v.replace(/\s+/g, " ").trim();
+            }
+        }
+
+        function copyCaseText() {
+            navigator.clipboard.writeText(document.getElementById("caseText").value);
+            const btn = document.getElementById("btnCopyText");
+            const old = btn.innerText;
+            btn.innerText = "✅ Copied!";
+            setTimeout(() => btn.innerText = old, 1800);
+        }
+
+        makeQR();
+    </script>
+</body>
+</html>

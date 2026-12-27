@@ -206,6 +206,18 @@ def ai_email_writer():
 def youtube_tiktok_calculator():
     return render_template('youtube-tiktok-calculator.html')
 
+@app.route('/freelancer-rate-calculator')
+def freelancer_rate_calculator():
+    return render_template('freelancer-rate-calculator.html')
+
+@app.route('/compound-interest-calculator')
+def compound_interest_calculator():
+    return render_template('compound-interest-calculator.html')
+
+@app.route('/qr-text-tools')
+def qr_text_tools():
+    return render_template('qr-text-tools.html')
+
 @app.route('/sitemap.xml')
 def sitemap():
     base = "https://onrender.com"
