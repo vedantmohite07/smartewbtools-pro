@@ -218,21 +218,26 @@ def compound_interest_calculator():
 def qr_text_tools():
     return render_template('qr-text-tools.html')
 
+from flask import Response
+
 @app.route('/sitemap.xml')
 def sitemap():
-    base = "https://onrender.com"
+    base_url = "https://onrender.com"
     pages = [
-        "", "/us-paycheck-calculator", "/us-auto-loan-calculator",
-        "/us-tip-calculator", "/gst-calculator", "/emi-calculator",
-        "/tax-calculator", "/background-remover", "/passport-photo-maker",
-        "/image-compressor", "/pdf-converter", "/password-generator",
-        "/word-counter", "/about", "/contact", "/privacy-policy"
+        "", "/about", "/contact", "/privacy-policy", "/terms",
+        "/qr-text-tools", "/compound-interest-calculator",
+        "/freelancer-rate-calculator", "/credit-card-calculator",
+        "/youtube-tiktok-calculator", "/ai-email-writer",
+        "/us-mortgage-calculator", "/us-paycheck-calculator",
+        "/us-auto-loan-calculator", "/us-tip-calculator",
+        "/background-remover", "/passport-photo-maker",
+        "/image-compressor", "/pdf-converter",
+        "/password-generator", "/word-counter",
+        "/gst-calculator", "/emi-calculator", "/tax-calculator"
     ]
-    xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://sitemaps.org">']
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>']
+    xml.append('<urlset xmlns="http://sitemaps.org">')
     for p in pages:
-        xml.append(f'<url><loc>{base}{p}</loc><changefreq>weekly</changefreq></url>')
+        xml.append(f'  <url><loc>{base_url}{p}</loc><changefreq>weekly</changefreq></url>')
     xml.append('</urlset>')
-    return "\n".join(xml), 200, {'Content-Type': 'application/xml'}
-
-if __name__ == "__main__":
-    app.run(host='0.0.0.0', port=5000)
+    return Response("\n".join(xml), mimetype="application/xml")
