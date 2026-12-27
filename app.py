@@ -6,9 +6,9 @@ from flask import Flask, render_template, request
 app = Flask(__name__)
 
 # Google Search Console Verification
-@app.route("/google5fc85ab49460a283.html")
+@app.route("/google6d5706dee05cb713.html")
 def google_verify():
-    return "google-site-verification: google5fc85ab49460a283.html"
+    return "google-site-verification: google6d5706dee05cb713.html"
 
 def create_unbreakable_password(length, use_upper, use_numbers, use_symbols):
     lower = string.ascii_lowercase
