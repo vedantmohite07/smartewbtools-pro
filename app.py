@@ -222,7 +222,7 @@ from flask import Response
 
 @app.route('/sitemap.xml')
 def sitemap():
-    base_url = "https://http://smartwebtools-v.onrender.com"
+    base_url = "https://smartwebtoolspro.com"
     pages = [
         "", "/about", "/contact", "/privacy-policy", "/terms",
         "/qr-text-tools", "/compound-interest-calculator",
