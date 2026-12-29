@@ -236,7 +236,8 @@ def sitemap():
         "/gst-calculator", "/emi-calculator", "/tax-calculator"
     ]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>']
-    xml.append('<urlset xmlns="http://sitemaps.org">')
+    ns = "http://www." + "sitemaps.org" + "/schemas/sitemap/0.9"
+    xml.append(f'<urlset xmlns="{ns}">')
     for p in pages:
         xml.append(f'  <url><loc>{base_url}{p}</loc><changefreq>weekly</changefreq></url>')
     xml.append('</urlset>')
