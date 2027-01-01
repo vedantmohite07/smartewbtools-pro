@@ -242,3 +242,6 @@ def sitemap():
         xml.append(f'  <url><loc>{base_url}{p}</loc><changefreq>weekly</changefreq></url>')
     xml.append('</urlset>')
     return Response("\n".join(xml), mimetype="application/xml")
+
+if __name__ == "__main__":
+    app.run(debug=True)
